@@ -1,0 +1,24 @@
+{
+    "name": "windui-v2",
+    "tree": {
+        "$className": "DataModel",
+
+        "ReplicatedStorage": {
+            "WindUI": {
+                "$path": "src"
+            }
+        },
+        "ServerScriptService": {
+            "Server": {
+                "$path": "server"
+            }
+        },
+        "StarterPlayer": {
+            "StarterPlayerScripts": {
+                "Client": {
+                    "$path": "client"
+                }
+            }
+        }
+    }
+}

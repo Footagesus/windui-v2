@@ -1,0 +1,82 @@
+name: Release
+
+on:
+    push:
+        tags:
+            - "*"
+
+permissions:
+    contents: write
+
+jobs:
+    release:
+        runs-on: ubuntu-latest
+        env:
+            DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+            DISCORD_ROLE_ID: ${{ secrets.DISCORD_ROLE_ID }}
+
+        steps:
+            - name: Checkout
+              uses: actions/checkout@v4
+              with:
+                  submodules: recursive
+
+            - name: Setup Node.js
+              uses: actions/setup-node@v4
+              with:
+                  node-version: "20"
+
+            - name: Install Rokit
+              run: |
+                  curl -sSf https://raw.githubusercontent.com/rojo-rbx/rokit/main/scripts/install.sh | bash
+                  echo "$HOME/.rokit/bin" >> "$GITHUB_PATH"
+
+            - name: Install tools
+              run: rokit install
+
+            - name: Build
+              run: npm run bundle
+
+            - name: Prepare release notes
+              run: |
+                  sed '1{/^#/d;}' changelog.md | sed '1{/^[[:space:]]*$/d;}' > release-notes.md
+
+            - name: Create GitHub release
+              env:
+                  GH_TOKEN: ${{ github.token }}
+                  TAG: ${{ github.ref_name }}
+              run: gh release create "$TAG" dist/main.luau --title "$TAG" --notes-file release-notes.md
+
+            - name: Announce in Discord
+              if: env.DISCORD_WEBHOOK_URL != ''
+              env:
+                  TAG: ${{ github.ref_name }}
+                  REPOSITORY: ${{ github.repository }}
+              run: |
+                  CONTENT=""
+                  if [ -n "$DISCORD_ROLE_ID" ]; then
+                    CONTENT="<@&$DISCORD_ROLE_ID>"
+                  fi
+
+                  jq -n \
+                    --arg content "$CONTENT" \
+                    --arg title "New WindUI v2 release: $TAG" \
+                    --arg url "https://github.com/$REPOSITORY/releases/tag/$TAG" \
+                    --arg repository "$REPOSITORY" \
+                    --rawfile description release-notes.md \
+                    '{
+                      content: $content,
+                      embeds: [{
+                        title: $title,
+                        description: $description,
+                        color: 3211114,
+                        url: $url,
+                        author: {
+                          name: $repository,
+                          url: ("https://github.com/" + $repository)
+                        }
+                      }]
+                    }' |
+                    curl --fail-with-body -sS -X POST "$DISCORD_WEBHOOK_URL" \
+                      -H "Content-Type: application/json" \
+                      --data-binary @-

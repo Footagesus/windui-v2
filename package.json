@@ -1,0 +1,22 @@
+{
+    "name": "windui-v2",
+    "version": "2.0.1",
+    "description": "rewrite of WindUI",
+    "homepage": "https://github.com/Footagesus/windui-v2#readme",
+    "bugs": {
+        "url": "https://github.com/Footagesus/windui-v2/issues"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/Footagesus/windui-v2.git"
+    },
+    "license": "MIT",
+    "author": "Footagesus",
+    "type": "commonjs",
+    "main": "index.js",
+    "scripts": {
+        "bundle": "lune run wax bundle input=wax.project.json output=dist/main.luau env-name='windui_runtime' minify=true",
+        "sourcemap-watch": "rojo sourcemap default.project.json -o sourcemap.json --watch",
+        "serve": "rojo serve default.project.json"
+    }
+}

@@ -1,0 +1,3 @@
+[submodule "src/modules/Icons"]
+	path = src/modules/Icons
+	url = https://github.com/Footagesus/Icons.git
