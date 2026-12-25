@@ -27,6 +27,9 @@ jobs:
                   curl -sSf https://raw.githubusercontent.com/rojo-rbx/rokit/main/scripts/install.sh | bash
                   echo "$HOME/.rokit/bin" >> "$GITHUB_PATH"
 
+            - name: Trust build tools
+              run: rokit trust lune-org/lune rojo-rbx/rojo seaofvoices/darklua
+
             - name: Install tools
               run: rokit install
 
