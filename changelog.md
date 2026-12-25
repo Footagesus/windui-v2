@@ -1,3 +1,3 @@
-# 2.0.1
+# 2.0.0
 
-V2 Release
+WindUI V2 Release
