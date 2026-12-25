@@ -3,7 +3,7 @@ local IsExploit = writefile and true or false
 
 if IsExploit then
 	local WindUILoader =
-		loadstring(game:HttpGet("https://github.com/Footagesus/windui-v2/releases/latest/download/main.lua"))
+		loadstring(game:HttpGet("https://github.com/Footagesus/windui-v2/releases/latest/download/main.luau"))
 	if WindUILoader then
 		WindUI = WindUILoader()
 	end
