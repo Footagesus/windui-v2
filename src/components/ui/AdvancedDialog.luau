@@ -43,6 +43,7 @@ function AdvancedDialogModule:New(Properties)
 
 		Actions = Properties.Actions or {},
 		ActionsDirection = Properties.ActionsDirection or "Horizontal",
+		ActionsSeparated = Properties.ActionsSeparated or false,
 
 		-- #ELEMENT#1#ADVANCED_DIALOG
 		Paragraph = nil,
@@ -235,7 +236,7 @@ function AdvancedDialogModule:New(Properties)
 			}, {
 				Creator:New("UIListLayout", {
 					FillDirection = Dialog.ActionsDirection,
-					HorizontalFlex = "Fill",
+					HorizontalFlex = Dialog.ActionsSeparated and "SpaceBetween" or "Fill",
 					Padding = UDim.new(0, Dialog.Padding / 2),
 				}),
 				Creator:New("UIPadding", {
@@ -295,9 +296,10 @@ function AdvancedDialogModule:New(Properties)
 			Action.Parent = ButtonsStack
 			Action.Window = Properties.Window
 			Action.AccentColor = Action.AccentColor or "Button"
-			Action.FullWidth = true
+			Action.FullWidth = not Dialog.ActionsSeparated and true or false
 			Action.IconSize = math.round(15 * Creator.GlobalScale)
 			Action.Radius = Modal.Radius - math.round(3 * Creator.GlobalScale)
+			Action.PaddingX = 12
 
 			local OnClickCopy = Action.OnClick
 
@@ -308,9 +310,12 @@ function AdvancedDialogModule:New(Properties)
 			end
 
 			local ActionFrame = ButtonModule:New(Action)
-			ActionFrame.ButtonFrame.Size = UDim2.new(1, 0, 0, TopbarHeight - Dialog.Padding * 2)
-			ActionFrame.HolderFrame.Size = UDim2.new(1, 0, 0, TopbarHeight - Dialog.Padding * 2)
 			ActionFrame.ButtonFrame.Highlight.TextLabel.TextSize = math.round(13 * Creator.GlobalScale)
+
+			ActionFrame.ButtonFrame.Size =
+				UDim2.new(Dialog.ActionsSeparated and 0 or 1, 0, 0, TopbarHeight - Dialog.Padding * 2)
+			ActionFrame.HolderFrame.Size =
+				UDim2.new(Dialog.ActionsSeparated and 0 or 1, 0, 0, TopbarHeight - Dialog.Padding * 2)
 		end
 	end
 
