@@ -76,10 +76,12 @@ function SettingsModule:Init(Properties, Window, Library)
 		Config = Settings.Config,
 		Window = Window,
 		Library = Library,
-		Size = Vector2.new(340, 350),
+		--BackgroundColor = "Panel",
+		Size = Vector2.new(385, 345),
 		OnFlag = function(Flag, Element)
 			Settings.AllElementsWithFlag[Flag] = Element
 		end,
+		ActionsSeparated = true,
 		Actions = {
 			{
 				Title = "Reset",
