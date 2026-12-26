@@ -3,8 +3,8 @@
 ]]
 
 local Types = require(script.Parent.Parent.Parent.types)
-local LocalizationService
-local Creator: Types.CreatorType
+--local LocalizationService
+--local Creator: Types.CreatorType
 
 local LanguageModule: Types.LanguageModuleType = {
 	CurrentLanguage = "en",
@@ -114,8 +114,8 @@ function LanguageModule:GetAvailableLanguages()
 end
 
 function LanguageModule:Init(CreatorObj)
-	Creator = CreatorObj
-	LocalizationService = Creator.Services.LocalizationService
+	--Creator = CreatorObj
+	--LocalizationService = Creator.Services.LocalizationService
 
 	--LanguageModule.CurrentLanguage = string.lower(string.sub(LocalizationService.SystemLocaleId, 1, 2))
 
