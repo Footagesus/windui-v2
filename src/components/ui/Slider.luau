@@ -131,7 +131,7 @@ function SliderModule:New(Properties)
 		Name = "Bar",
 		--ImageTransparency = 0, -- 0.88
 		ImageTransparency = 1,
-		ZIndex = 99,
+		ZIndex = 999999,
 	}, {
 		Creator:New("UICorner", { CornerRadius = UDim.new(1, 0) }),
 		Creator:New("UIShadow", {
