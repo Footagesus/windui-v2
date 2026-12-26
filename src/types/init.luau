@@ -153,7 +153,12 @@ export type LibraryType = {
 
 export type ChildrenType = { Instance? }?
 export type PropertiesType = { [string]: any }
-export type NewFunc = (self: any, Name: string, Properties: PropertiesType?, Children: ChildrenType) -> GuiObject
+export type NewFunc = (
+	self: any,
+	Name: string,
+	Properties: PropertiesType?,
+	Children: ChildrenType
+) -> GuiObject & { _Instance: GuiObject }
 
 export type FontWeight =
 	"Thin"
@@ -193,6 +198,10 @@ export type CreatorType = {
 
 	SetUIScale: (self: CreatorType, Scale: number) -> CreatorType,
 	GenerateGUID: (self: CreatorType) -> string,
+
+	EditableSupported: boolean,
+
+	IsLoaded: boolean,
 
 	New: NewFunc,
 	SetFont: SetFontFunc,
@@ -510,6 +519,7 @@ export type DynamicShapeModuleType = {
 	New: DynamicShapeNewFuncType<DynamicShapeModuleType>,
 	Shapes: { [string]: { Image: string, Rect: Rect, Radius: number, ImageSize: number? } },
 	Init: (self: DynamicShapeModuleType, Creator: CreatorType) -> DynamicShapeNewFuncType<DynamicShapeModuleType>,
+	--Supported: boolean,
 	--Prewarm: (self: DynamicShapeModuleType, Types: { string }, Options: PrewarmOptions?) -> (number, number),
 }
 
@@ -964,6 +974,7 @@ export type ElementDefaultType = {
 	Frame: ImageLabel | ImageButton,
 	TitleFrame: TextLabel,
 	ContentFrame: TextLabel,
+	HighlightFrame: ImageLabel,
 
 	SetShape: (self: ElementDefaultType, Shape: string) -> ElementDefaultType,
 	SetIcon: (self: ElementDefaultType, Icon: string?, IconSize: number?) -> ElementDefaultType,
@@ -1164,6 +1175,7 @@ export type ActionType = {
 	IconFrame: ImageLabel?,
 	TitleFrame: TextLabel,
 	ButtonFrame: ImageLabel,
+	HighlightFrame: ImageLabel,
 	HolderFrame: Frame,
 
 	OnClick: ((Button: ActionType) -> nil)?,
@@ -1172,6 +1184,13 @@ export type ActionType = {
 
 	SetIcon: (self: ActionType, Icon: string?) -> ActionType,
 	SetTitle: (self: ActionType, Title: string) -> ActionType,
+	SetCustomColor: (
+		self: ActionType,
+		Color: Color3,
+		Transparency: number?,
+		IconColor: Color3?,
+		TextColor: Color3?
+	) -> ActionType,
 }
 
 export type ButtonPropertiesType = ElementDefaultPropertiesType & {
@@ -1370,6 +1389,7 @@ export type SliderComponentType = {
 
 	HolderFrame: ImageLabel,
 	BarFrame: ImageLabel,
+	LineFrame: ImageLabel,
 }
 
 -- progress
