@@ -1929,7 +1929,7 @@ next,N.Actions do W.Parent=T W.Window=g W.AccentColor=W.AccentColor or'Button'W.
 round(3*af.GlobalScale)local X=W.OnClick if X then W.OnClick=function()X(N)end end local Y=aj:New(W)Y.ButtonFrame.Size=
 UDim2.new(1,0,0,i-(math.round(6*af.GlobalScale)*2))Y.HolderFrame.Size=UDim2.new(1,0,0,i-(math.round(6*af.GlobalScale)*2)
 )Y.ButtonFrame.Highlight.TextLabel.TextSize=math.round(10*af.GlobalScale)end end U()function N.Open(V)task.spawn(
-function()repeat task.wait()until not h N.Opened=true V.ActiveDialogs[N.Index]=N V:ShowSomething()O:Open()end)return V
+function()repeat task.wait()until not h N.Opened=true g.ActiveDialogs[N.Index]=N g:ShowSomething()O:Open()end)return V
 end function N.Close(V)N.Opened=false g.ActiveDialogs[V.Index]=nil if next(g.ActiveDialogs)==nil then g:HideSomething()
 end O:Close()return V end return N end function g.AdvancedDialog(L,M)M.Window=g M.Config=g.Config M.Library=f return b:
 New(M)end function g.BottomButton(L,M)M.Self=K return K:New(M)end function g.SetTitle(L,M:string)L.Title=M if r then r.
@@ -22419,25 +22419,25 @@ boolean?)->ActivityType}export type SearchBarPropertiesType={Width:number?,MaxHe
 SearchBarType={Width:number,Height:number,Padding:number,MaxHeight:number,Refresh:(self:SearchBarType,Query:string)->
 SearchBarType,Close:(self:SearchBarType)->SearchBarType}export type BottomButtonPropertiesType={Title:string,Icon:string
 ,IconSize:number?,OnClick:(()->any)?}export type BottomButtonType={Index:string,Title:string,Icon:string,IconSize:number
-?,Frame:Frame,IconFrame:ImageLabel,TitleFrame:TextLabel,OnClick:(()->any)?}return{}end)()end},{{1,2,{'windui-v2'},{{60,1
-,{'modules'},{{102,2,{'threed'}},{61,1,{'Icons'},{{71,1,{'gravity'},{{72,1,{'dist'},{{73,2,{'Icons'}}}}}},{64,1,{'craft'
-},{{65,1,{'dist'},{{66,2,{'Icons'}}}}}},{67,1,{'geist'},{{70,2,{'pascal2kebab'}},{68,1,{'dist'},{{69,2,{'Icons'}}}}}},{
-77,1,{'sfsymbols'},{{78,1,{'dist'},{{79,2,{'Icons'}}}}}},{74,1,{'lucide'},{{75,1,{'dist'},{{76,2,{'Icons'}}}}}},{83,2,{
-'test'}},{63,2,{'Main'}},{80,1,{'solar'},{{81,1,{'dist'},{{82,2,{'Icons'}}}}}},{62,2,{'Main-v2'}}}},{101,2,{'refraction'
-}},{85,2,{'creator'},{{92,2,{'Highlighter'}},{100,2,{'Tween'}},{99,2,{'Theme'}},{87,2,{'Color'}},{97,2,{'Signal'}},{98,2
-,{'Text'}},{96,2,{'Services'}},{93,2,{'Icons'}},{94,2,{'Language'}},{86,2,{'CloneRef'}},{90,2,{'DynamicShape'}},{95,2,{
-'New'}},{88,2,{'DefaultProperties'}},{91,2,{'FileSystem'}},{89,2,{'Drag'}}}},{84,2,{'config'}}}},{108,2,{'types'}},{103,
-2,{'themes'},{{104,2,{'Dark'}},{107,2,{'Light'}},{106,2,{'Fallbacks'}},{105,2,{'Emerald'}}}},{2,1,{'components'},{{34,1,
-{'ui'},{{37,2,{'Border'}},{39,2,{'Button'}},{45,2,{'Image'}},{58,2,{'Viewport'}},{41,2,{'Code'}},{47,2,{'KeySystem'}},{
-59,2,{'Window'}},{57,2,{'Tooltip'}},{42,2,{'Colorpicker'}},{52,2,{'Slider'}},{46,2,{'Input'}},{55,2,{'Tab'}},{36,2,{
-'AdvancedDialog'}},{54,2,{'Switch'}},{44,2,{'Element'}},{53,2,{'StretchButton'}},{51,2,{'Select'}},{48,2,{'Modal'}},{49,
-2,{'Notification'}},{56,2,{'Tag'}},{40,2,{'Checkbox'}},{50,2,{'Radial'}},{38,2,{'BottomButton'}},{43,2,{'Dropdown'}},{35
-,2,{'Accordion'}}}},{12,2,{'elements'},{{24,2,{'Input'}},{28,2,{'Progress'}},{22,2,{'HStack'}},{27,2,{'Paragraph'}},{19,
-2,{'Divider'}},{31,2,{'Switch'}},{13,2,{'Accordion'}},{26,2,{'Label'}},{21,2,{'Group'}},{16,2,{'Checkbox'}},{33,2,{
-'Viewport'}},{32,2,{'VStack'}},{14,2,{'Button'}},{18,2,{'Colorpicker'}},{20,2,{'Dropdown'}},{23,2,{'Image'}},{30,2,{
-'Space'}},{15,2,{'ButtonGroup'}},{29,2,{'Slider'}},{17,2,{'Code'}},{25,2,{'Keybind'}}}},{3,1,{'core'},{{4,2,{'island'},{
-{5,2,{'templates'},{{7,2,{'Title'}},{6,2,{'Buttons'}}}}}},{10,2,{'settings'},{{11,2,{'Usage'}}}},{8,2,{'search'},{{9,2,{
-'Filter'}}}}}}}}}}},'0.4.2','windui_runtime',string,task,setmetatable,error,next,table,unpack,coroutine,script,type,
+?,Frame:Frame,IconFrame:ImageLabel,TitleFrame:TextLabel,OnClick:(()->any)?}return{}end)()end},{{1,2,{'windui-v2'},{{103,
+2,{'themes'},{{107,2,{'Light'}},{106,2,{'Fallbacks'}},{105,2,{'Emerald'}},{104,2,{'Dark'}}}},{2,1,{'components'},{{3,1,{
+'core'},{{8,2,{'search'},{{9,2,{'Filter'}}}},{10,2,{'settings'},{{11,2,{'Usage'}}}},{4,2,{'island'},{{5,2,{'templates'},
+{{7,2,{'Title'}},{6,2,{'Buttons'}}}}}}}},{12,2,{'elements'},{{25,2,{'Keybind'}},{19,2,{'Divider'}},{32,2,{'VStack'}},{18
+,2,{'Colorpicker'}},{13,2,{'Accordion'}},{27,2,{'Paragraph'}},{23,2,{'Image'}},{16,2,{'Checkbox'}},{21,2,{'Group'}},{33,
+2,{'Viewport'}},{14,2,{'Button'}},{31,2,{'Switch'}},{26,2,{'Label'}},{30,2,{'Space'}},{29,2,{'Slider'}},{28,2,{
+'Progress'}},{22,2,{'HStack'}},{24,2,{'Input'}},{17,2,{'Code'}},{15,2,{'ButtonGroup'}},{20,2,{'Dropdown'}}}},{34,1,{'ui'
+},{{42,2,{'Colorpicker'}},{47,2,{'KeySystem'}},{37,2,{'Border'}},{56,2,{'Tag'}},{46,2,{'Input'}},{50,2,{'Radial'}},{40,2
+,{'Checkbox'}},{59,2,{'Window'}},{41,2,{'Code'}},{52,2,{'Slider'}},{48,2,{'Modal'}},{58,2,{'Viewport'}},{57,2,{'Tooltip'
+}},{53,2,{'StretchButton'}},{55,2,{'Tab'}},{54,2,{'Switch'}},{38,2,{'BottomButton'}},{51,2,{'Select'}},{36,2,{
+'AdvancedDialog'}},{49,2,{'Notification'}},{45,2,{'Image'}},{43,2,{'Dropdown'}},{44,2,{'Element'}},{39,2,{'Button'}},{35
+,2,{'Accordion'}}}}}},{60,1,{'modules'},{{84,2,{'config'}},{85,2,{'creator'},{{90,2,{'DynamicShape'}},{86,2,{'CloneRef'}
+},{98,2,{'Text'}},{100,2,{'Tween'}},{89,2,{'Drag'}},{88,2,{'DefaultProperties'}},{94,2,{'Language'}},{96,2,{'Services'}}
+,{95,2,{'New'}},{92,2,{'Highlighter'}},{91,2,{'FileSystem'}},{87,2,{'Color'}},{99,2,{'Theme'}},{97,2,{'Signal'}},{93,2,{
+'Icons'}}}},{102,2,{'threed'}},{61,1,{'Icons'},{{77,1,{'sfsymbols'},{{78,1,{'dist'},{{79,2,{'Icons'}}}}}},{80,1,{'solar'
+},{{81,1,{'dist'},{{82,2,{'Icons'}}}}}},{64,1,{'craft'},{{65,1,{'dist'},{{66,2,{'Icons'}}}}}},{74,1,{'lucide'},{{75,1,{
+'dist'},{{76,2,{'Icons'}}}}}},{83,2,{'test'}},{67,1,{'geist'},{{68,1,{'dist'},{{69,2,{'Icons'}}}},{70,2,{'pascal2kebab'}
+}}},{63,2,{'Main'}},{62,2,{'Main-v2'}},{71,1,{'gravity'},{{72,1,{'dist'},{{73,2,{'Icons'}}}}}}}},{101,2,{'refraction'}}}
+},{108,2,{'types'}}}}},'0.4.2','windui_runtime',string,task,setmetatable,error,next,table,unpack,coroutine,script,type,
 require,pcall,tostring,tonumber,_VERSION local av,aw,ax,ay,az,aA,aB=aj.insert,aj.remove,aj.freeze or function(av)return
 av end,am.wrap,ae.sub,ae.match,ae.gmatch if at and az(at,1,4)=='Lune'then local aC,aD=aq(ap,'@lune/task')if aC and aD
 then af=aD end end local aC=af and af.defer local aD,aE,aF,aG,aH,aI,aJ,aK,aL=aC or function(aD,...)ay(aD)(...)end,{[1]=
