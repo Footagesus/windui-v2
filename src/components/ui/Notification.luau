@@ -29,8 +29,10 @@ local StretchButtonModule = require(script.Parent.StretchButton)
 
 function NotificationModule:Init(ScreenGui)
 	--local TopLeft, _BottomRight = Creator.Services.GuiService:GetGuiInset()
-	local TopLeft = ScreenGui.Calibrate.AbsolutePosition
-	local Right = ScreenGui.AbsoluteSize.X - ScreenGui.Calibrate.AbsolutePosition.X
+	local CalibrateFrame = ScreenGui:WaitForChild("Calibrate")
+
+	local TopLeft = CalibrateFrame.AbsolutePosition
+	local Right = ScreenGui.AbsoluteSize.X - CalibrateFrame.AbsolutePosition.X
 
 	local Frame = Creator:New("Frame", {
 		Size = UDim2.new(0, self.Width, 1, TopLeft.Y),
@@ -63,14 +65,14 @@ function NotificationModule:Init(ScreenGui)
 
 	Creator.Services.RunService.RenderStepped:Connect(function()
 		if
-			TopLeft == ScreenGui.Calibrate.AbsolutePosition
-			and Right == ScreenGui.AbsoluteSize.X - ScreenGui.Calibrate.AbsolutePosition.X
+			TopLeft == CalibrateFrame.AbsolutePosition
+			and Right == ScreenGui.AbsoluteSize.X - CalibrateFrame.AbsolutePosition.X
 		then
 			return
 		end
 
-		TopLeft = ScreenGui.Calibrate.AbsolutePosition
-		Right = ScreenGui.AbsoluteSize.X - ScreenGui.Calibrate.AbsolutePosition.X
+		TopLeft = CalibrateFrame.AbsolutePosition
+		Right = ScreenGui.AbsoluteSize.X - CalibrateFrame.AbsolutePosition.X
 
 		Frame.Size = UDim2.new(0, self.Width, 1, TopLeft.Y)
 		Frame.Position = UDim2.new(1, -Right, 0, -TopLeft.Y)
