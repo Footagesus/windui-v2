@@ -582,10 +582,13 @@ export type AdvancedDialogPropertiesType = {
 
 	Size: Vector2?,
 
+	BackgroundColor: string?,
+
 	CanClose: boolean?,
 
 	Actions: { ActionPropertiesType }?,
 	ActionsDirection: Enum.FillDirection?,
+	ActionsSeparated: boolean?,
 }
 export type AdvancedDialogType =
 	AllElementsTypes<AdvancedDialogType>
@@ -613,9 +616,12 @@ export type AdvancedDialogType =
 
 		Actions: { ActionPropertiesType },
 		ActionsDirection: "Horizontal" | "Vertical",
+		ActionsSeparated: boolean,
 
 		Opened: boolean,
 		Padding: number,
+
+		BackgroundColor: string,
 
 		Open: (self: AdvancedDialogType) -> AdvancedDialogType,
 		Close: (self: AdvancedDialogType) -> AdvancedDialogType,
