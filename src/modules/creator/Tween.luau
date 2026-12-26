@@ -132,6 +132,18 @@ function TweenModule:Init(CreatorObj)
 end
 
 function TweenModule:Tween(Object, Time, Properties, ...)
+	if typeof(Object) == "table" and Object._IsDynamicShape and not Creator.EditableSupported then
+		Properties.BackgroundColor3 = Properties.ImageColor3
+		Properties.BackgroundTransparency = Properties.ImageTransparency
+
+		Properties.ImageColor3 = nil
+		Properties.ImageTransparency = nil
+	end
+
+	if typeof(Object) == "table" and Object._Instance then
+		Object = Object._Instance
+	end
+
 	local TweenObj = TweenService:Create(Object, TweenInfo.new(Time, ...), Properties)
 
 	for Property in next, Properties do

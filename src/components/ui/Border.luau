@@ -3,13 +3,8 @@ local Creator = require(script.Parent.Parent.Parent.modules.creator)
 local BorderModule = {}
 
 function BorderModule:New(Properties)
-	return Creator:New("Frame", {
-		Name = "Border",
-		Size = UDim2.new(1, 0, 1, 0),
-		BackgroundTransparency = 1,
-	}, {
-
-		Properties.IsShadow and Creator:New("Frame", {
+	local Border = {
+		Shadow = Properties.IsShadow and Creator:New("Frame", {
 			Size = UDim2.new(1, 0, 1, 0),
 			BackgroundTransparency = 1,
 			Name = "Shadow",
@@ -27,7 +22,7 @@ function BorderModule:New(Properties)
 				},
 			}),
 		}) or nil,
-		Creator:DynamicShape(Properties.Radius or 999, "Squircle", {
+		BlackShade = Creator:DynamicShape(Properties.Radius or 999, "Squircle", {
 			Size = UDim2.new(1, 0, 1, 0),
 			ImageColor3 = Color3.fromHex("#000000"),
 			ImageTransparency = Properties.IsTransparent and 1 or 1 - 0.22,
@@ -47,8 +42,7 @@ function BorderModule:New(Properties)
 				Rotation = 90,
 			}),
 		}, nil, Properties.IsSlice or false, nil, Properties.Size, Properties.IsChange or false),
-
-		Creator:DynamicShape(Properties.Radius or 999, "Squircle", {
+		WhiteShade = Creator:DynamicShape(Properties.Radius or 999, "Squircle", {
 			Size = UDim2.new(1, 0, 1, 0),
 			ImageColor3 = Color3.fromHex("#ffffff"),
 			ImageTransparency = Properties.IsTransparent and 1 or 0.87,
@@ -72,8 +66,7 @@ function BorderModule:New(Properties)
 				Rotation = 90,
 			}),
 		}, nil, Properties.IsSlice or false, nil, Properties.Size, Properties.IsChange or false),
-
-		Creator:DynamicShape(Properties.Radius or 999, "SquircleStroke_Inner_0.77", {
+		WhiteBorder = Creator:DynamicShape(Properties.Radius or 999, "SquircleStroke_Inner_0.77", {
 			Name = "WhiteBorder",
 			Size = UDim2.new(1, 0, 1, 0),
 			ThemeTag = {
@@ -99,7 +92,7 @@ function BorderModule:New(Properties)
 				Rotation = 90,
 			}),
 		}, nil, Properties.IsSlice or false, nil, Properties.Size, Properties.IsChange or false),
-		Creator:DynamicShape(Properties.Radius or 999, "SquircleStroke_Outer_0.74", {
+		BlackBorder = Creator:DynamicShape(Properties.Radius or 999, "SquircleStroke_Outer_0.74", {
 			Name = "BlackBorder",
 			Size = Properties.Size and UDim2.new(
 				((Properties.Size.X + 0.77 + 0.8) / Properties.Size.X),
@@ -129,7 +122,24 @@ function BorderModule:New(Properties)
 				Rotation = 90,
 			}),
 		}, nil, Properties.IsSlice or false, nil, Properties.Size, Properties.IsChange or false),
+	}
+
+	local Holder = Creator:New("Frame", {
+		Name = "Border",
+		Size = UDim2.new(1, 0, 1, 0),
+		BackgroundTransparency = 1,
+		Parent = Properties.Parent,
+	}, {
+		Border.Shadow,
+		Border.BlackShade,
+		Border.WhiteShade,
+		Border.WhiteBorder,
+		Border.BlackBorder,
 	})
+
+	Border.Holder = Holder
+
+	return Border
 end
 
 return BorderModule

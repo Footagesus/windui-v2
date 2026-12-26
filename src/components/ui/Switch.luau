@@ -83,6 +83,19 @@ function SwitchModule:New(Properties)
 		Image = "rbxassetid://115599020983301"
 	end]]
 
+	local Background = Creator:DynamicShape(999, "Squircle", {
+		Size = UDim2.new(1, 0, 1, 0),
+		--Image = Image,
+		BackgroundTransparency = 1,
+		ThemeTag = {
+			ImageColor3 = Switch.Value and Switch.EnabledBarColor or Switch.DisabledBarColor,
+		},
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.new(0.5, 0, 0.5, 0),
+		Name = "Background",
+		ImageTransparency = 0, -- 0.88
+	}, nil, nil, false, nil, Vector2.new(BarSize.X.Offset, BarSize.Y.Offset), false)
+
 	local Bar = Creator:New("ImageLabel", {
 		Size = BarSize,
 		--Image = Image,
@@ -135,27 +148,21 @@ function SwitchModule:New(Properties)
 				ImageColor3 = Switch.Value and Switch.EnabledAccentColor or Switch.DisabledAccentColor,
 			},
 		}),
+		Background,
 
-		Creator:DynamicShape(999, "Squircle", {
-			Size = UDim2.new(1, 0, 1, 0),
-			--Image = Image,
-			BackgroundTransparency = 1,
-			ThemeTag = {
-				ImageColor3 = Switch.Value and Switch.EnabledBarColor or Switch.DisabledBarColor,
-			},
-			AnchorPoint = Vector2.new(0.5, 0.5),
-			Position = UDim2.new(0.5, 0, 0.5, 0),
-			Name = "Background",
-			ImageTransparency = 0, -- 0.88
-		}, nil, nil, false, nil, Vector2.new(BarSize.X.Offset, BarSize.Y.Offset), false),
-
-		not Properties.Window.IsFlat and BorderModule:New({
-			IsSlice = false,
-			IsChange = false,
-			Size = Vector2.new(BarSize.X.Offset * 1.67, BarSize.Y.Offset * 1.67),
-			IsTransparent = true,
-		}) or nil,
+		--BarBorder,
 	})
+
+	local BarBorder = not Properties.Window.IsFlat
+			and Creator.EditableSupported
+			and BorderModule:New({
+				IsSlice = false,
+				IsChange = false,
+				Size = Vector2.new(BarSize.X.Offset * 1.67, BarSize.Y.Offset * 1.67),
+				IsTransparent = true,
+				Parent = Bar,
+			})
+		or nil
 
 	local LabelOffIcon
 	local LabelOnIcon
@@ -299,7 +306,7 @@ function SwitchModule:New(Properties)
 			--BarGlassSSColor = Creator.ThemeModule:SetThemeTag(Bar.GlassSS, "ImageColor3", Switch.EnabledAccentColor)
 			RefractionColorColor =
 				Creator.ThemeModule:SetThemeTag(Bar.Refraction, "ImageColor3", Switch.EnabledAccentColor)
-			BarColor = Creator.ThemeModule:SetThemeTag(Bar.Background, "ImageColor3", Switch.EnabledBarColor)
+			BarColor = Creator.ThemeModule:SetThemeTag(Background, "ImageColor3", Switch.EnabledBarColor)
 			if LabelOffIcon then
 				LabelOffColor = Creator.ThemeModule:SetThemeTag(LabelOffIcon, "ImageColor3", Switch.EnabledLabelColor)
 			end
@@ -311,7 +318,7 @@ function SwitchModule:New(Properties)
 			--BarGlassSSColor = Creator.ThemeModule:SetThemeTag(Bar.GlassSS, "ImageColor3", Switch.DisabledAccentColor)
 			RefractionColorColor =
 				Creator.ThemeModule:SetThemeTag(Bar.Refraction, "ImageColor3", Switch.DisabledAccentColor)
-			BarColor = Creator.ThemeModule:SetThemeTag(Bar.Background, "ImageColor3", Switch.DisabledBarColor)
+			BarColor = Creator.ThemeModule:SetThemeTag(Background, "ImageColor3", Switch.DisabledBarColor)
 			if LabelOffIcon then
 				LabelOffColor = Creator.ThemeModule:SetThemeTag(LabelOffIcon, "ImageColor3", Switch.DisabledLabelColor)
 			end
@@ -338,15 +345,15 @@ function SwitchModule:New(Properties)
 
 		--Creator.TweenModule:Tween(Bar, 0.18, {  }):Play()
 		if not IsOnlyColor then
-			if Bar:FindFirstChild("Border") then
-				Creator.TweenModule:Tween(Bar.Border.BlackBorder, 0.18, { ImageTransparency = 1 }):Play()
-				Creator.TweenModule:Tween(Bar.Border.WhiteBorder, 0.18, { ImageTransparency = 1 }):Play()
-				Creator.TweenModule:Tween(Bar.Border.BlackShade, 0.18, { ImageTransparency = 1 }):Play()
-				Creator.TweenModule:Tween(Bar.Border.WhiteShade, 0.18, { ImageTransparency = 1 }):Play()
+			if BarBorder then
+				Creator.TweenModule:Tween(BarBorder.BlackBorder, 0.18, { ImageTransparency = 1 }):Play()
+				Creator.TweenModule:Tween(BarBorder.WhiteBorder, 0.18, { ImageTransparency = 1 }):Play()
+				Creator.TweenModule:Tween(BarBorder.BlackShade, 0.18, { ImageTransparency = 1 }):Play()
+				Creator.TweenModule:Tween(BarBorder.WhiteShade, 0.18, { ImageTransparency = 1 }):Play()
 			end
 
 			Creator.TweenModule
-				:Tween(Bar.Background, 0.34, {
+				:Tween(Background, 0.34, {
 					ImageColor3 = BarColor.Color,
 					ImageTransparency = BarColor.Transparency,
 				}, Enum.EasingStyle.Quint, Enum.EasingDirection.Out)
@@ -476,11 +483,13 @@ function SwitchModule:New(Properties)
 					--
 
 					Creator.TweenModule:CustomTween(Bar.UIScale, 0.67, { Scale = 1.67 }, "Spring")
-					Creator.TweenModule:Tween(Bar.Background, 0.18, { ImageTransparency = 0.88 }):Play()
-					Creator.TweenModule:Tween(Bar.Border.BlackBorder, 0.18, { ImageTransparency = 0.9 }):Play()
-					Creator.TweenModule:Tween(Bar.Border.WhiteBorder, 0.18, { ImageTransparency = 0.8 }):Play()
-					Creator.TweenModule:Tween(Bar.Border.BlackShade, 0.18, { ImageTransparency = 0.78 }):Play()
-					Creator.TweenModule:Tween(Bar.Border.WhiteShade, 0.18, { ImageTransparency = 0.78 }):Play()
+					Creator.TweenModule:Tween(Background, 0.18, { ImageTransparency = 0.88 }):Play()
+					if BarBorder then
+						Creator.TweenModule:Tween(BarBorder.BlackBorder, 0.18, { ImageTransparency = 0.9 }):Play()
+						Creator.TweenModule:Tween(BarBorder.WhiteBorder, 0.18, { ImageTransparency = 0.8 }):Play()
+						Creator.TweenModule:Tween(BarBorder.BlackShade, 0.18, { ImageTransparency = 0.78 }):Play()
+						Creator.TweenModule:Tween(BarBorder.WhiteShade, 0.18, { ImageTransparency = 0.78 }):Play()
+					end
 
 					local ShadowColor = Creator.ThemeModule:SetThemeTag(Bar.UIShadow, "Color", "SwitchShadow")
 					Creator.TweenModule

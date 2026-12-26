@@ -28,6 +28,10 @@ local Library: Types.LibraryType = {
 
 function Library:Init(Parent)
 	self.Creator = require(script.modules.creator):Init(Library)
+	repeat
+		task.wait()
+	until self.Creator.IsLoaded
+
 	self.ScreenGui = self.Creator:New("ScreenGui", {
 		Name = "WindUI",
 		Parent = Parent,

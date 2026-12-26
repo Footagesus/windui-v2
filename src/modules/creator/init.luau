@@ -16,6 +16,10 @@ Creator = {
 	SetUIScale = nil,
 	GenerateGUID = nil,
 
+	EditableSupported = false,
+
+	IsLoaded = false,
+
 	New = nil,
 	SetFont = nil,
 	CloneRef = nil,
@@ -372,13 +376,37 @@ end
 function Creator:Init(LibraryObj: Types.LibraryType)
 	Library = LibraryObj
 
+	self.CloneRef = require(script.CloneRef).CloneRef
+	self.Services = require(script.Services)(Creator)
+
 	--
 
+	self.IsLoaded = false
+
+	local Success, Result = pcall(function()
+		return self.Services.AssetService:CreateEditableImage({ Size = Vector2.new(64, 64) })
+	end)
+
+	if Success and Result then
+		--self.EditableSupported = true
+		self.IsLoaded = true
+	else
+		self.EditableSupported = false
+		self.IsLoaded = true
+		--warn("EditableImage creation failed:", img)
+	end
+
+	--
+
+	repeat
+		task.wait()
+	until self.IsLoaded
+
+	--print("Loaded:", Result, Success, self.EditableSupported)
+
 	self.New = require(script.New):Init(Creator)
-	self.CloneRef = require(script.CloneRef).CloneRef
 
 	self.DefaultProperties = require(script.DefaultProperties)(Creator)
-	self.Services = require(script.Services)(Creator)
 	self.DynamicShape = require(script.DynamicShape):Init(Creator)
 
 	self.SignalModule = require(script.Signal):Init(self)

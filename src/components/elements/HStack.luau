@@ -27,7 +27,9 @@ function HStackElement:New(Properties)
 	local function ResetSizes()
 		local ElementHolders = {}
 		for _, Element in next, HStack.Elements do
-			if Element.Holder then
+			if typeof(Element.Holder) == "table" and Element.Holder._Instance then
+				ElementHolders[Element.Holder._Instance] = true
+			elseif Element.Holder then
 				ElementHolders[Element.Holder] = true
 			end
 			--[[if Element.Type == "VStack" or Element.Type == "HStack" or Element.Type == "Group" then

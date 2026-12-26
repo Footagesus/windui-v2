@@ -73,11 +73,17 @@ function ColorpickerElement:New(Properties)
 						Colorpicker.Color = Color
 						Properties.Color = Color
 
-						Button.ButtonFrame.Background.ImageColor3 = Color
-						Button.ButtonFrame.Background.ImageTransparency = Transparency
-						Button.ButtonFrame.Highlight.Icon.ImageColor3 = Transparency < 0.5
+						--[[Button.ButtonFrame.Background.ImageColor3 = Color
+						Button.ButtonFrame.Background.ImageTransparency = Transparency]]
+						--[[Button.ButtonFrame.Highlight.Icon.ImageColor3 = Transparency < 0.5
 								and Properties.Creator.ColorModule:GetContrastColor(Color, 0.5)
-							or Color3.fromHex("#ffffff")
+							or Color3.fromHex("#ffffff")]]
+						Button:SetCustomColor(
+							Color,
+							Transparency,
+							Transparency < 0.5 and Properties.Creator.ColorModule:GetContrastColor(Color, 0.5)
+								or Color3.fromHex("#ffffff")
+						)
 
 						if Transparency == 0 then
 							TransparencyThing.Visible = false
@@ -108,15 +114,22 @@ function ColorpickerElement:New(Properties)
 			end,
 		})
 
-		Button.ButtonFrame.Background.ImageColor3 = Colorpicker.Color
+		--[[Button.ButtonFrame.Background.ImageColor3 = Colorpicker.Color
 		Button.ButtonFrame.Background.ImageTransparency = Colorpicker.Transparency
-		Button.ButtonFrame.Highlight.UIListLayout.HorizontalFlex = not Properties.Window.IsFlat and "SpaceBetween"
-			or "None"
-		Button.ButtonFrame.Highlight.TextLabel.Visible = not Properties.Window.IsFlat
-
 		Button.ButtonFrame.Highlight.Icon.ImageColor3 = Colorpicker.Transparency < 0.5
 				and Properties.Creator.ColorModule:GetContrastColor(Colorpicker.Color, 0.5)
 			or Color3.fromHex("#ffffff")
+		]]
+		Button:SetCustomColor(
+			Colorpicker.Color,
+			Colorpicker.Transparency,
+			Colorpicker.Transparency < 0.5 and Properties.Creator.ColorModule:GetContrastColor(Colorpicker.Color, 0.5)
+				or Color3.fromHex("#ffffff")
+		)
+
+		Button.ButtonFrame.Highlight.UIListLayout.HorizontalFlex = not Properties.Window.IsFlat and "SpaceBetween"
+			or "None"
+		Button.ButtonFrame.Highlight.TextLabel.Visible = not Properties.Window.IsFlat
 
 		Button.HolderFrame.Size = UDim2.new(
 			0,

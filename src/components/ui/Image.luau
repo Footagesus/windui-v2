@@ -59,6 +59,7 @@ function ImageModule:New(Properties)
 			ThemeTag = {
 				ImageColor3 = "Hover",
 			},
+			Visible = Creator.EditableSupported,
 		}) or nil,
 		Creator:DynamicShape(Image.Radius, "SquircleSubtract", {
 			Name = "Mask",
@@ -66,6 +67,7 @@ function ImageModule:New(Properties)
 			ThemeTag = {
 				ImageColor3 = "Panel",
 			},
+			Visible = Creator.EditableSupported,
 		}),
 		Creator:New("UICorner", {
 			CornerRadius = UDim.new(0, Image.Radius),

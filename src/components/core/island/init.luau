@@ -115,6 +115,42 @@ function IslandModule:New(Properties)
 			Scale = 1, -- 1.2
 		})
 
+		local Background = Creator:DynamicShape(IsSub and 9999 or Island.SafeSize.Y, "Squircle", {
+			Size = UDim2.new(1, -2, 1, -2),
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UDim2.new(0.5, 0, 0.5, 0),
+			Name = "Background",
+			ThemeTag = {
+				ImageColor3 = "IslandTransparent",
+			},
+		}, nil, nil, nil, UIScale)
+
+		local Stroke = Creator:DynamicShape(IsSub and 9999 or Island.SafeSize.Y, "SquircleStroke_Outer_1", {
+			Size = UDim2.new(1, 2, 1, 2),
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UDim2.new(0.5, 0, 0.5, 0),
+			Name = "Stroke",
+			ThemeTag = {
+				ImageColor3 = "IslandStrokeTransparent",
+			},
+		}, {
+
+			Creator:New("Frame", {
+				Size = UDim2.new(1, -4, 1, -4),
+				AnchorPoint = Vector2.new(0.5, 0.5),
+				Position = UDim2.new(0.5, 0, 0.5, 0),
+				Name = "Fallback",
+				Visible = false,
+				ThemeTag = {
+					BackgroundColor3 = "Island",
+				},
+			}, {
+				Creator:New("UICorner", {
+					CornerRadius = UDim.new(0, IsSub and 999 or Island.SafeSize.Y),
+				}),
+			}),
+		}, nil, nil, UIScale)
+
 		local Frame = Creator:New("TextButton", {
 			--Size = UDim2.new(0, Island.SafeSize.X, 0, Island.SafeSize.Y),
 			Size = UDim2.new(0, 0, 0, 0),
@@ -135,39 +171,7 @@ function IslandModule:New(Properties)
 					Color = "IslandShadowTransparent",
 				},
 			}),
-			Creator:DynamicShape(IsSub and 9999 or Island.SafeSize.Y, "SquircleStroke_Outer_1", {
-				Size = UDim2.new(1, 2, 1, 2),
-				AnchorPoint = Vector2.new(0.5, 0.5),
-				Position = UDim2.new(0.5, 0, 0.5, 0),
-				Name = "Stroke",
-				ThemeTag = {
-					ImageColor3 = "IslandStrokeTransparent",
-				},
-			}, {
-				Creator:DynamicShape(IsSub and 9999 or Island.SafeSize.Y, "Squircle", {
-					Size = UDim2.new(1, -2, 1, -2),
-					AnchorPoint = Vector2.new(0.5, 0.5),
-					Position = UDim2.new(0.5, 0, 0.5, 0),
-					Name = "Background",
-					ThemeTag = {
-						ImageColor3 = "IslandTransparent",
-					},
-				}, nil, nil, nil, UIScale),
-				Creator:New("Frame", {
-					Size = UDim2.new(1, -4, 1, -4),
-					AnchorPoint = Vector2.new(0.5, 0.5),
-					Position = UDim2.new(0.5, 0, 0.5, 0),
-					Name = "Fallback",
-					Visible = false,
-					ThemeTag = {
-						BackgroundColor3 = "Island",
-					},
-				}, {
-					Creator:New("UICorner", {
-						CornerRadius = UDim.new(0, IsSub and 999 or Island.SafeSize.Y),
-					}),
-				}),
-			}, nil, nil, UIScale),
+			Stroke,
 			Creator:New("Frame", {
 				Name = "Small",
 				BackgroundTransparency = 1,
@@ -218,10 +222,10 @@ function IslandModule:New(Properties)
 			}),
 		})
 
-		return Frame, SmallFrame, BigFrame
+		return Frame, Stroke, Background, SmallFrame, BigFrame
 	end
 
-	local Frame, SmallFrame, BigFrame = CreateIsland()
+	local Frame, Stroke, Background, SmallFrame, BigFrame = CreateIsland()
 	Frame.ZIndex = 9999999999
 
 	local Holder = Creator:New("Frame", {
@@ -465,20 +469,18 @@ function IslandModule:New(Properties)
 		})
 	end
 
-	local function SetColors(Frame, SmallFrame, Type)
-		local StrokeColor =
-			Creator.ThemeModule:SetThemeTag(Frame:FindFirstChild("Stroke"), "ImageColor3", "IslandStroke" .. Type)
+	local function SetColors(Frame, Stroke, Background, SmallFrame, Type)
+		local StrokeColor = Creator.ThemeModule:SetThemeTag(Stroke, "ImageColor3", "IslandStroke" .. Type)
 		Creator.TweenModule
-			:Tween(Frame.Stroke, 0.2, {
+			:Tween(Stroke, 0.2, {
 				ImageColor3 = StrokeColor.Color,
 				ImageTransparency = StrokeColor.Transparency,
 			})
 			:Play()
 
-		local BackgroundColor =
-			Creator.ThemeModule:SetThemeTag(Frame.Stroke.Background, "ImageColor3", "Island" .. Type)
+		local BackgroundColor = Creator.ThemeModule:SetThemeTag(Background, "ImageColor3", "Island" .. Type)
 		Creator.TweenModule
-			:Tween(Frame.Stroke.Background, 0.2, {
+			:Tween(Background, 0.2, {
 				ImageColor3 = BackgroundColor.Color,
 				ImageTransparency = BackgroundColor.Transparency,
 			})
@@ -514,7 +516,7 @@ function IslandModule:New(Properties)
 			--print("a")
 		end
 
-		SetColors(Frame, SmallFrame, "")
+		SetColors(Frame, Stroke, Background, SmallFrame, "")
 		--DragWrapper:Enable()
 
 		if not IsLastBigOpened then
@@ -559,7 +561,7 @@ function IslandModule:New(Properties)
 			task.spawn(function()
 				task.wait(0.1)
 
-				SetColors(Activity.Frame, Activity.SmallFrame, "Transparent")
+				SetColors(Activity.Frame, Activity.Stroke, Activity.Background, Activity.SmallFrame, "Transparent")
 			end)
 
 			task.spawn(function()
@@ -641,7 +643,7 @@ function IslandModule:New(Properties)
 						SortActivities(self.Activities, { (self.CurrentActivity and self.CurrentActivity.ID or nil) })
 					do
 						if Activity.ID ~= self.CurrentActivity.ID then
-							local SubFrame, SubSmallFrame = CreateIsland(Holder, true)
+							local SubFrame, Stroke, Background, SubSmallFrame = CreateIsland(Holder, true)
 
 							if not Activity.SmallTitle then
 								SubSmallFrame.Left.Size = UDim2.new(1, 0, 1, 0)
@@ -700,7 +702,7 @@ function IslandModule:New(Properties)
 								Scale = 1,
 							}, "Spring")
 
-							SetColors(SubFrame, SubSmallFrame, "")
+							SetColors(SubFrame, Stroke, Background, SubSmallFrame, "")
 
 							SubSmallFrame.Parent = SubFrame.Small:FindFirstChild("Transparency")
 							Creator.TweenModule
@@ -715,8 +717,13 @@ function IslandModule:New(Properties)
 								end
 							end)
 
-							SubActivityObjects[#SubActivityObjects + 1] =
-								{ ID = Activity.ID, Frame = SubFrame, SmallFrame = SubSmallFrame }
+							SubActivityObjects[#SubActivityObjects + 1] = {
+								ID = Activity.ID,
+								Frame = SubFrame,
+								SmallFrame = SubSmallFrame,
+								Stroke = Stroke,
+								Background = Background,
+							}
 
 							-- scale on hold ^
 							local IslandHoldInput
@@ -850,7 +857,7 @@ function IslandModule:New(Properties)
 							task.spawn(function()
 								task.wait(0.11)
 
-								SetColors(Frame, SmallFrame, "Transparent")
+								SetColors(Frame, Stroke, Background, SmallFrame, "Transparent")
 							end)
 
 							task.spawn(function()

@@ -14,7 +14,7 @@ local ViewportModule: ViewportModuleType = {
 function ViewportModule:New(Properties)
 	local Viewport: Types.ViewportType = {
 		Object = Properties.Object,
-		Camera = Properties.Camera or Creator:New("Camera"),
+		Camera = Properties.Camera or Creator:New("Camera")._Instance,
 
 		Interactive = Properties.Interactive or false,
 		Height = Properties.Height or 200,
@@ -59,13 +59,15 @@ function ViewportModule:New(Properties)
 		}),
 	})
 
-	Creator:DynamicShape(Frame.Radius, "SquircleSubtract", {
-		Size = UDim2.new(1, 0, 1, 0),
-		ThemeTag = {
-			ImageColor3 = "Panel",
-		},
-		Parent = Frame.Frame,
-	})
+	if Creator.EditableSupported then
+		Creator:DynamicShape(Frame.Radius, "SquircleSubtract", {
+			Size = UDim2.new(1, 0, 1, 0),
+			ThemeTag = {
+				ImageColor3 = "Panel",
+			},
+			Parent = Frame.Frame,
+		})
+	end
 
 	local ViewportHoldInput
 	local Holding = false

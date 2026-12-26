@@ -38,6 +38,7 @@ function AccordionModule:New(Properties)
 		Frame = nil,
 		TitleFrame = nil,
 		ContentFrame = nil,
+		HighlightFrame = nil,
 
 		Open = nil,
 		Close = nil,
@@ -83,11 +84,15 @@ function AccordionModule:New(Properties)
 	Properties.IsClickOnLeftFrame = true
 	local Frame = require(script.Parent.Element):New(Properties)
 
+	--[[if Frame.HighlightFrame then
+		Frame.HighlightFrame:Destroy()
+	end]]
+
 	local Holder = Creator:New("Frame", {
 		Size = UDim2.new(1, 0, 0, 0),
 		AutomaticSize = "Y",
 		BackgroundTransparency = 1,
-		Parent = Frame.Frame,
+		Parent = Frame.Holder,
 		AnchorPoint = Vector2.new(0.5, 0),
 		Position = UDim2.new(
 			0.5,
@@ -128,12 +133,12 @@ function AccordionModule:New(Properties)
 	--Frame.Frame.Left.UIPadding.PaddingBottom = UDim.new(0, 0)
 
 	Frame.Holder.Size = UDim2.new(1, math.round(6 * Creator.GlobalScale) * 2, 0, 0)
-	--Frame.Holder.ClipsDescendants = true
-	Frame.Holder.AutomaticSize = "Y"
+	Frame.Holder.ClipsDescendants = true
+	Frame.Holder.AutomaticSize = "None"
 
 	Frame.Frame.Size = UDim2.new(1, 0, 0, 0)
-	Frame.Frame.ClipsDescendants = true
-	Frame.Frame.AutomaticSize = "None"
+	--Frame.Frame.ClipsDescendants = true
+	--Frame.Frame.AutomaticSize = "None"
 
 	local TransparentColor = Creator.ThemeModule:SetThemeTag(Frame.Frame, "ImageColor3", "Transparent")
 	Frame.Frame.ImageColor3 = TransparentColor.Color
@@ -168,11 +173,11 @@ function AccordionModule:New(Properties)
 		self.Opened = true
 
 		Creator.TweenModule
-			:Tween(Frame.Frame, 0.3, {
+			:Tween(Frame.Holder, 0.3, {
 				Size = UDim2.new(
 					1,
 					--Frame.Frame.UIPadding.PaddingLeft.Offset * 2,
-					0, --math.round(6 * Creator.GlobalScale) * 2,
+					math.round(6 * Creator.GlobalScale) * 2,
 					0,
 					Frame.Frame.Left.AbsoluteSize.Y / Creator.UIScale
 						+ (
@@ -193,7 +198,7 @@ function AccordionModule:New(Properties)
 			task.wait(0.3)
 
 			if self.Opened then
-				Frame.Frame.ClipsDescendants = false
+				Frame.Holder.ClipsDescendants = false
 			end
 		end)
 
@@ -203,14 +208,14 @@ function AccordionModule:New(Properties)
 	function Accordion:Close()
 		self.Opened = false
 
-		Frame.Frame.ClipsDescendants = true
+		Frame.Holder.ClipsDescendants = true
 
 		Creator.TweenModule
-			:Tween(Frame.Frame, 0.3, {
+			:Tween(Frame.Holder, 0.3, {
 				Size = UDim2.new(
 					1,
 					--Frame.Frame.UIPadding.PaddingLeft.Offset * 2,
-					0, --math.round(6 * Creator.GlobalScale) * 2,
+					math.round(6 * Creator.GlobalScale) * 2,
 					0,
 					Frame.Frame.Left.AbsoluteSize.Y / Creator.UIScale
 				),

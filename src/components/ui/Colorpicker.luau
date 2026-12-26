@@ -269,7 +269,7 @@ function ColorpickerModule:New(Properties)
 
 	--
 
-	local GradientThing = Creator:DynamicShape(Properties.Window.Radius - Colorpicker.Padding, "Squircle", {
+	local GradientThing = Creator:DynamicShape(Properties.Window.Radius - Colorpicker.Padding + 2, "Squircle", {
 		Size = UDim2.new(1, 0, 0, 0),
 		ImageColor3 = Color3.fromHSV(H, 1, 1),
 		Parent = HStack.Left,
@@ -306,7 +306,7 @@ function ColorpickerModule:New(Properties)
 			DominantAxis = "Width",
 		}),
 
-		Creator:DynamicShape(Properties.Window.Radius - Colorpicker.Padding, "Squircle", {
+		Creator:DynamicShape(Properties.Window.Radius - Colorpicker.Padding + 1, "Squircle", {
 			Size = UDim2.new(1, 0, 1, 0),
 			ImageColor3 = Color3.fromHex("#ffffff"),
 			Name = "White",
@@ -340,73 +340,94 @@ function ColorpickerModule:New(Properties)
 				}),
 			}),
 		}),
-		Creator:DynamicShape(Properties.Window.Radius - Colorpicker.Padding, "SquircleStroke_Inner_1", {
+		Creator.EditableSupported
+				and Creator:DynamicShape(Properties.Window.Radius - Colorpicker.Padding, "SquircleStroke_Inner_1", {
+					Size = UDim2.new(1, 0, 1, 0),
+					AnchorPoint = Vector2.new(0.5, 0.5),
+					Position = UDim2.new(0.5, 0, 0.5, 0),
+					ThemeTag = {
+						ImageColor3 = "Hover2",
+					},
+					Name = "Mask",
+				})
+			or Creator:New("Frame", {
+				Size = UDim2.new(1, 0, 1, 0),
+				BackgroundTransparency = 1,
+			}, {
+				Creator:New("UICorner", {
+					CornerRadius = UDim.new(0, Properties.Window.Radius - Colorpicker.Padding),
+				}),
+				Creator:New("UIStroke", {
+					Thickness = 1,
+					BorderStrokePosition = "Inner",
+					ThemeTag = {
+						Color = "Hover2",
+					},
+				}),
+			}),
+		Creator.EditableSupported
+				and Creator:DynamicShape(Properties.Window.Radius - Colorpicker.Padding, "SquircleStroke_Outer_2", {
+					Size = UDim2.new(1, 3, 1, 3),
+					AnchorPoint = Vector2.new(0.5, 0.5),
+					Position = UDim2.new(0.5, 0, 0.5, 0),
+					ThemeTag = {
+						ImageColor3 = "Background",
+					},
+					Name = "Mask",
+				})
+			or nil,
+	})
+
+	local OldColorStack = Creator:DynamicShape(--[[Properties.Window.Radius - Colorpicker.Padding - 2]] 999, "Squircle", {
+		Size = UDim2.new(1, 0, 0, (Properties.Window.Radius - Colorpicker.Padding - 2) * 2),
+		ImageColor3 = Colorpicker.Color,
+		Name = "Old",
+	}, {
+		Creator:New("ImageLabel", {
+			Image = "rbxassetid://129880790026070",
 			Size = UDim2.new(1, 0, 1, 0),
-			AnchorPoint = Vector2.new(0.5, 0.5),
 			Position = UDim2.new(0.5, 0, 0.5, 0),
-			ThemeTag = {
-				ImageColor3 = "Hover2",
-			},
-			Name = "Mask",
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			BackgroundTransparency = 1,
+			ScaleType = "Crop",
+			ImageTransparency = 1 - Colorpicker.Transparency,
+			--ZIndex = -9999,
+		}, {
+			Creator:New("UICorner", {
+				CornerRadius = UDim.new(0, Properties.Window.Radius),
+			}),
 		}),
-		Creator:DynamicShape(Properties.Window.Radius - Colorpicker.Padding, "SquircleStroke_Outer_2", {
-			Size = UDim2.new(1, 3, 1, 3),
-			AnchorPoint = Vector2.new(0.5, 0.5),
+	})
+	local NewColorStack = Creator:DynamicShape(--[[Properties.Window.Radius - Colorpicker.Padding - 2]] 999, "Squircle", {
+		Size = UDim2.new(1, 0, 0, (Properties.Window.Radius - Colorpicker.Padding - 2) * 2),
+		ImageColor3 = Colorpicker.Color,
+		Name = "New",
+	}, {
+		Creator:New("ImageLabel", {
+			Image = "rbxassetid://129880790026070",
+			Size = UDim2.new(1, 0, 1, 0),
 			Position = UDim2.new(0.5, 0, 0.5, 0),
-			ThemeTag = {
-				ImageColor3 = "Background",
-			},
-			Name = "Mask",
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			BackgroundTransparency = 1,
+			ScaleType = "Crop",
+			ImageTransparency = 1 - Colorpicker.Transparency,
+			--ZIndex = -9999,
+		}, {
+			Creator:New("UICorner", {
+				CornerRadius = UDim.new(0, Properties.Window.Radius),
+			}),
 		}),
 	})
 
-	local OldAndNewColorStack = Creator:New("Frame", {
+	local _OldAndNewColorStack = Creator:New("Frame", {
 		Size = UDim2.new(1, 0, 0, 0),
 		AutomaticSize = "Y",
 		BackgroundTransparency = 1,
 		Name = "Colors",
 		Parent = HStack.Left,
 	}, {
-		Creator:DynamicShape(--[[Properties.Window.Radius - Colorpicker.Padding - 2]] 999, "Squircle", {
-			Size = UDim2.new(1, 0, 0, (Properties.Window.Radius - Colorpicker.Padding - 2) * 2),
-			ImageColor3 = Colorpicker.Color,
-			Name = "Old",
-		}, {
-			Creator:New("ImageLabel", {
-				Image = "rbxassetid://129880790026070",
-				Size = UDim2.new(1, 0, 1, 0),
-				Position = UDim2.new(0.5, 0, 0.5, 0),
-				AnchorPoint = Vector2.new(0.5, 0.5),
-				BackgroundTransparency = 1,
-				ScaleType = "Crop",
-				ImageTransparency = 1 - Colorpicker.Transparency,
-				--ZIndex = -9999,
-			}, {
-				Creator:New("UICorner", {
-					CornerRadius = UDim.new(0, Properties.Window.Radius),
-				}),
-			}),
-		}),
-		Creator:DynamicShape(--[[Properties.Window.Radius - Colorpicker.Padding - 2]] 999, "Squircle", {
-			Size = UDim2.new(1, 0, 0, (Properties.Window.Radius - Colorpicker.Padding - 2) * 2),
-			ImageColor3 = Colorpicker.Color,
-			Name = "New",
-		}, {
-			Creator:New("ImageLabel", {
-				Image = "rbxassetid://129880790026070",
-				Size = UDim2.new(1, 0, 1, 0),
-				Position = UDim2.new(0.5, 0, 0.5, 0),
-				AnchorPoint = Vector2.new(0.5, 0.5),
-				BackgroundTransparency = 1,
-				ScaleType = "Crop",
-				ImageTransparency = 1 - Colorpicker.Transparency,
-				--ZIndex = -9999,
-			}, {
-				Creator:New("UICorner", {
-					CornerRadius = UDim.new(0, Properties.Window.Radius),
-				}),
-			}),
-		}),
+		OldColorStack,
+		NewColorStack,
 		Creator:New("UIListLayout", {
 			Parent = Frame.ModalFrame,
 			FillDirection = "Horizontal",
@@ -462,7 +483,7 @@ function ColorpickerModule:New(Properties)
 				:Play()
 		end
 
-		Creator.TweenModule
+		--[[Creator.TweenModule
 			:Tween(
 				ConfirmButton.ButtonFrame.Background,
 				IsNoAnim and 0 or 0.2,
@@ -471,17 +492,25 @@ function ColorpickerModule:New(Properties)
 				Enum.EasingDirection.Out
 			)
 			:Play()
+			Creator.TweenModule
+				:Tween(ConfirmButton.ButtonFrame.Highlight.TextLabel, IsNoAnim and 0 or 0.2, {
+					TextColor3 = Colorpicker.Transparency > 0.5 and Color3.fromHex("#ffffff")
+						or Creator.ColorModule:GetContrastColor(NewColor, 0.5),
+				}, Enum.EasingStyle.Quint, Enum.EasingDirection.Out)
+				:Play()
+			]]
 
-		Creator.TweenModule
-			:Tween(ConfirmButton.ButtonFrame.Highlight.TextLabel, IsNoAnim and 0 or 0.2, {
-				TextColor3 = Colorpicker.Transparency > 0.5 and Color3.fromHex("#ffffff")
-					or Creator.ColorModule:GetContrastColor(NewColor, 0.5),
-			}, Enum.EasingStyle.Quint, Enum.EasingDirection.Out)
-			:Play()
+		ConfirmButton:SetCustomColor(
+			NewColor,
+			Colorpicker.Transparency,
+			nil,
+			Colorpicker.Transparency > 0.5 and Color3.fromHex("#ffffff")
+				or Creator.ColorModule:GetContrastColor(NewColor, 0.5)
+		)
 
 		Creator.TweenModule
 			:Tween(
-				OldAndNewColorStack.New,
+				NewColorStack,
 				IsNoAnim and 0 or 0.2,
 				{ ImageColor3 = NewColor },
 				Enum.EasingStyle.Quint,
@@ -491,7 +520,7 @@ function ColorpickerModule:New(Properties)
 
 		Creator.TweenModule
 			:Tween(
-				OldAndNewColorStack.New.ImageLabel,
+				NewColorStack.ImageLabel,
 				IsNoAnim and 0 or 0.2,
 				{ ImageTransparency = 1 - Colorpicker.Transparency },
 				Enum.EasingStyle.Quint,
@@ -512,7 +541,7 @@ function ColorpickerModule:New(Properties)
 		if TransparentSliderFrame then
 			Creator.TweenModule
 				:Tween(
-					TransparentSliderFrame.HolderFrame.Line,
+					TransparentSliderFrame.LineFrame,
 					IsNoAnim and 0 or 0.2,
 					{ ImageColor3 = Color3.fromHSV(H, 1, 1) },
 					Enum.EasingStyle.Quint,
@@ -1135,7 +1164,7 @@ function ColorpickerModule:New(Properties)
 				end,
 			})
 			TransparentSliderFrame.HolderFrame.Size = UDim2.new(1, 0, 0, SliderHeight)
-			TransparentSliderFrame.HolderFrame.Line.ImageColor3 = Colorpicker.Color
+			TransparentSliderFrame.LineFrame.ImageColor3 = Colorpicker.Color
 
 			Creator:New("ImageLabel", {
 				Parent = TransparentSliderFrame.HolderFrame.Line,

@@ -82,6 +82,15 @@ function ThemeModule:AddObject(Object, Properties)
 end
 
 function ThemeModule:SetThemeTag(Object, Property, Value)
+	if typeof(Object) == "table" and Object._IsDynamicShape and not Creator.EditableSupported then
+		if Property == "ImageColor3" then
+			Property = "BackgroundColor3"
+		end
+	end
+	if typeof(Object) == "table" and Object._Instance then
+		Object = Object._Instance
+	end
+
 	self:AddObject(Object, { [Property] = Value })
 	return self:GetProperty(Value)
 end

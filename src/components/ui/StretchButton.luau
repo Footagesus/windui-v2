@@ -36,6 +36,15 @@ function StretchButtonModule:New(Properties)
 		SetIcon = nil,
 	}
 
+	local Highlight = Creator:DynamicShape(999, "Squircle", {
+		Name = "Highlight",
+		Size = UDim2.new(1, 0, 1, 0),
+		--Image = Properties.Window.Radius > 0 and "rbxassetid://111665032676235" or "rbxassetid://115599020983301",
+		ImageColor3 = Color3.fromHex("#ffffff"),
+		ImageTransparency = 1,
+		ZIndex = 99999,
+	}, nil, nil, false, nil, Vector2.new(StretchButton.Size, StretchButton.Size), false)
+
 	local Frame = Creator:DynamicShape(999, "Squircle", {
 		Size = UDim2.new(0, StretchButton.Size, 0, StretchButton.Size),
 		BackgroundTransparency = 1,
@@ -80,23 +89,7 @@ function StretchButtonModule:New(Properties)
 				ImageColor3 = StretchButton.AccentColor,
 			},
 		}, nil, nil, false, nil, Vector2.new(StretchButton.Size, StretchButton.Size), false),
-		Creator:DynamicShape(999, "Squircle", {
-			Name = "Highlight",
-			Size = UDim2.new(1, 0, 1, 0),
-			--Image = Properties.Window.Radius > 0 and "rbxassetid://111665032676235" or "rbxassetid://115599020983301",
-			ImageColor3 = Color3.fromHex("#ffffff"),
-			ImageTransparency = 1,
-			ZIndex = 99999,
-		}, nil, nil, false, nil, Vector2.new(StretchButton.Size, StretchButton.Size), false),
-
-		not Properties.Window.IsFlat and BorderModule:New({
-			IsSlice = false,
-			IsChange = false,
-			Size = Vector2.new(StretchButton.Size, StretchButton.Size),
-
-			IsShadow = true,
-			ShadowColor = ButtonModule.ButtonShadowColors[StretchButton.AccentColor],
-		}) or nil,
+		Highlight,
 
 		Creator:New("UIScale", {
 			Scale = 1, -- 1.3
@@ -112,6 +105,19 @@ function StretchButtonModule:New(Properties)
 			},
 		}),]]
 	}, true, false, nil, Vector2.new(StretchButton.Size, StretchButton.Size), false)
+
+	if not Properties.Window.IsFlat and Creator.EditableSupported then
+		BorderModule:New({
+			IsSlice = false,
+			IsChange = false,
+			Size = Vector2.new(StretchButton.Size, StretchButton.Size),
+
+			IsShadow = true,
+			ShadowColor = ButtonModule.ButtonShadowColors[StretchButton.AccentColor],
+
+			Parent = Frame,
+		})
+	end
 
 	local Holder = Creator:New("Frame", {
 		Size = UDim2.new(0, StretchButton.Size, 0, StretchButton.Size),
@@ -186,7 +192,7 @@ function StretchButtonModule:New(Properties)
 
 				GrabOffset = GetCursorPos(Creator:GetCursor(Input))
 
-				Creator.TweenModule:Tween(Frame.Highlight, 0.09, { ImageTransparency = 0.88 }):Play()
+				Creator.TweenModule:Tween(Highlight, 0.09, { ImageTransparency = 0.88 }):Play()
 
 				if not Properties.Window.IsFlat then
 					Creator.TweenModule:CustomTween(Frame.UIScale, 0.4, { Scale = 1.3 }, "Spring")
@@ -217,11 +223,11 @@ function StretchButtonModule:New(Properties)
 				}, "Spring")
 
 				local IsHighlight, _Result = pcall(function(...)
-					return Frame.Highlight
+					return Highlight
 				end)
 
 				if IsHighlight then
-					Creator.TweenModule:Tween(Frame.Highlight, 0.09, { ImageTransparency = 1 }):Play()
+					Creator.TweenModule:Tween(Highlight, 0.09, { ImageTransparency = 1 }):Play()
 					if not Properties.Window.IsFlat then
 						Creator.TweenModule:CustomTween(Frame.UIScale, 0.75, { Scale = 1 }, "Spring")
 					end

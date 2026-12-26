@@ -66,6 +66,8 @@ local DynamicShapeModule: Types.DynamicShapeModuleType = {
 	New = nil,
 	Init = nil,
 
+	--Supported = nil,
+
 	Shapes = {
 		["SquircleH-BorderWhite"] = {
 			Image = "rbxassetid://130825644148273",
@@ -512,6 +514,7 @@ end
 
 function DynamicShapeModule:Init(CreatorObj)
 	Creator = CreatorObj
+	--self.Supported = Supported
 
 	return self.New
 end
@@ -540,17 +543,59 @@ function DynamicShapeModule:New(
 		SetType = nil,
 	}
 
+	--[[repeat
+		task.wait()
+	until Creator.IsLoaded]]
+
+	--print(Creator.EditableSupported)
+
 	local IsTweenPlaying = false
 	local TweenId = 0
 	local CurrentShape
 
-	local ImageLabel = Creator:New(IsButton and "ImageButton" or "ImageLabel", {
-		Image = "", --
-		ScaleType = IsSlice ~= false and "Slice" or nil,
-		SliceScale = 1, --
-		ThemeTag = Properties and Properties.ThemeTag or nil,
-		BackgroundTransparency = 1,
-	}, Children)
+	if not Creator.EditableSupported and Properties and Properties.ThemeTag then
+		--print("Wa")
+		Properties.ThemeTag.BackgroundColor3 = Properties.ThemeTag.ImageColor3
+		Properties.ThemeTag.BackgroundTransparency = Properties.ThemeTag.ImageTransparency
+
+		Properties.ThemeTag.ImageColor3 = nil
+		Properties.ThemeTag.ImageTransparency = nil
+	end
+	if not Creator.EditableSupported and Properties then
+		Properties.BackgroundColor3 = Properties.ImageColor3
+		Properties.BackgroundTransparency = Properties.ImageTransparency
+
+		Properties.ImageColor3 = nil
+		Properties.ImageTransparency = nil
+
+		--print(Properties.Parent)
+	end
+
+	--[[print(
+		Properties.ThemeTag and Properties.ThemeTag.ImageColor3,
+		Properties.ThemeTag and Properties.ThemeTag.BackgroundColor3
+	)]]
+
+	local ImageLabel = Creator:New(
+		Creator.EditableSupported and (IsButton and "ImageButton" or "ImageLabel")
+			or (IsButton and "TextButton" or "Frame"),
+		{
+			Image = Creator.EditableSupported and "" or nil, --
+			ScaleType = Creator.EditableSupported and (IsSlice ~= false and "Slice" or nil) or nil,
+			SliceScale = Creator.EditableSupported and 1 or nil, --
+			ThemeTag = Properties and Properties.ThemeTag or nil,
+			BackgroundTransparency = Creator.EditableSupported and 1 or nil,
+		},
+		Children
+	)
+
+	local UICorner
+	if not Creator.EditableSupported then
+		UICorner = Creator:New("UICorner", {
+			CornerRadius = UDim.new(0, Wrapper.Radius),
+			Parent = ImageLabel,
+		})
+	end
 
 	local function ApplyShape(Shape)
 		if Shape == CurrentShape then
@@ -573,63 +618,118 @@ function DynamicShapeModule:New(
 		Wrapper.Radius = NewRadius
 		Wrapper.Type = CustomShape or Wrapper.Type
 
-		local Scale = Creator.UIScale * (CustomScale and CustomScale.Scale or 1)
-		local X = CustomSize and CustomSize.X or math.round(ImageLabel.AbsoluteSize.X / Scale)
-		local Y = CustomSize and CustomSize.Y or math.round(ImageLabel.AbsoluteSize.Y / Scale)
+		if not Creator.EditableSupported then
+			if IsTween then
+				if not IsTweenPlaying then
+					Creator.TweenModule
+						:Tween(UICorner, Time, {
+							CornerRadius = UDim.new(0, self.Radius),
+						}, Enum.EasingStyle.Quint, Enum.EasingDirection.Out)
+						:Play()
 
-		if X <= 0 or Y <= 0 or (IsTweenPlaying and not IsTween) then
-			return Wrapper
-		end
+					task.spawn(function()
+						task.wait(Time)
 
-		local Style, _, Width = GetTypeInfo(Wrapper.Type)
-		local Padding = Style == "Outer" and Width * 2 or 0
+						IsTweenPlaying = false
+					end)
+				end
 
-		if X <= Padding or Y <= Padding then
-			return Wrapper
-		end
+				IsTweenPlaying = true
+				--[[TweenId += 1
+				local Id = TweenId
 
-		local MaxRadius = math.min(X - Padding, Y - Padding) / 2
-		local ClampedRadius = math.min(NewRadius, MaxRadius)
-
-		if Width then
-			ClampedRadius = math.max(ClampedRadius, 1)
-		end
-
-		local OldRadius = CurrentShape and ImageLabel.SliceScale * CurrentShape.Radius
-		local Shape
-		if IsSlice ~= false then
-			Shape = GetShape(Wrapper.Type, ClampedRadius, X, Y)
+				task.delay(Time, function()
+					if Id == TweenId then
+						IsTweenPlaying = false
+						Wrapper:SetRadius(Wrapper.Radius)
+					end
+				end)]]
+			else
+				if not IsTweenPlaying then
+					if Wrapper.Type == "Squircle-TL-BL" then
+						UICorner.TopLeftRadius = UDim.new(0, self.Radius)
+						UICorner.TopRightRadius = UDim.new(0, 0)
+						UICorner.BottomLeftRadius = UDim.new(0, self.Radius)
+						UICorner.BottomRightRadius = UDim.new(0, 0)
+					elseif Wrapper.Type == "Squircle-TL-TR" then
+						UICorner.TopLeftRadius = UDim.new(0, self.Radius)
+						UICorner.TopRightRadius = UDim.new(0, self.Radius)
+						UICorner.BottomLeftRadius = UDim.new(0, 0)
+						UICorner.BottomRightRadius = UDim.new(0, 0)
+					elseif Wrapper.Type == "Squircle-TR-BR" then
+						UICorner.TopLeftRadius = UDim.new(0, 0)
+						UICorner.TopRightRadius = UDim.new(0, self.Radius)
+						UICorner.BottomLeftRadius = UDim.new(0, 0)
+						UICorner.BottomRightRadius = UDim.new(0, self.Radius)
+					elseif Wrapper.Type == "Squircle-BL-BR" then
+						UICorner.TopLeftRadius = UDim.new(0, 0)
+						UICorner.TopRightRadius = UDim.new(0, 0)
+						UICorner.BottomLeftRadius = UDim.new(0, self.Radius)
+						UICorner.BottomRightRadius = UDim.new(0, self.Radius)
+					else
+						UICorner.CornerRadius = UDim.new(0, self.Radius)
+					end
+				end
+			end
 		else
-			Shape = GetShape(Wrapper.Type, NewRadius > 0 and math.min(NewRadius, MaxRadius) or MaxRadius, X, Y)
-		end
+			local Scale = Creator.UIScale * (CustomScale and CustomScale.Scale or 1)
+			local X = CustomSize and CustomSize.X or math.round(ImageLabel.AbsoluteSize.X / Scale)
+			local Y = CustomSize and CustomSize.Y or math.round(ImageLabel.AbsoluteSize.Y / Scale)
 
-		ApplyShape(Shape)
-
-		local SliceScale = math.max(ClampedRadius / Shape.Radius, 0.0001)
-
-		if IsTween then
-			if OldRadius then
-				ImageLabel.SliceScale = math.max(OldRadius / Shape.Radius, 0.0001)
+			if X <= 0 or Y <= 0 or (IsTweenPlaying and not IsTween) then
+				return Wrapper
 			end
 
-			Creator.TweenModule
-				:Tween(ImageLabel, Time, {
-					SliceScale = SliceScale,
-				}, Enum.EasingStyle.Quint, Enum.EasingDirection.Out)
-				:Play()
+			local Style, _, Width = GetTypeInfo(Wrapper.Type)
+			local Padding = Style == "Outer" and Width * 2 or 0
 
-			IsTweenPlaying = true
-			TweenId += 1
-			local Id = TweenId
+			if X <= Padding or Y <= Padding then
+				return Wrapper
+			end
 
-			task.delay(Time, function()
-				if Id == TweenId then
-					IsTweenPlaying = false
-					Wrapper:SetRadius(Wrapper.Radius)
+			local MaxRadius = math.min(X - Padding, Y - Padding) / 2
+			local ClampedRadius = math.min(NewRadius, MaxRadius)
+
+			if Width then
+				ClampedRadius = math.max(ClampedRadius, 1)
+			end
+
+			local OldRadius = CurrentShape and ImageLabel.SliceScale * CurrentShape.Radius
+			local Shape
+			if IsSlice ~= false then
+				Shape = GetShape(Wrapper.Type, ClampedRadius, X, Y)
+			else
+				Shape = GetShape(Wrapper.Type, NewRadius > 0 and math.min(NewRadius, MaxRadius) or MaxRadius, X, Y)
+			end
+
+			ApplyShape(Shape)
+
+			local SliceScale = math.max(ClampedRadius / Shape.Radius, 0.0001)
+
+			if IsTween then
+				if OldRadius then
+					ImageLabel.SliceScale = math.max(OldRadius / Shape.Radius, 0.0001)
 				end
-			end)
-		else
-			ImageLabel.SliceScale = SliceScale
+
+				Creator.TweenModule
+					:Tween(ImageLabel, Time, {
+						SliceScale = SliceScale,
+					}, Enum.EasingStyle.Quint, Enum.EasingDirection.Out)
+					:Play()
+
+				IsTweenPlaying = true
+				TweenId += 1
+				local Id = TweenId
+
+				task.delay(Time, function()
+					if Id == TweenId then
+						IsTweenPlaying = false
+						Wrapper:SetRadius(Wrapper.Radius)
+					end
+				end)
+			else
+				ImageLabel.SliceScale = SliceScale
+			end
 		end
 
 		return Wrapper
@@ -663,10 +763,56 @@ function DynamicShapeModule:New(
 	end
 
 	task.spawn(function()
+		--[[repeat
+			task.wait()
+		until Creator.IsLoaded]]
 		Wrapper:SetRadius(Wrapper.Radius)
 	end)
 
-	return ImageLabel, Wrapper
+	local ImageLabelMeta
+	ImageLabelMeta = setmetatable({}, {
+		__index = function(_, Key: string)
+			if Key == "_Instance" then
+				return ImageLabel._Instance
+			end
+			if Key == "_IsDynamicShape" then
+				return true
+			end
+
+			local Value = ImageLabel[Key]
+			if typeof(Value) == "function" then
+				return function(...)
+					local Arguments = table.pack(...)
+					local First = Arguments[1] == ImageLabelMeta and 2 or 1
+					return Value(ImageLabel, table.unpack(Arguments, First, Arguments.n))
+				end
+			end
+
+			return Value
+		end,
+		__newindex = function(_, Key: string, Value: any)
+			if not Creator.EditableSupported then
+				if Key == "ImageColor3" and typeof(Value) == "Color3" then
+					ImageLabel.BackgroundColor3 = Value
+				elseif Key == "ImageTransparency" and typeof(Value) == "number" then
+					ImageLabel.BackgroundTransparency = Value
+				elseif Key == "Parent" and typeof(Value) == "table" and Value._Instance then
+					ImageLabel.Parent = Value._Instance
+				else
+					ImageLabel[Key] = Value
+				end
+			elseif Key == "Parent" and typeof(Value) == "table" and Value._Instance then
+				ImageLabel.Parent = Value._Instance
+			else
+				ImageLabel[Key] = Value
+			end
+		end,
+		__iter = function()
+			return next, ImageLabel
+		end,
+	})
+
+	return ImageLabelMeta, Wrapper
 end
 
 return DynamicShapeModule

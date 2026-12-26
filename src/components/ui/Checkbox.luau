@@ -37,6 +37,14 @@ function CheckboxModule:New(Properties)
 	Icon.Position = UDim2.new(0.5, 0, 0.5, 0)
 	Icon.ZIndex = 99999
 
+	local Background = Creator:DynamicShape(Radius, "Squircle", {
+		Size = UDim2.new(1, 0, 1, 0),
+		ThemeTag = {
+			ImageColor3 = Checkbox.Value and Checkbox.EnabledAccentColor or Checkbox.DisabledAccentColor,
+		},
+		Name = "Background",
+	})
+
 	--local Frame = Creator:DynamicShape(Radius, "Squircle", {
 	local Frame = Creator:New("TextButton", {
 		Size = UDim2.new(0, Size, 0, Size),
@@ -46,13 +54,7 @@ function CheckboxModule:New(Properties)
 		BackgroundTransparency = 1,
 		Parent = Properties.Parent,
 	}, {
-		Creator:DynamicShape(Radius, "Squircle", {
-			Size = UDim2.new(1, 0, 1, 0),
-			ThemeTag = {
-				ImageColor3 = Checkbox.Value and Checkbox.EnabledAccentColor or Checkbox.DisabledAccentColor,
-			},
-			Name = "Background",
-		}),
+		Background,
 		Icon,
 	})
 	--}, true)
@@ -72,7 +74,7 @@ function CheckboxModule:New(Properties)
 		)
 
 		Creator.TweenModule
-			:Tween(Frame.Background, 0.09, {
+			:Tween(Background, 0.09, {
 				ImageColor3 = AccentColor.Color,
 				ImageTransparency = AccentColor.Transparency,
 			})

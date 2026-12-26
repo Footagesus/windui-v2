@@ -10,12 +10,12 @@ local WindowModule = {
 }
 
 local TabModule = require(script.Parent.Tab)
-local StretchButtonModule = require(script.Parent.StretchButton)
+--local StretchButtonModule = require(script.Parent.StretchButton)
 local ModalModule = require(script.Parent.Modal)
 local ButtonModule = require(script.Parent.Button)
 local ConfigModule = require(script.Parent.Parent.Parent.modules.config)
 local TagModule = require(script.Parent.Tag)
-local SearchModule = require(script.Parent.Parent.core.search)
+--local SearchModule = require(script.Parent.Parent.core.search)
 local BottomButtonModule = require(script.Parent.BottomButton)
 local SettingsModule = require(script.Parent.Parent.core.settings)
 local AdvancedDialogModule = require(script.Parent.AdvancedDialog)
@@ -82,6 +82,7 @@ function WindowModule:New(Properties: Types.WindowPropertiesType, Library: Types
 			Tab = nil,
 			Tag = nil,
 			Dialog = nil,
+			AdvancedDialog = nil,
 
 			DarkeningFrame = nil,
 
@@ -104,7 +105,7 @@ function WindowModule:New(Properties: Types.WindowPropertiesType, Library: Types
 	Window.ElementRadius = Window.Radius - (Window.IsFlat and 9 or 4)
 
 	local IsOpening = false
-	local IsSearchBarOpened = false
+	--local IsSearchBarOpened = false
 
 	--local SettingsOpened = false
 
@@ -764,8 +765,18 @@ function WindowModule:New(Properties: Types.WindowPropertiesType, Library: Types
 	end]]
 	--
 
+	local SidebarResizeIndicator
 	local SidebarResize
 	if not Window.SidebarOnlyIcon then
+		SidebarResizeIndicator = Creator:DynamicShape(999, "Squircle", {
+			Size = UDim2.new(0, 4, 0, 56 * Creator.GlobalScale), -- UDim2.new(0, 4, 0, 64 * Creator.GlobalScale)
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UDim2.new(0.5, 0, 0.5, 0),
+			Name = "Indicator",
+			ThemeTag = {
+				ImageColor3 = "IndicatorHidden",
+			},
+		})
 		SidebarResize = Creator:New("Frame", {
 			Size = UDim2.new(0, Window.Padding, 0, (64 * Creator.GlobalScale)),
 			BackgroundTransparency = 1,
@@ -773,15 +784,7 @@ function WindowModule:New(Properties: Types.WindowPropertiesType, Library: Types
 			ZIndex = 999999999,
 			Active = true,
 		}, {
-			Creator:DynamicShape(999, "Squircle", {
-				Size = UDim2.new(0, 4, 0, 56 * Creator.GlobalScale), -- UDim2.new(0, 4, 0, 64 * Creator.GlobalScale)
-				AnchorPoint = Vector2.new(0.5, 0.5),
-				Position = UDim2.new(0.5, 0, 0.5, 0),
-				Name = "Indicator",
-				ThemeTag = {
-					ImageColor3 = "IndicatorHidden",
-				},
-			}),
+			SidebarResizeIndicator,
 		})
 	end
 
@@ -908,13 +911,15 @@ function WindowModule:New(Properties: Types.WindowPropertiesType, Library: Types
 					Name = "Panel",
 					ZIndex = -1,
 				}, {
-					Creator:DynamicShape(Window.Radius - Window.Padding, "SquircleSubtract", {
-						Size = UDim2.new(1, 0, 1, 0),
-						ThemeTag = {
-							ImageColor3 = "Background",
-						},
-						ZIndex = 999999999,
-					}),
+					Creator.EditableSupported
+							and Creator:DynamicShape(Window.Radius - Window.Padding, "SquircleSubtract", {
+								Size = UDim2.new(1, 0, 1, 0),
+								ThemeTag = {
+									ImageColor3 = "Background",
+								},
+								ZIndex = 999999999,
+							})
+						or nil,
 				}),
 				--[[Creator:New("Frame", {
 					Name = "BorderMask",
@@ -935,15 +940,17 @@ function WindowModule:New(Properties: Types.WindowPropertiesType, Library: Types
 						--BorderStrokePosition = "Inner",
 					}),
 				}),]]
-				Creator:DynamicShape(Window.Radius, "SquircleStroke_Inner_" .. Window.Padding, {
-					Size = UDim2.new(1, 0, 1, 0),
-					AnchorPoint = Vector2.new(0.5, 0.5),
-					Position = UDim2.new(0.5, 0, 0.5, 0),
-					ZIndex = 999,
-					ThemeTag = {
-						ImageColor3 = "Background",
-					},
-				}),
+				Creator.EditableSupported
+						and Creator:DynamicShape(Window.Radius, "SquircleStroke_Inner_" .. Window.Padding, {
+							Size = UDim2.new(1, 0, 1, 0),
+							AnchorPoint = Vector2.new(0.5, 0.5),
+							Position = UDim2.new(0.5, 0, 0.5, 0),
+							ZIndex = 999,
+							ThemeTag = {
+								ImageColor3 = "Background",
+							},
+						})
+					or nil,
 			}),
 		}),
 	})
@@ -985,6 +992,8 @@ function WindowModule:New(Properties: Types.WindowPropertiesType, Library: Types
 		function WindowUser:SetAnonymous(Value)
 			WindowUser.Anonymous = Value
 
+			UserFrame.Background.User.Icon.Image = ""
+
 			task.spawn(function()
 				UserFrame.Background.User.Icon.Image = Creator.Services.Players:GetUserThumbnailAsync(
 					Value and 1 or Creator.Services.Players.LocalPlayer.UserId,
@@ -1020,6 +1029,22 @@ function WindowModule:New(Properties: Types.WindowPropertiesType, Library: Types
 			return next, WindowUser
 		end,
 	}) :: any
+
+	local DragIndicatorBackground = Creator:DynamicShape(9999, "Squircle", {
+		Size = UDim2.new(1, 0, 1, 0),
+		Name = "Background",
+		ThemeTag = {
+			ImageColor3 = "Indicator",
+		},
+	}, nil, nil, true, nil, Vector2.new(Window.SidebarWidth * 2, Window.SidebarWidth), false)
+
+	local DragIndicatorBackground2 = Creator:DynamicShape(9999, "Squircle", {
+		Size = UDim2.new(1, 0, 1, 0),
+		Name = "Background2",
+		ThemeTag = {
+			ImageColor3 = "BackgroundTransparent",
+		},
+	}, nil, nil, true, nil, Vector2.new(Window.SidebarWidth * 2, Window.SidebarWidth), false)
 
 	local BottomFrame = Creator:New("Frame", {
 		Name = "Bottom",
@@ -1072,20 +1097,8 @@ function WindowModule:New(Properties: Types.WindowPropertiesType, Library: Types
 						Strength = "Medium",
 					}),
 				}),
-				Creator:DynamicShape(9999, "Squircle", {
-					Size = UDim2.new(1, 0, 1, 0),
-					Name = "Background",
-					ThemeTag = {
-						ImageColor3 = "Indicator",
-					},
-				}, nil, nil, true, nil, Vector2.new(Window.SidebarWidth * 2, Window.SidebarWidth), false),
-				Creator:DynamicShape(9999, "Squircle", {
-					Size = UDim2.new(1, 0, 1, 0),
-					Name = "Background2",
-					ThemeTag = {
-						ImageColor3 = "BackgroundTransparent",
-					},
-				}, nil, nil, true, nil, Vector2.new(Window.SidebarWidth * 2, Window.SidebarWidth), false),
+				DragIndicatorBackground,
+				DragIndicatorBackground2,
 				Creator:New("TextButton", {
 					Name = "Buttons",
 					Size = UDim2.new(1, 0, 1, 0),
@@ -1204,10 +1217,10 @@ function WindowModule:New(Properties: Types.WindowPropertiesType, Library: Types
 				end
 
 				local DragIndicatorColor =
-					Creator.ThemeModule:SetThemeTag(BottomFrame.Drag.Indicator.Background, "ImageColor3", "Indicator")
+					Creator.ThemeModule:SetThemeTag(DragIndicatorBackground, "ImageColor3", "Indicator")
 
 				Creator.TweenModule
-					:Tween(BottomFrame.Drag.Indicator.Background, 0.22, {
+					:Tween(DragIndicatorBackground, 0.22, {
 						ImageColor3 = DragIndicatorColor.Color,
 						ImageTransparency = DragIndicatorColor.Transparency,
 					})
@@ -1228,14 +1241,11 @@ function WindowModule:New(Properties: Types.WindowPropertiesType, Library: Types
 				IsDragHandleHovering = true
 
 				if not IsWindowDragHolding and not IsBottomBarOpened then
-					local DragIndicatorColor = Creator.ThemeModule:SetThemeTag(
-						BottomFrame.Drag.Indicator.Background,
-						"ImageColor3",
-						"IndicatorHold"
-					)
+					local DragIndicatorColor =
+						Creator.ThemeModule:SetThemeTag(DragIndicatorBackground, "ImageColor3", "IndicatorHold")
 
 					Creator.TweenModule
-						:Tween(BottomFrame.Drag.Indicator.Background, 0.13, {
+						:Tween(DragIndicatorBackground, 0.13, {
 							ImageColor3 = DragIndicatorColor.Color,
 							ImageTransparency = DragIndicatorColor.Transparency,
 						})
@@ -1250,14 +1260,11 @@ function WindowModule:New(Properties: Types.WindowPropertiesType, Library: Types
 				IsDragHandleHovering = false
 
 				if not IsWindowDragHolding then
-					local DragIndicatorColor = Creator.ThemeModule:SetThemeTag(
-						BottomFrame.Drag.Indicator.Background,
-						"ImageColor3",
-						"Indicator"
-					)
+					local DragIndicatorColor =
+						Creator.ThemeModule:SetThemeTag(DragIndicatorBackground, "ImageColor3", "Indicator")
 
 					Creator.TweenModule
-						:Tween(BottomFrame.Drag.Indicator.Background, 0.22, {
+						:Tween(DragIndicatorBackground, 0.22, {
 							ImageColor3 = DragIndicatorColor.Color,
 							ImageTransparency = DragIndicatorColor.Transparency,
 						})
@@ -1291,20 +1298,20 @@ function WindowModule:New(Properties: Types.WindowPropertiesType, Library: Types
 					:Play()
 
 				local BottomBarColor =
-					Creator.ThemeModule:SetThemeTag(BottomFrame.Drag.Indicator.Background2, "ImageColor3", "BottomBar")
+					Creator.ThemeModule:SetThemeTag(DragIndicatorBackground2, "ImageColor3", "BottomBar")
 
 				Creator.TweenModule
-					:Tween(BottomFrame.Drag.Indicator.Background2, 0.28, {
+					:Tween(DragIndicatorBackground2, 0.28, {
 						ImageColor3 = BottomBarColor.Color,
 						ImageTransparency = BottomBarColor.Transparency,
 					})
 					:Play()
 
 				local DragIndicatorColor =
-					Creator.ThemeModule:SetThemeTag(BottomFrame.Drag.Indicator.Background, "ImageColor3", "Indicator")
+					Creator.ThemeModule:SetThemeTag(DragIndicatorBackground, "ImageColor3", "Indicator")
 
 				Creator.TweenModule
-					:Tween(BottomFrame.Drag.Indicator.Background, 0.22, {
+					:Tween(DragIndicatorBackground, 0.22, {
 						ImageColor3 = DragIndicatorColor.Color,
 						ImageTransparency = DragIndicatorColor.Transparency,
 					})
@@ -1336,14 +1343,11 @@ function WindowModule:New(Properties: Types.WindowPropertiesType, Library: Types
 					}, Enum.EasingStyle.Exponential, Enum.EasingDirection.Out)
 					:Play()
 
-				local BottomBarColor = Creator.ThemeModule:SetThemeTag(
-					BottomFrame.Drag.Indicator.Background2,
-					"ImageColor3",
-					"BackgroundTransparent"
-				)
+				local BottomBarColor =
+					Creator.ThemeModule:SetThemeTag(DragIndicatorBackground2, "ImageColor3", "BackgroundTransparent")
 
 				Creator.TweenModule
-					:Tween(BottomFrame.Drag.Indicator.Background2, 0.13, {
+					:Tween(DragIndicatorBackground2, 0.13, {
 						ImageColor3 = BottomBarColor.Color,
 						ImageTransparency = BottomBarColor.Transparency,
 					})
@@ -1369,10 +1373,10 @@ function WindowModule:New(Properties: Types.WindowPropertiesType, Library: Types
 
 				if not IsSidebarResizeHolding then
 					local ResizeIndicatorColor =
-						Creator.ThemeModule:SetThemeTag(SidebarResize.Indicator, "ImageColor3", "IndicatorHover")
+						Creator.ThemeModule:SetThemeTag(SidebarResizeIndicator, "ImageColor3", "IndicatorHover")
 
 					Creator.TweenModule
-						:Tween(SidebarResize.Indicator, 0.13, {
+						:Tween(SidebarResizeIndicator, 0.13, {
 							ImageColor3 = ResizeIndicatorColor.Color,
 							ImageTransparency = ResizeIndicatorColor.Transparency,
 							--Size = UDim2.new(0, 4, 0, 64 * Creator.GlobalScale),
@@ -1390,10 +1394,10 @@ function WindowModule:New(Properties: Types.WindowPropertiesType, Library: Types
 
 				if not IsSidebarResizeHolding then
 					local ResizeIndicatorColor =
-						Creator.ThemeModule:SetThemeTag(SidebarResize.Indicator, "ImageColor3", "IndicatorHidden")
+						Creator.ThemeModule:SetThemeTag(SidebarResizeIndicator, "ImageColor3", "IndicatorHidden")
 
 					Creator.TweenModule
-						:Tween(SidebarResize.Indicator, 0.22, {
+						:Tween(SidebarResizeIndicator, 0.22, {
 							ImageColor3 = ResizeIndicatorColor.Color,
 							ImageTransparency = ResizeIndicatorColor.Transparency,
 							--Size = UDim2.new(0, 4, 0, 48 * Creator.GlobalScale),
@@ -1415,10 +1419,10 @@ function WindowModule:New(Properties: Types.WindowPropertiesType, Library: Types
 					ResizeStartWidth = Window.SidebarWidth
 
 					local ResizeIndicatorColor =
-						Creator.ThemeModule:SetThemeTag(SidebarResize.Indicator, "ImageColor3", "Indicator")
+						Creator.ThemeModule:SetThemeTag(SidebarResizeIndicator, "ImageColor3", "Indicator")
 
 					Creator.TweenModule
-						:Tween(SidebarResize.Indicator, 0.16, {
+						:Tween(SidebarResizeIndicator, 0.16, {
 							ImageColor3 = ResizeIndicatorColor.Color,
 							ImageTransparency = ResizeIndicatorColor.Transparency,
 							Size = UDim2.new(0, 4, 0, 64 * Creator.GlobalScale),
@@ -1450,15 +1454,15 @@ function WindowModule:New(Properties: Types.WindowPropertiesType, Library: Types
 					SidebarResizeInput = Creator:RemoveInput(Input)
 
 					local ResizeIndicatorColor =
-						Creator.ThemeModule:SetThemeTag(SidebarResize.Indicator, "ImageColor3", "IndicatorHidden")
+						Creator.ThemeModule:SetThemeTag(SidebarResizeIndicator, "ImageColor3", "IndicatorHidden")
 
 					if IsSidebarResizeHovering then
 						ResizeIndicatorColor =
-							Creator.ThemeModule:SetThemeTag(SidebarResize.Indicator, "ImageColor3", "IndicatorHover")
+							Creator.ThemeModule:SetThemeTag(SidebarResizeIndicator, "ImageColor3", "IndicatorHover")
 					end
 
 					Creator.TweenModule
-						:Tween(SidebarResize.Indicator, 0.22, {
+						:Tween(SidebarResizeIndicator, 0.22, {
 							ImageColor3 = ResizeIndicatorColor.Color,
 							ImageTransparency = ResizeIndicatorColor.Transparency,
 							Size = UDim2.new(0, 4, 0, 56 * Creator.GlobalScale),
@@ -1699,11 +1703,10 @@ function WindowModule:New(Properties: Types.WindowPropertiesType, Library: Types
 
 		Creator.TweenModule:Tween(WindowHolder.Blur.UIBlur, 0.3, { Transparency = 0 }):Play()
 
-		local DragIndicatorColor =
-			Creator.ThemeModule:SetThemeTag(BottomFrame.Drag.Indicator.Background, "ImageColor3", "Indicator")
+		local DragIndicatorColor = Creator.ThemeModule:SetThemeTag(DragIndicatorBackground, "ImageColor3", "Indicator")
 
 		Creator.TweenModule
-			:Tween(BottomFrame.Drag.Indicator.Background, 0.32, {
+			:Tween(DragIndicatorBackground, 0.32, {
 				ImageColor3 = DragIndicatorColor.Color,
 				ImageTransparency = DragIndicatorColor.Transparency,
 			}, Enum.EasingStyle.Quint, Enum.EasingDirection.Out)
@@ -1763,10 +1766,10 @@ function WindowModule:New(Properties: Types.WindowPropertiesType, Library: Types
 		Creator.TweenModule:Tween(WindowHolder.Blur.UIBlur, 0.3, { Transparency = 1 }):Play()
 
 		local DragIndicatorColor =
-			Creator.ThemeModule:SetThemeTag(BottomFrame.Drag.Indicator.Background, "ImageColor3", "IndicatorHidden")
+			Creator.ThemeModule:SetThemeTag(DragIndicatorBackground, "ImageColor3", "IndicatorHidden")
 
 		Creator.TweenModule
-			:Tween(BottomFrame.Drag.Indicator.Background, 0.37, {
+			:Tween(DragIndicatorBackground, 0.37, {
 				--Size = UDim2.new(0, Window.DragWidth - 32, 0, BottomFrame.Drag.Indicator.Size.Y.Offset),
 				ImageColor3 = DragIndicatorColor.Color,
 				ImageTransparency = DragIndicatorColor.Transparency,
@@ -1778,14 +1781,11 @@ function WindowModule:New(Properties: Types.WindowPropertiesType, Library: Types
 			}, Enum.EasingStyle.Quint, Enum.EasingDirection.Out)
 			:Play()
 
-		local BottomBarColor = Creator.ThemeModule:SetThemeTag(
-			BottomFrame.Drag.Indicator.Background2,
-			"ImageColor3",
-			"BackgroundTransparent"
-		)
+		local BottomBarColor =
+			Creator.ThemeModule:SetThemeTag(DragIndicatorBackground2, "ImageColor3", "BackgroundTransparent")
 
 		Creator.TweenModule
-			:Tween(BottomFrame.Drag.Indicator.Background2, 0.13, {
+			:Tween(DragIndicatorBackground2, 0.13, {
 				ImageColor3 = BottomBarColor.Color,
 				ImageTransparency = BottomBarColor.Transparency,
 			})
@@ -2151,6 +2151,8 @@ function WindowModule:New(Properties: Types.WindowPropertiesType, Library: Types
 		Title = "Destroy",
 		Icon = "lucide:x",
 		OnClick = function()
+			WindowDragWrapper:Enable()
+			WindowMeta:HideSomething()
 			WindowMeta:Destroy()
 		end,
 	})

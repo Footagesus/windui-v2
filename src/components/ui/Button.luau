@@ -69,6 +69,7 @@ function ButtonModule:New(Properties)
 		IconFrame = nil,
 		TitleFrame = nil,
 		ButtonFrame = nil,
+		HighlightFrame = nil,
 		HolderFrame = nil,
 
 		HideStroke = nil,
@@ -76,6 +77,7 @@ function ButtonModule:New(Properties)
 
 		SetIcon = nil,
 		SetTitle = nil,
+		SetCustomColor = nil,
 	}
 
 	local IconSize = Button.IconSize
@@ -126,6 +128,44 @@ function ButtonModule:New(Properties)
 		--TestTitle.Name = "TitleAbsoluteSize"
 	end
 
+	local Highlight = Creator:DynamicShape(Button.Radius, "Squircle", {
+		Size = UDim2.new(Button.FullWidth and 1 or 0, 0, 1, 0),
+		--Position = UDim2.new(0,0,0,0)
+		AutomaticSize = Button.FullWidth and "None" or "X",
+		--[[ThemeTag = {
+				ImageColor3 = "Black",
+			},]]
+		--[[ImageColor3 = Button.ScaleAndHighlightOnHover and Color3.fromHex("#FFFFFF")
+				or Creator.ThemeModule:GetProperty(Button.AccentColor).Transparency < 0.5 and (Creator.ColorModule:GetPerceivedBrightness(
+					Creator.ThemeModule:GetProperty(Button.AccentColor).Color
+				) > 0.45 and Color3.fromHex("#000000") or Color3.fromHex("#ffffff"))
+				or Color3.fromHex("#ffffff"),]]
+		ImageTransparency = 1, -- 0.75
+		Name = "Highlight",
+	}, {
+		Creator:New("UIListLayout", {
+			FillDirection = "Horizontal",
+			VerticalAlignment = "Center",
+			HorizontalAlignment = Button.IsTextBox and "Left" or "Center",
+			Padding = UDim.new(0, 2),
+		}),
+		Creator:New("UIPadding", {
+			PaddingLeft = UDim.new(0, Button.PaddingX),
+			PaddingRight = UDim.new(0, Button.PaddingX),
+		}),
+		Icon,
+		Title,
+	})
+
+	local Background = Creator:DynamicShape(Button.Radius, "Squircle", {
+		Name = "Background",
+		Size = UDim2.new(1, 0, 1, 0),
+		ThemeTag = (Title and not Button.IsCustomColors) and {
+			ImageColor3 = Button.AccentColor,
+		} or nil,
+		ImageTransparency = not Title and 1 or nil,
+	})
+
 	local Frame = Creator:DynamicShape(Button.Radius, "Squircle", {
 		Size = UDim2.new(Button.FullWidth and 1 or 0, 0, 1, 0),
 		--Position = UDim2.new(0,0,0,0)
@@ -154,42 +194,8 @@ function ButtonModule:New(Properties)
 			}),
 		}),
 
-		Creator:DynamicShape(Button.Radius, "Squircle", {
-			Name = "Background",
-			Size = UDim2.new(1, 0, 1, 0),
-			ThemeTag = (Title and not Button.IsCustomColors) and {
-				ImageColor3 = Button.AccentColor,
-			} or nil,
-			ImageTransparency = not Title and 1 or nil,
-		}),
-		Creator:DynamicShape(Button.Radius, "Squircle", {
-			Size = UDim2.new(Button.FullWidth and 1 or 0, 0, 1, 0),
-			--Position = UDim2.new(0,0,0,0)
-			AutomaticSize = Button.FullWidth and "None" or "X",
-			--[[ThemeTag = {
-				ImageColor3 = "Black",
-			},]]
-			--[[ImageColor3 = Button.ScaleAndHighlightOnHover and Color3.fromHex("#FFFFFF")
-				or Creator.ThemeModule:GetProperty(Button.AccentColor).Transparency < 0.5 and (Creator.ColorModule:GetPerceivedBrightness(
-					Creator.ThemeModule:GetProperty(Button.AccentColor).Color
-				) > 0.45 and Color3.fromHex("#000000") or Color3.fromHex("#ffffff"))
-				or Color3.fromHex("#ffffff"),]]
-			ImageTransparency = 1, -- 0.75
-			Name = "Highlight",
-		}, {
-			Creator:New("UIListLayout", {
-				FillDirection = "Horizontal",
-				VerticalAlignment = "Center",
-				HorizontalAlignment = Button.IsTextBox and "Left" or "Center",
-				Padding = UDim.new(0, 2),
-			}),
-			Creator:New("UIPadding", {
-				PaddingLeft = UDim.new(0, Button.PaddingX),
-				PaddingRight = UDim.new(0, Button.PaddingX),
-			}),
-			Icon,
-			Title,
-		}),
+		Background,
+		Highlight,
 	}, true)
 
 	local Holder = Creator:New("Frame", {
@@ -215,14 +221,6 @@ function ButtonModule:New(Properties)
 		}) or nil,
 		Frame,
 
-		(not Button.FlatMode and not Properties.Window.IsFlat) and BorderModule:New({
-			IsSlice = true,
-			IsChange = true,
-			IsShadow = true,
-			IsWhiteBorder = (Creator.ThemeModule:GetProperty(Button.AccentColor).Transparency ~= 0),
-			ShadowColor = not Button.IsCustomColors and self.ButtonShadowColors[Button.AccentColor]
-				or "StretchButtonShadow",
-		}) or nil,
 		--[[Creator:DynamicShape(Radius, "SquircleH-BorderWhite", {
 			Size = UDim2.new(1, 0, 1, 0),
 			ImageTransparency = 0.85,
@@ -278,10 +276,23 @@ function ButtonModule:New(Properties)
 		}),
 	})
 
+	if (not Button.FlatMode and not Properties.Window.IsFlat) and Creator.EditableSupported then
+		BorderModule:New({
+			IsSlice = true,
+			IsChange = true,
+			IsShadow = true,
+			Parent = Holder,
+			IsWhiteBorder = (Creator.ThemeModule:GetProperty(Button.AccentColor).Transparency ~= 0),
+			ShadowColor = not Button.IsCustomColors and self.ButtonShadowColors[Button.AccentColor]
+				or "StretchButtonShadow",
+		})
+	end
+
 	Button.IconFrame = Icon --
 	Button.TitleFrame = Title
 	Button.HolderFrame = Holder
 	Button.ButtonFrame = Frame
+	Button.HighlightFrame = Highlight
 
 	local function ResetSize()
 		if Frame:FindFirstChild("UIScale") and Frame.UIScale.Scale ~= 1 then
@@ -293,7 +304,7 @@ function ButtonModule:New(Properties)
 
 		local AllSize = UDim2.new(
 			0,
-			Title and (Frame.Highlight.UIListLayout.AbsoluteContentSize.X / Creator.UIScale) + (Button.PaddingX * 2)
+			Title and (Highlight.UIListLayout.AbsoluteContentSize.X / Creator.UIScale) + (Button.PaddingX * 2)
 				or Frame.AbsoluteSize.Y / Creator.UIScale,
 			Button.FullHeight and 1 or 0,
 			not Button.FullHeight and Frame.AbsoluteSize.Y / Creator.UIScale or 0
@@ -316,8 +327,8 @@ function ButtonModule:New(Properties)
 
 				Frame.AutomaticSize = "None"
 				Frame.Size = AllSize
-				Frame.Highlight.AutomaticSize = "None"
-				Frame.Highlight.Size = AllSize
+				Highlight.AutomaticSize = "None"
+				Highlight.Size = AllSize
 			end
 
 			Title.AutomaticSize = "None"
@@ -350,9 +361,9 @@ function ButtonModule:New(Properties)
 		Creator:AddSignal(Title:GetPropertyChangedSignal("TextBounds"), ResetSize)
 		Creator:AddSignal(Title:GetPropertyChangedSignal("Text"), ResetSize)
 	else
-		Frame.Highlight.UIListLayout.HorizontalAlignment = "Center"
-		Frame.Highlight.AutomaticSize = "None"
-		Frame.Highlight.Size = UDim2.new(1, 0, 1, 0)
+		Highlight.UIListLayout.HorizontalAlignment = "Center"
+		Highlight.AutomaticSize = "None"
+		Highlight.Size = UDim2.new(1, 0, 1, 0)
 		Frame.AutomaticSize = "None"
 	end
 	ResetSize()
@@ -406,6 +417,28 @@ function ButtonModule:New(Properties)
 		return self
 	end
 
+	function Button:SetCustomColor(Color, Transparency, IconColor, TextColor)
+		if not self.IsCustomColors then
+			return self
+		end
+
+		if Color then
+			Background.ImageColor3 = Color
+		end
+		if Transparency then
+			Background.ImageTransparency = Transparency
+		end
+
+		if IconColor and Icon then
+			Icon.ImageColor3 = IconColor
+		end
+		if TextColor and Title then
+			Title.TextColor3 = TextColor
+		end
+
+		return self
+	end
+
 	function Button:SetTitle(NewTitle)
 		self.Title = NewTitle
 
@@ -434,12 +467,12 @@ function ButtonModule:New(Properties)
 				IsAllowed = true
 
 				if not Button.IsTextBox then
-					Frame.Highlight.ImageColor3 = Button.ScaleAndHighlightOnHover and Color3.fromHex("#FFFFFF")
+					Highlight.ImageColor3 = Button.ScaleAndHighlightOnHover and Color3.fromHex("#FFFFFF")
 						or Creator.ThemeModule:GetProperty(Button.AccentColor).Transparency < 0.5 and (Creator.ColorModule:GetPerceivedBrightness(
 							Creator.ThemeModule:GetProperty(Button.AccentColor).Color
 						) > 0.45 and Color3.fromHex("#000000") or Color3.fromHex("#ffffff"))
 						or Creator.ThemeModule:GetProperty("Hover").Color
-					Creator.TweenModule:Tween(Frame.Highlight, 0.09, { ImageTransparency = 0.94 }):Play()
+					Creator.TweenModule:Tween(Highlight, 0.09, { ImageTransparency = 0.94 }):Play()
 				end
 				if Button.ScaleAndHighlightOnHover then
 					Creator.TweenModule:CustomTween(Frame.UIScale, 0.44, { Scale = 1.18 }, "Spring")
@@ -467,10 +500,10 @@ function ButtonModule:New(Properties)
 
 				if not Button.IsTextBox then
 					local IsHighlight, _Result = pcall(function()
-						return Frame.Highlight
+						return Highlight
 					end)
 					if IsHighlight then
-						Creator.TweenModule:Tween(Frame.Highlight, 0.14, { ImageTransparency = 1 }):Play()
+						Creator.TweenModule:Tween(Highlight, 0.14, { ImageTransparency = 1 }):Play()
 					end
 				end
 				if Button.ScaleAndHighlightOnHover then

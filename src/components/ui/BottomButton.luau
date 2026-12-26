@@ -289,9 +289,9 @@ function BottomButtonModule:Init(Properties)
 			Title,
 		})
 
-		BottomButton.Frame = Frame
-		BottomButton.IconFrame = Icon
-		BottomButton.TitleFrame = Title
+		BottomButton.Frame = Frame._Instance
+		BottomButton.IconFrame = Icon._Instance
+		BottomButton.TitleFrame = Title._Instance
 
 		Self.AllButtons[#Self.AllButtons + 1] = BottomButton
 

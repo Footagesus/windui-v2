@@ -283,6 +283,13 @@ function TabModule:Init()
 			}),
 		}, true)
 
+		local Highlight = Creator:DynamicShape(Properties.Window.Radius - Properties.Window.Padding, "Squircle", {
+			Size = UDim2.new(1, 0, 1, 0),
+			Name = "Highlight",
+			ImageColor3 = Color3.fromHex("#f7f7ff"),
+			ImageTransparency = 1, --0.95
+		})
+
 		local HolderFrame = Creator:New("Frame", {
 			Size = UDim2.new(1, 0, 0, Tab.Radius * 2),
 			Parent = Properties.Parent,
@@ -290,12 +297,7 @@ function TabModule:Init()
 			BackgroundTransparency = 1,
 		}, {
 			TabFrame,
-			Creator:DynamicShape(Properties.Window.Radius - Properties.Window.Padding, "Squircle", {
-				Size = UDim2.new(1, 0, 1, 0),
-				Name = "Highlight",
-				ImageColor3 = Color3.fromHex("#f7f7ff"),
-				ImageTransparency = 1, --0.95
-			}),
+			Highlight,
 		})
 
 		local ContentTopbar = Tab.IsTopbar
@@ -511,10 +513,10 @@ function TabModule:Init()
 		end)
 
 		local function TweenHover()
-			Creator.TweenModule:Tween(HolderFrame.Highlight, 0.12, { ImageTransparency = 0.95 }):Play()
+			Creator.TweenModule:Tween(Highlight, 0.12, { ImageTransparency = 0.95 }):Play()
 		end
 		local function TweenUnHover()
-			Creator.TweenModule:Tween(HolderFrame.Highlight, 0.2, { ImageTransparency = 1 }):Play()
+			Creator.TweenModule:Tween(Highlight, 0.2, { ImageTransparency = 1 }):Play()
 		end
 
 		local HoverAllowed = true

@@ -82,6 +82,7 @@ function ElementModule:New(Properties)
 		Frame = nil,
 		TitleFrame = nil,
 		ContentFrame = nil,
+		HighlightFrame = nil,
 	}
 
 	for Property, Value in next, Properties or {} do
@@ -251,14 +252,13 @@ function ElementModule:New(Properties)
 					})
 					:Play()]]
 
-				Holder.Highlight.ImageColor3 = Creator.ThemeModule:GetProperty(Element.BackgroundColor).Transparency
-							< 0.5
+				Highlight.ImageColor3 = Creator.ThemeModule:GetProperty(Element.BackgroundColor).Transparency < 0.5
 						and (Creator.ColorModule:GetPerceivedBrightness(
 							Creator.ThemeModule:GetProperty(Element.BackgroundColor).Color
 						) > 0.45 and Color3.fromHex("#000000") or Color3.fromHex("#ffffff"))
 					or Creator.ThemeModule:GetProperty("Hover").Color
 
-				Creator.TweenModule:Tween(Holder.Highlight, 0.09, { ImageTransparency = 0.94 }):Play()
+				Creator.TweenModule:Tween(Highlight, 0.09, { ImageTransparency = 0.94 }):Play()
 			end
 		end)
 
@@ -274,7 +274,7 @@ function ElementModule:New(Properties)
 					})
 					:Play()]]
 
-				Creator.TweenModule:Tween(Holder.Highlight, 0.09, { ImageTransparency = 1 }):Play()
+				Creator.TweenModule:Tween(Highlight, 0.09, { ImageTransparency = 1 }):Play()
 			end
 		end)
 	end
@@ -333,6 +333,7 @@ function ElementModule:New(Properties)
 	Element.Frame = Frame
 	Element.TitleFrame = Title
 	Element.ContentFrame = Content
+	Element.HighlightFrame = Highlight
 
 	function Element:SetShape(Shape)
 		FrameWrapper:SetType(Shape)

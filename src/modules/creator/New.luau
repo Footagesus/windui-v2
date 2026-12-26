@@ -40,7 +40,21 @@ function NewModule:New(Name, Properties, Children)
 			elseif Property == "FontFace" then
 				table.insert(Creator.FontObjects, Object)
 			else
-				Object[Property] = Value
+				local Success, Result = pcall(function(...)
+					if Property == "Parent" then
+						local Parent = Value
+						if typeof(Parent) == "table" then
+							Parent = Parent._Instance or Parent
+						end
+						Object.Parent = Parent
+					else
+						Object[Property] = Value
+					end
+				end)
+
+				if not Success then
+					print(Name, Property, Value, Result)
+				end
 			end
 		end
 	end
@@ -49,7 +63,40 @@ function NewModule:New(Name, Properties, Children)
 		Child.Parent = Object
 	end
 
-	return Object
+	local ObjectMeta
+	ObjectMeta = setmetatable({}, {
+		__index = function(_, Key: string)
+			if Key == "_Instance" then
+				return Object
+			end
+			if Key == "_IsDynamicShape" then
+				return false
+			end
+
+			local Value = Object[Key]
+			if typeof(Value) == "function" then
+				return function(...)
+					local Arguments = table.pack(...)
+					local First = Arguments[1] == ObjectMeta and 2 or 1
+					return Value(Object, table.unpack(Arguments, First, Arguments.n))
+				end
+			end
+
+			return Value
+		end,
+		__newindex = function(_, Key: string, Value: any)
+			if Key == "Parent" and typeof(Value) == "table" and Value._Instance then
+				Object.Parent = Value._Instance
+			else
+				Object[Key] = Value
+			end
+		end,
+		__iter = function()
+			return next, Object
+		end,
+	})
+
+	return ObjectMeta
 end
 
 function NewModule:Init(CreatorObj: Types.CreatorType): Types.NewFunc

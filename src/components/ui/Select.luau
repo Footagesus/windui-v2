@@ -63,6 +63,13 @@ function SelectModule:New(Properties)
 		}),
 	})
 
+	local Highlight = Creator:DynamicShape(Properties.Window.Radius, "Squircle", {
+		Size = UDim2.new(1, 0, 1, 0),
+		ImageColor3 = Color3.fromHex("#ffffff"),
+		ImageTransparency = 1,
+		Name = "Highlight",
+	})
+
 	local Bar = Creator:DynamicShape(Properties.Window.Radius, "Squircle", {
 		Size = UDim2.new(1, -math.round(1.5 * Creator.GlobalScale) * 2, 1, -math.round(1.5 * Creator.GlobalScale) * 2),
 		Position = UDim2.new(0.5, 0, 0.5, 0),
@@ -92,20 +99,22 @@ function SelectModule:New(Properties)
 				},
 			}),
 		}),
-		Creator:DynamicShape(Properties.Window.Radius, "Squircle", {
-			Size = UDim2.new(1, 0, 1, 0),
-			ImageColor3 = Color3.fromHex("#ffffff"),
-			ImageTransparency = 1,
-			Name = "Highlight",
-		}),
+		Highlight,
 
-		not Properties.Window.IsFlat and BorderModule:New({
-			IsSlice = true,
-			IsChange = true,
-
-			IsTransparent = true,
-		}) or nil,
+		--BarBorder,
 	})
+
+	local BarBorder = not Properties.Window.IsFlat
+			and Creator.EditableSupported
+			and BorderModule:New({
+				IsSlice = true,
+				IsChange = true,
+
+				IsTransparent = true,
+
+				Parent = Bar,
+			})
+		or nil
 
 	local function GetCursorPos(PosX)
 		return (PosX - Frame.AbsolutePosition.X) / Frame.AbsoluteSize.X
@@ -133,14 +142,16 @@ function SelectModule:New(Properties)
 			local OptionIndex = math.clamp(math.floor(CursorPosX * #Select.Options) + 1, 1, #Select.Options)
 			Select:Select(Select:GetOption(OptionIndex))
 
-			Creator.TweenModule:Tween(Bar.Highlight, 0.09, { ImageTransparency = 0.88 }):Play()
+			Creator.TweenModule:Tween(Highlight, 0.09, { ImageTransparency = 0.88 }):Play()
 			if not Properties.Window.IsFlat then
 				Creator.TweenModule:CustomTween(Bar.UIScale, 0.55, { Scale = 1.5 }, "Spring")
 
-				Creator.TweenModule:Tween(Bar.Border.BlackBorder, 0.2, { ImageTransparency = 0.9 }):Play()
-				Creator.TweenModule:Tween(Bar.Border.WhiteBorder, 0.2, { ImageTransparency = 0.8 }):Play()
-				Creator.TweenModule:Tween(Bar.Border.BlackShade, 0.2, { ImageTransparency = 0.78 }):Play()
-				Creator.TweenModule:Tween(Bar.Border.WhiteShade, 0.2, { ImageTransparency = 0.78 }):Play()
+				if BarBorder then
+					Creator.TweenModule:Tween(BarBorder.BlackBorder, 0.2, { ImageTransparency = 0.9 }):Play()
+					Creator.TweenModule:Tween(BarBorder.WhiteBorder, 0.2, { ImageTransparency = 0.8 }):Play()
+					Creator.TweenModule:Tween(BarBorder.BlackShade, 0.2, { ImageTransparency = 0.78 }):Play()
+					Creator.TweenModule:Tween(BarBorder.WhiteShade, 0.2, { ImageTransparency = 0.78 }):Play()
+				end
 				Bar.Shadow.Visible = true
 			end
 		end
@@ -193,16 +204,18 @@ function SelectModule:New(Properties)
 			--Creator.CurrentInput = nil
 			TabsHoldInput = Creator:RemoveInput(Input)
 
-			Creator.TweenModule:Tween(Bar.Highlight, 0.09, { ImageTransparency = 1 }):Play()
+			Creator.TweenModule:Tween(Highlight, 0.09, { ImageTransparency = 1 }):Play()
 			if not Properties.Window.IsFlat then
 				Creator.TweenModule
 					:Tween(Bar.UIScale, 0.54, { Scale = 1 }, Enum.EasingStyle.Quint, Enum.EasingDirection.Out)
 					:Play()
 
-				Creator.TweenModule:Tween(Bar.Border.BlackBorder, 0.2, { ImageTransparency = 1 }):Play()
-				Creator.TweenModule:Tween(Bar.Border.WhiteBorder, 0.2, { ImageTransparency = 1 }):Play()
-				Creator.TweenModule:Tween(Bar.Border.BlackShade, 0.2, { ImageTransparency = 1 }):Play()
-				Creator.TweenModule:Tween(Bar.Border.WhiteShade, 0.2, { ImageTransparency = 1 }):Play()
+				if BarBorder then
+					Creator.TweenModule:Tween(BarBorder.BlackBorder, 0.2, { ImageTransparency = 1 }):Play()
+					Creator.TweenModule:Tween(BarBorder.WhiteBorder, 0.2, { ImageTransparency = 1 }):Play()
+					Creator.TweenModule:Tween(BarBorder.BlackShade, 0.2, { ImageTransparency = 1 }):Play()
+					Creator.TweenModule:Tween(BarBorder.WhiteShade, 0.2, { ImageTransparency = 1 }):Play()
+				end
 				--Bar.Border.Visible = false
 				Bar.Shadow.Visible = false
 			end

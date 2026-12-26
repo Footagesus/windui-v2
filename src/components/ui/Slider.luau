@@ -73,6 +73,7 @@ function SliderModule:New(Properties)
 
 		HolderFrame = nil,
 		BarFrame = nil,
+		LineFrame = nil,
 	}
 
 	local BarSize = UDim2.new(0, Slider.BarSize.X, 0, Slider.BarSize.Y)
@@ -111,6 +112,15 @@ function SliderModule:New(Properties)
 		Image = "rbxassetid://115599020983301"
 	end
 	]]
+
+	local BarBackground = Creator:DynamicShape(999, "Squircle", {
+		Size = UDim2.new(1, 0, 1, 0),
+		Name = "Background",
+		ThemeTag = {
+			ImageColor3 = Slider.BarColor,
+		},
+		ZIndex = 999,
+	}, nil, nil, false, nil, Vector2.new(BarSize.X.Offset, BarSize.Y.Offset), false)
 
 	local Bar = Creator:DynamicShape(999, "Squircle", {
 		Size = BarSize,
@@ -153,12 +163,7 @@ function SliderModule:New(Properties)
 			Size = UDim2.new(1, 0, 1, 0),
 			Visible = Properties.Window.IsRefraction,
 		}),
-		not Properties.Window.IsFlat and BorderModule:New({
-			IsSlice = false,
-			IsChange = false,
-			Size = Vector2.new(BarSize.X.Offset * 1.67, BarSize.Y.Offset * 1.67),
-			IsTransparent = true,
-		}) or nil,
+		--BarBorder,
 		Creator:New("Frame", {
 			Size = UDim2.new(0, 0, 0, 0),
 			Position = UDim2.new(
@@ -171,16 +176,20 @@ function SliderModule:New(Properties)
 			BackgroundTransparency = 1,
 			Name = "TooltipHolder",
 		}),
-		Creator:DynamicShape(999, "Squircle", {
-			Size = UDim2.new(1, 0, 1, 0),
-			Name = "Background",
-			ThemeTag = {
-				ImageColor3 = Slider.BarColor,
-			},
-			ZIndex = 999,
-		}, nil, nil, false, nil, Vector2.new(BarSize.X.Offset, BarSize.Y.Offset), false),
+		BarBackground,
 		Slider.IsLabelOnBar and TextBox or nil,
 	}, nil, false, nil, Vector2.new(BarSize.X.Offset, BarSize.Y.Offset), false)
+
+	local BarBorder = not Properties.Window.IsFlat
+			and Creator.EditableSupported
+			and BorderModule:New({
+				IsSlice = false,
+				IsChange = false,
+				Size = Vector2.new(BarSize.X.Offset * 1.67, BarSize.Y.Offset * 1.67),
+				IsTransparent = true,
+				Parent = Bar,
+			})
+		or nil
 
 	local Tooltip
 	if Slider.IsTooltip then
@@ -263,41 +272,46 @@ function SliderModule:New(Properties)
 	})
 
 	local Scene
+	local SceneLine
+	local SceneAccentLine
+	SceneLine = Creator:DynamicShape(999, "Squircle", {
+		Size = UDim2.new(1, 0, 1, 0),
+		ThemeTag = {
+			ImageColor3 = Slider.SecondaryColor,
+		},
+		Name = "Line",
+	}, {
+		Creator:New("Frame", {
+			Size = UDim2.new(
+				1,
+				Slider.Thickness > BarSize.Height.Offset
+						and (-BarSize.Width.Offset - (Slider.Thickness - BarSize.Height.Offset))
+					or -Slider.Thickness,
+				0,
+				0
+			),
+			Position = UDim2.new(0.5, 0, 0.5, 0),
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			BackgroundTransparency = 1,
+			Name = "Content",
+		}, {}),
+	})
+	SceneAccentLine = Creator:DynamicShape(Properties.Window.Radius, "Squircle", {
+		Size = UDim2.new(BarXPos, 0, 1, 0),
+		Position = UDim2.new(0, 0, 0, 0),
+		ThemeTag = {
+			ImageColor3 = Slider.AccentColor,
+		},
+		Name = "AccentLine",
+	})
 	Scene = Creator:New("Frame", {
 		Size = UDim2.new(0, Line.AbsoluteSize.X / Creator.UIScale, 0, Slider.Thickness),
 		BackgroundTransparency = 1,
 		Visible = false,
 	}, {
-		Creator:DynamicShape(999, "Squircle", {
-			Size = UDim2.new(1, 0, 1, 0),
-			ThemeTag = {
-				ImageColor3 = Slider.SecondaryColor,
-			},
-			Name = "Line",
-		}, {
-			Creator:New("Frame", {
-				Size = UDim2.new(
-					1,
-					Slider.Thickness > BarSize.Height.Offset
-							and (-BarSize.Width.Offset - (Slider.Thickness - BarSize.Height.Offset))
-						or -Slider.Thickness,
-					0,
-					0
-				),
-				Position = UDim2.new(0.5, 0, 0.5, 0),
-				AnchorPoint = Vector2.new(0.5, 0.5),
-				BackgroundTransparency = 1,
-				Name = "Content",
-			}, {}),
-		}),
-		Creator:DynamicShape(Properties.Window.Radius, "Squircle", {
-			Size = UDim2.new(BarXPos, 0, 1, 0),
-			Position = UDim2.new(0, 0, 0, 0),
-			ThemeTag = {
-				ImageColor3 = Slider.AccentColor,
-			},
-			Name = "AccentLine",
-		}),
+
+		SceneLine,
+		SceneAccentLine,
 		Creator:New("Frame", {
 			Size = UDim2.new(
 				1,
@@ -349,17 +363,18 @@ function SliderModule:New(Properties)
 	Properties.RefractionLayers = {}
 
 	if Properties.RefractionLayers and Scene then
-		table.insert(Properties.RefractionLayers, Scene.Line)
-		table.insert(Properties.RefractionLayers, Scene.AccentLine)
+		table.insert(Properties.RefractionLayers, SceneLine._Instance)
+		table.insert(Properties.RefractionLayers, SceneAccentLine._Instance)
 	end
 
 	Slider.HolderFrame = Holder
 	Slider.BarFrame = Bar
+	Slider.LineFrame = Line
 
 	local function ResetDots()
 		if (math.abs(Slider.Min - Slider.Max) / Slider.Step) <= 10 then
 			for I = 0, (math.abs(Slider.Min - Slider.Max) / Slider.Step) do
-				local Dot = Creator:New("Frame", {
+				local _Dot = Creator:New("Frame", {
 					Size = UDim2.new(
 						0,
 						math.round(3.5 * Creator.GlobalScale) - 2,
@@ -441,11 +456,11 @@ function SliderModule:New(Properties)
 
 		if Scene then
 			local SceneAccentLineColor = Pos == 0
-					and Creator.ThemeModule:SetThemeTag(Scene.AccentLine, "ImageColor3", "Transparent")
-				or Creator.ThemeModule:SetThemeTag(Scene.AccentLine, "ImageColor3", Slider.AccentColor)
+					and Creator.ThemeModule:SetThemeTag(SceneAccentLine, "ImageColor3", "Transparent")
+				or Creator.ThemeModule:SetThemeTag(SceneAccentLine, "ImageColor3", Slider.AccentColor)
 
 			Creator.TweenModule
-				:Tween(Scene.AccentLine, Time, {
+				:Tween(SceneAccentLine, Time, {
 					Size = UDim2.new(
 						Pos,
 						Pos == 0 and 0 + math.round(Slider.Thickness * 2)
@@ -631,13 +646,15 @@ function SliderModule:New(Properties)
 
 					if not Slider.IsNoAnim and not Properties.Window.IsFlat then
 						Creator.TweenModule:CustomTween(Bar.UIScale, 0.67, { Scale = 1.67 }, "Spring")
-						Creator.TweenModule:Tween(Bar.Background, 0.18, { ImageTransparency = 0.88 }):Play()
+						Creator.TweenModule:Tween(BarBackground, 0.18, { ImageTransparency = 0.88 }):Play()
 						--Creator.TweenModule:Tween(Bar.Glass, 0.18, { ImageTransparency = 0.6 }):Play()
 
-						Creator.TweenModule:Tween(Bar.Border.BlackBorder, 0.18, { ImageTransparency = 0.9 }):Play()
-						Creator.TweenModule:Tween(Bar.Border.WhiteBorder, 0.18, { ImageTransparency = 0.8 }):Play()
-						Creator.TweenModule:Tween(Bar.Border.BlackShade, 0.18, { ImageTransparency = 0.78 }):Play()
-						Creator.TweenModule:Tween(Bar.Border.WhiteShade, 0.18, { ImageTransparency = 0.78 }):Play()
+						if BarBorder then
+							Creator.TweenModule:Tween(BarBorder.BlackBorder, 0.18, { ImageTransparency = 0.9 }):Play()
+							Creator.TweenModule:Tween(BarBorder.WhiteBorder, 0.18, { ImageTransparency = 0.8 }):Play()
+							Creator.TweenModule:Tween(BarBorder.BlackShade, 0.18, { ImageTransparency = 0.78 }):Play()
+							Creator.TweenModule:Tween(BarBorder.WhiteShade, 0.18, { ImageTransparency = 0.78 }):Play()
+						end
 
 						if Slider.IsLabelOnBar then
 							local TextBoxOnScaleColor =
@@ -697,15 +714,17 @@ function SliderModule:New(Properties)
 								:Play()
 						end
 						Creator.TweenModule
-							:Tween(Bar.Background, 0.18, {
+							:Tween(BarBackground, 0.18, {
 								ImageTransparency = 0,
 							})
 							:Play()
 						--Creator.TweenModule:Tween(Bar.Glass, 0.18, { ImageTransparency = 1 }):Play()
-						Creator.TweenModule:Tween(Bar.Border.BlackBorder, 0.18, { ImageTransparency = 1 }):Play()
-						Creator.TweenModule:Tween(Bar.Border.WhiteBorder, 0.18, { ImageTransparency = 1 }):Play()
-						Creator.TweenModule:Tween(Bar.Border.BlackShade, 0.18, { ImageTransparency = 1 }):Play()
-						Creator.TweenModule:Tween(Bar.Border.WhiteShade, 0.18, { ImageTransparency = 1 }):Play()
+						if BarBorder then
+							Creator.TweenModule:Tween(BarBorder.BlackBorder, 0.18, { ImageTransparency = 1 }):Play()
+							Creator.TweenModule:Tween(BarBorder.WhiteBorder, 0.18, { ImageTransparency = 1 }):Play()
+							Creator.TweenModule:Tween(BarBorder.BlackShade, 0.18, { ImageTransparency = 1 }):Play()
+							Creator.TweenModule:Tween(BarBorder.WhiteShade, 0.18, { ImageTransparency = 1 }):Play()
+						end
 
 						if Slider.IsLabelOnBar then
 							local TextBoxOnScaleColor =

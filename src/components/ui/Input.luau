@@ -87,17 +87,19 @@ function InputModule:New(Properties)
 	end
 
 	--if Input.OnChange then
-	Creator:AddSignal(Frame.ButtonFrame.Highlight.TextBox.FocusLost, function(EnterPressed)
-		Input:Set(Frame.ButtonFrame.Highlight.TextBox.Text, true, EnterPressed)
+
+	Creator:AddSignal(Frame.HighlightFrame.TextBox.FocusLost, function(EnterPressed)
+		Input:Set(Frame.HighlightFrame.TextBox.Text, true, EnterPressed)
 	end)
+
 	--end
 
 	if Input.StrokeColor then
-		Creator:AddSignal(Frame.ButtonFrame.Highlight.TextBox.Focused, function()
+		Creator:AddSignal(Frame.HighlightFrame.TextBox.Focused, function()
 			Frame:ShowStroke(Input.StrokeColor)
 		end)
 
-		Creator:AddSignal(Frame.ButtonFrame.Highlight.TextBox.FocusLost, function(EnterPressed)
+		Creator:AddSignal(Frame.HighlightFrame.TextBox.FocusLost, function(EnterPressed)
 			Frame:HideStroke()
 		end)
 	end

@@ -125,6 +125,7 @@ function DropdownModule:New(Properties)
 				--ThemeTag = {
 				--BackgroundColor3 = "Dropdown",
 				--},
+				Visible = Creator.EditableSupported,
 			}, {
 				Creator:New("UICorner", {
 					CornerRadius = UDim.new(1, 0),
@@ -362,21 +363,27 @@ function DropdownModule:New(Properties)
 			})
 			:Play()
 
-		Creator.TweenModule:CustomTween(Menu, 0.6, {
+		local SizeTween = Creator.TweenModule:Tween(Menu, 0.6, {
 			Size = UDim2.new(
 				0,
 				math.round(Properties.HoldFrame.AbsoluteSize.X / Creator.UIScale) / 2,
 				0,
 				math.round(Properties.HoldFrame.AbsoluteSize.X / Creator.UIScale) / 1.75
 			),
+		}, Enum.EasingStyle.Exponential, Enum.EasingDirection.Out)
+		SizeTween:Play()
+		Creator.TweenModule:CustomTween(Menu, 0.6, {
 			Position = GetMenuPos(),
 		}, "Spring")
 
 		task.spawn(function()
 			task.wait(0.09)
 			if not IsClosing then
+				SizeTween:Pause()
+				--SizeTween = nil
+
 				Creator.TweenModule
-					:Tween(Menu, 0.43, {
+					:Tween(Menu, 0.49, {
 						Size = UDim2.new(0, Dropdown.Width, 0, Content.AbsoluteSize.Y / Creator.UIScale),
 					}, Enum.EasingStyle.Quint, Enum.EasingDirection.Out)
 					:Play()
@@ -387,6 +394,7 @@ function DropdownModule:New(Properties)
 					if not IsClosing then
 						--MenuWrapper:SetType("Squircle")
 						--MenuWrapper:SetRadius(Properties.Window.Radius, true, 0.45)
+						MenuBackgroundWrapper:SetRadius(Menu.Size.Y.Offset / 2)
 						MenuBackgroundWrapper:SetRadius(Dropdown.Radius, true, 0.45)
 
 						Menu:FindFirstChild("Transparency").UICorner.CornerRadius = UDim.new(0, Menu.Size.Y.Offset / 2)
@@ -694,7 +702,7 @@ function DropdownModule:New(Properties)
 					or "DropdownOptionCheckmarkIconSelected",
 			}
 
-			local Hovering = false
+			local _Hovering = false
 
 			if Dropdown.Advanced then
 				Option.OptionColor = Option.SelectedOptionColor
@@ -798,19 +806,21 @@ function DropdownModule:New(Properties)
 				}),
 			}, true)
 
-			local Holder = Creator:New("Frame", {
+			local Highlight = Creator:DynamicShape(Dropdown.Radius - Dropdown.Padding, "Squircle", {
+				Name = "Highlight",
+				--ImageColor3 =
+				Size = UDim2.new(1, 0, 1, 0),
+				ImageTransparency = 1,
+			})
+
+			local _Holder = Creator:New("Frame", {
 				Size = UDim2.new(1, 0, 0, 0),
 				AutomaticSize = "Y",
 				BackgroundTransparency = 1,
 				Parent = Content,
 			}, {
 				Frame,
-				Creator:DynamicShape(Dropdown.Radius - Dropdown.Padding, "Squircle", {
-					Name = "Highlight",
-					--ImageColor3 =
-					Size = UDim2.new(1, 0, 1, 0),
-					ImageTransparency = 1,
-				}),
+				Highlight,
 			})
 
 			function Option:Set(Type)
@@ -924,7 +934,7 @@ function DropdownModule:New(Properties)
 			end)
 
 			Creator.ThemeModule.OnThemeChange:Connect(function()
-				Holder.Highlight.ImageColor3 = Creator.ThemeModule:GetProperty(Option.OptionColor).Transparency < 0.5
+				Highlight.ImageColor3 = Creator.ThemeModule:GetProperty(Option.OptionColor).Transparency < 0.5
 						and (Creator.ColorModule:GetPerceivedBrightness(
 							Creator.ThemeModule:GetProperty(Option.OptionColor).Color
 						) > 0.45 and Color3.fromHex("#000000") or Color3.fromHex("#ffffff"))
@@ -933,7 +943,7 @@ function DropdownModule:New(Properties)
 
 			Creator:AddSignal(Frame.MouseEnter, function(Input: InputObject)
 				--if not Option.Selected then
-				Hovering = true
+				_Hovering = true
 
 				--[[local HoverColor = Creator.ThemeModule:SetThemeTag(Frame, "ImageColor3", "DropdownOptionHover")
 
@@ -946,19 +956,19 @@ function DropdownModule:New(Properties)
 						:Play()
 						]]
 
-				Holder.Highlight.ImageColor3 = Creator.ThemeModule:GetProperty(Option.OptionColor).Transparency < 0.5
+				Highlight.ImageColor3 = Creator.ThemeModule:GetProperty(Option.OptionColor).Transparency < 0.5
 						and (Creator.ColorModule:GetPerceivedBrightness(
 							Creator.ThemeModule:GetProperty(Option.OptionColor).Color
 						) > 0.45 and Color3.fromHex("#000000") or Color3.fromHex("#ffffff"))
 					or Creator.ThemeModule:GetProperty("Hover").Color
 
-				Creator.TweenModule:Tween(Holder.Highlight, 0.12, { ImageTransparency = 0.94 }):Play()
+				Creator.TweenModule:Tween(Highlight, 0.12, { ImageTransparency = 0.94 }):Play()
 				--end
 			end)
 
 			Creator:AddSignal(Frame.InputEnded, function(Input: InputObject)
 				if Creator:IsInputMove(Input) then
-					Hovering = false
+					_Hovering = false
 
 					--[[local DefaultColor = Creator.ThemeModule:SetThemeTag(
 						Frame,
@@ -974,7 +984,7 @@ function DropdownModule:New(Properties)
 							)
 							:Play()]]
 
-					Creator.TweenModule:Tween(Holder.Highlight, 0.12, { ImageTransparency = 1 }):Play()
+					Creator.TweenModule:Tween(Highlight, 0.12, { ImageTransparency = 1 }):Play()
 				end
 			end)
 		end
