@@ -25,7 +25,7 @@ WindUI:KeySystem({
 	Icon = "solar:notebook-minimalistic-bold",
 	Title = "WindUI V2",
 	Author = "Key system",
-	Body = "Note",
+	Body = "Key system preview. \n\nKey: 1234",
 	GetKey = "text-or-url-to-copy",
 	--Radius = 18,
 	Thumbnail = {

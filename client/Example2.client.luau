@@ -88,7 +88,7 @@ WindUI:KeySystem({
 	IconColor = AccentColor,
 	Title = "[ANOTHER_HUB]",
 	Author = "Key system",
-	Body = "bbbbb bbbbb bbbbb bbbbb bbbbb bbbbb bbbbb bbbbb bbbbb bbbbb bbbbb bbbbb bbbbb bbbbb bbbbb bbbbb bbbbb bbbbb bbbbb bbbbb bbbbb bbbbb bbbbb bbbbb bbbbb bbbbb bbbbb bbbbb bbbbb bbbbb bbbbb bbbbb bbbbb bbbbb bbbbb bbbbb bbbbb bbbbb bbbbb bbbbb bbbbb bbbbb bbbbb bbbbb bbbbb bbbbb bbbbb bbbbb bbbbb bbbbb bbbbb bbbbb bbbbb bbbbb bbbbb bbbbb ",
+	Body = "Key system preview. \n\nKey: 1234",
 	GetKey = "text-or-url-to-copy", --
 	ButtonAccentColor = AccentColor,
 	ButtonTitleColor = AccentForegroundColor,
