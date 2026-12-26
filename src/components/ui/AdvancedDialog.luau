@@ -29,6 +29,8 @@ function AdvancedDialogModule:New(Properties)
 
 		CanClose = Properties.CanClose or false,
 
+		BackgroundColor = Properties.BackgroundColor or "Background",
+
 		Open = nil,
 		Close = nil,
 
@@ -73,6 +75,7 @@ function AdvancedDialogModule:New(Properties)
 		Parent = Properties.Window.DarkeningFrame,
 		Window = Properties.Window,
 		Radius = math.round(Properties.Window.Radius * 1.28),
+		BackgroundColor = Dialog.BackgroundColor,
 		Size = Dialog.Size,
 	})
 	Modal.HolderFrame.AnchorPoint = Vector2.new(0.5, 0.5)
@@ -153,7 +156,7 @@ function AdvancedDialogModule:New(Properties)
 					ZIndex = 99999999,
 				}, {
 					Creator:New("UIPadding", {
-						PaddingLeft = UDim.new(0, Dialog.Padding / 2),
+						PaddingLeft = UDim.new(0, (Dialog.Padding / 2) + 4),
 						--PaddingRight = UDim.new(0, (TopbarHeight - CloseButtonSize) / 2),
 					}),
 				}),
@@ -177,7 +180,7 @@ function AdvancedDialogModule:New(Properties)
 						--AnchorPoint = Vector2.new(0, 1),
 						--Position = UDim2.new(0, 0, 1, 0),
 						ThemeTag = {
-							ImageColor3 = "Background",
+							ImageColor3 = Dialog.BackgroundColor,
 						},
 					}, {
 						Creator:New("UIGradient", {
@@ -261,7 +264,7 @@ function AdvancedDialogModule:New(Properties)
 				AnchorPoint = Vector2.new(0, 1),
 				Position = UDim2.new(0, 0, 1, 0),
 				ThemeTag = {
-					ImageColor3 = "Background",
+					ImageColor3 = Dialog.BackgroundColor,
 				},
 			}, {
 				Creator:New("UIGradient", {
