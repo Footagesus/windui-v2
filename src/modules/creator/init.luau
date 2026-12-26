@@ -388,7 +388,7 @@ function Creator:Init(LibraryObj: Types.LibraryType)
 	end)
 
 	if Success and Result then
-		--self.EditableSupported = true
+		self.EditableSupported = true
 		self.IsLoaded = true
 	else
 		self.EditableSupported = false
