@@ -12,3 +12,6 @@ darklua.config.json
 TODO.md
 Introducing.md
 tree.json
+
+.DS_Store
+**/.DS_Store
