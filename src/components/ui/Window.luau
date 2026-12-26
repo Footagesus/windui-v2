@@ -1813,6 +1813,8 @@ function WindowModule:New(Properties: Types.WindowPropertiesType, Library: Types
 				if IsDestroy then
 					WindowHolder:Destroy()
 
+					_WindowActivity:Hide(true)
+
 					--Window = nil
 				end
 			end

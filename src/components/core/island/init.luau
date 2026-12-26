@@ -134,7 +134,7 @@ function IslandModule:New(Properties)
 				ImageColor3 = "IslandStrokeTransparent",
 			},
 		}, {
-
+			Background,
 			Creator:New("Frame", {
 				Size = UDim2.new(1, -4, 1, -4),
 				AnchorPoint = Vector2.new(0.5, 0.5),
@@ -334,6 +334,7 @@ function IslandModule:New(Properties)
 				if HoldDuration >= Island.OpenHoldDuration then
 					Island.BigOpened = true
 					IsLastBigOpened = true
+					Island.BigCurrentActivity = Island.CurrentActivity
 
 					Island:RefreshActivities()
 
@@ -499,10 +500,18 @@ function IslandModule:New(Properties)
 		local CurrentRefreshing = Creator:GenerateGUID()
 		local CurrentOpened = Creator:GenerateGUID()
 
-		if self.BigCurrentActivity and self.BigCurrentActivity.Hidden then
+		if
+			self.BigCurrentActivity
+			and (
+				self.BigCurrentActivity.Hidden
+				or self.Activities[self.BigCurrentActivity.ID] ~= self.BigCurrentActivity
+			)
+		then
 			self.BigCurrentActivity = nil
 			self.BigOpened = false
 			--CurrentActivityHolding = nil
+		elseif self.BigOpened and not self.BigCurrentActivity then
+			self.BigOpened = false
 		end
 
 		self.Opened = CurrentOpened
@@ -510,10 +519,19 @@ function IslandModule:New(Properties)
 		SmallFrame.Parent = Frame.Small:FindFirstChild("Transparency")
 		BigFrame.Parent = Frame.Big:FindFirstChild("Transparency")
 
-		if not self.CurrentActivity or self.CurrentActivity.Hidden then
+		if
+			not self.CurrentActivity
+			or self.CurrentActivity.Hidden
+			or self.Activities[self.CurrentActivity.ID] ~= self.CurrentActivity
+		then
 			self.CurrentActivity = GetEarliest(self.Activities)
 
 			--print("a")
+		end
+
+		if self.CurrentActivity then
+			Holder.Visible = true
+			self.Closed = nil
 		end
 
 		SetColors(Frame, Stroke, Background, SmallFrame, "")
@@ -591,6 +609,41 @@ function IslandModule:New(Properties)
 			ClearSide(BigFrame.Left, true)
 			ClearSide(BigFrame.Footer, true)
 			ClearSide(BigFrame.Right, true)
+
+			if not self.BigOpened and self.Refreshing == CurrentRefreshing and not GetEarliest(self.Activities) then
+				task.wait(0.1)
+
+				if self.Refreshing == CurrentRefreshing and not GetEarliest(self.Activities) then
+					local CurrentClosed = Creator:GenerateGUID()
+
+					self.Closed = CurrentClosed
+					self.Opened = nil
+
+					Creator.TweenModule
+						:Tween(
+							Frame,
+							0.75,
+							{ Size = UDim2.new(0, 0, 0, 0) },
+							Enum.EasingStyle.Quint,
+							Enum.EasingDirection.Out
+						)
+						:Play()
+
+					task.spawn(function()
+						task.wait(0.11)
+
+						SetColors(Frame, Stroke, Background, SmallFrame, "Transparent")
+					end)
+
+					task.spawn(function()
+						task.wait(0.5)
+
+						if self.Closed == CurrentClosed and not GetEarliest(self.Activities) then
+							Holder.Visible = false
+						end
+					end)
+				end
+			end
 
 			if not self.BigOpened and self.Refreshing == CurrentRefreshing then
 				if self.CurrentActivity and not self.CurrentActivity.Hidden then
@@ -829,51 +882,19 @@ function IslandModule:New(Properties)
 						:Play()
 
 					task.spawn(function()
-						if self.CurrentActivity then
-							task.wait(0.4) -- tr ^
+						print(self.Activities, self.CurrentActivity)
+						task.wait(0.4) -- tr ^
 
-							if self.Refreshing == CurrentRefreshing then
-								self.Refreshing = nil
+						if self.Refreshing == CurrentRefreshing then
+							self.Refreshing = nil
 
-								SmallFrame.Parent = Frame.Small.Static
-							end
-						else
-							task.wait(0.1)
-							local CurrentClosed = Creator:GenerateGUID()
-
-							self.Closed = Creator:GenerateGUID()
-							self.Opened = nil
-
-							Creator.TweenModule
-								:Tween(
-									Frame,
-									0.75,
-									{ Size = UDim2.new(0, 0, 0, 0) },
-									Enum.EasingStyle.Quint,
-									Enum.EasingDirection.Out
-								)
-								:Play()
-
-							task.spawn(function()
-								task.wait(0.11)
-
-								SetColors(Frame, Stroke, Background, SmallFrame, "Transparent")
-							end)
-
-							task.spawn(function()
-								task.wait(0.5)
-
-								if self.Closed == CurrentClosed then
-									Holder.Visible = false
-									--DragWrapper:Disable()
-								end
-							end)
+							SmallFrame.Parent = Frame.Small.Static
 						end
 					end)
 				end
 			end
 
-			local BigCurrentActivity = Island.BigCurrentActivity or Island.CurrentActivity
+			local BigCurrentActivity = Island.BigCurrentActivity
 
 			if self.BigOpened and BigCurrentActivity and BigCurrentActivity.OpenBigOnHold then
 				Frame.Big.Visible = true
@@ -978,7 +999,7 @@ function IslandModule:New(Properties)
 		end
 		function Activity:ShowAsBig()
 			Island.BigOpened = true
-			IsLastBigOpened = true
+			--IsLastBigOpened = true
 
 			Island.BigCurrentActivity = self
 
@@ -996,10 +1017,15 @@ function IslandModule:New(Properties)
 		end
 		function Activity:Hide(IsDestroy)
 			self.Hidden = true
+			IsLastBigOpened = false
 
-			Island.Activities[Activity.ID] = nil
+			if IsDestroy then
+				Island.Activities[Activity.ID] = nil
 
-			if not IsDestroy then
+				if Island.CurrentActivity == self then
+					Island.CurrentActivity = nil
+				end
+			else
 				HiddenActivities[Activity.ID] = Activity
 			end
 
