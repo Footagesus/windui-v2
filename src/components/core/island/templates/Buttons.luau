@@ -45,7 +45,7 @@ function ButtonsTemplate:New(Properties) -- `:New(Properties)` is important
 		Action.PaddingX = math.round(7 * Creator.GlobalScale)
 		Action.Parent = Frame
 		Action.FlatMode = true
-		Action.AccentColor = Action.AccentColor or "Button2"
+		Action.AccentColor = Action.AccentColor or "Button3"
 		Action.TitleColor = Action.TitleColor or "Foreground"
 
 		--local Button =

@@ -17,6 +17,7 @@ return function(Creator: Types.CreatorType)
 
 		Button = "StretchButton2",
 		Button2 = "StretchButton",
+		Button3 = "Button2",
 
 		Hover2 = Creator:SetColor("Hover", 0.89),
 		Hover3 = Creator:SetColor("Hover", 0.97),
@@ -249,7 +250,8 @@ return function(Creator: Types.CreatorType)
 		UserFrameHover = "Hover",
 
 		UserFrame = Creator:SetColor("Hover", 1),
-		UserIcon = "Hover",
+		--UserIcon = "Hover",
+		UserIcon = "Panel",
 		UserFrameTitle = "Foreground",
 		UserFrameContent = Creator:SetColor("Foreground", 0.3),
 	}

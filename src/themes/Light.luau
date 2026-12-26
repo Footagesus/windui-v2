@@ -91,6 +91,7 @@ return function(Creator: Types.CreatorType)
 
 		Button = Creator:SetColor("White", 0.55),
 		Button2 = Creator:SetColor("Foreground", 0.55),
+		Button3 = Creator:SetColor("Foreground", 0.9),
 
 		StretchButtonShadow = Creator:SetColor(Color3.fromHex("#000000"), 0.94),
 
