@@ -60,12 +60,14 @@ jobs:
                   if [ -n "$DISCORD_ROLE_ID" ]; then
                     CONTENT="<@&$DISCORD_ROLE_ID>"
                   fi
+                  TIMESTAMP="$(date -u +%s)"
 
                   jq -n \
                     --arg content "$CONTENT" \
-                    --arg title "New WindUI v2 release: $TAG" \
+                    --arg title "New v2 release: $TAG" \
                     --arg url "https://github.com/$REPOSITORY/releases/tag/$TAG" \
                     --arg repository "$REPOSITORY" \
+                    --arg timestamp "$TIMESTAMP" \
                     --rawfile description release-notes.md \
                     '{
                       content: $content,
@@ -77,6 +79,9 @@ jobs:
                         author: {
                           name: $repository,
                           url: ("https://github.com/" + $repository)
+                        },
+                        footer: {
+                          text: ("<t:" + $timestamp + ":F>")
                         }
                       }]
                     }' |

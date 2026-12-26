@@ -34,11 +34,36 @@ jobs:
               run: rokit install
 
             - name: Build
+              id: build
+              continue-on-error: true
+              shell: bash
               run: npm run bundle
 
             - name: Upload bundle
+              if: steps.build.outcome == 'success'
               uses: actions/upload-artifact@v4
               with:
                   name: windui-v2-pr-${{ github.event.pull_request.number }}
                   path: dist/main.luau
                   if-no-files-found: error
+
+            - name: Prepare result for PR comment
+              if: always()
+              env:
+                  PR_NUMBER: ${{ github.event.pull_request.number }}
+                  HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+              run: |
+                  mkdir -p pr-result
+                  printf '%s\n' "$PR_NUMBER" > pr-result/pr_number
+                  printf '%s\n' "$HEAD_SHA" > pr-result/sha
+
+            - name: Upload PR result
+              if: always()
+              uses: actions/upload-artifact@v4
+              with:
+                  name: pr-result
+                  path: pr-result/
+
+            - name: Fail workflow if build failed
+              if: steps.build.outcome == 'failure'
+              run: exit 1
