@@ -2067,9 +2067,9 @@ function WindowModule:New(Properties: Types.WindowPropertiesType, Library: Types
 				--task.wait()
 
 				Dialog.Opened = true
-				self.ActiveDialogs[Dialog.Index] = Dialog
+				Window.ActiveDialogs[Dialog.Index] = Dialog
 
-				self:ShowSomething()
+				Window:ShowSomething()
 				Frame:Open()
 			end)
 
