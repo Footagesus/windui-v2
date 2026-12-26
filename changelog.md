@@ -1,5 +1,11 @@
-# 2.0.0
+# 2.0.1
 
-WindUI V2 Release
+## Patch #1
 
-Please keep in mind that I released this project earlier than intended, so it will contain bugs. Also, I haven’t had time to implement themes or finish writing the documentation
+- fix: fixed an issue where `EditableImage` objects failed to load (background, etc) (i think its also bugged, idk)
+- fix: changed element background color in settings
+- fix: settings now bigger
+- fix: calibrate frame
+- fix: island button color in light theme
+- feat: added `ActionsSeparated` for `AdvancedDialog` element
+- feat: added `BackgroundColor` for `AdvancedDialog` element
