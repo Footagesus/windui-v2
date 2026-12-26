@@ -24,6 +24,8 @@ return function(Creator: Types.CreatorType)
 		Panel = Creator:SetColor(Color3.fromHex("#19191A"), 0),
 		Element = Creator:SetColor(Color3.fromHex("#242426"), 0),
 
+		Element2 = Creator:SetColor(Color3.fromHex("#1b1b1c"), 0),
+
 		White = Creator:SetColor(Color3.fromHex("#FFFFFF"), 0),
 		Black = Creator:SetColor(Color3.fromHex("#000000"), 0),
 
