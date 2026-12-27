@@ -54,9 +54,8 @@ function DragModule:New(FrameToMove, FramesThatMove, OnHold, OnRelease, OnMove, 
 					--Creator.CurrentInput = MoveFrameInput
 					--CurrentFingerInput = Input
 
-					CurrentPos = Creator.Services.UserInputService.MouseEnabled
-							and Creator.Services.UserInputService:GetMouseLocation()
-						or Input.Position
+					CurrentPos = Creator:GetCursor(Input)
+					CurrentPos = Vector2.new(CurrentPos.X / Creator.UIScale, CurrentPos.Y / Creator.UIScale)
 
 					CurrentFramePos = FrameToMove.Position
 
@@ -100,9 +99,8 @@ function DragModule:New(FrameToMove, FramesThatMove, OnHold, OnRelease, OnMove, 
 						return
 					end
 
-					local NewPos = Creator.Services.UserInputService.MouseEnabled
-							and Creator.Services.UserInputService:GetMouseLocation()
-						or Input.Position
+					local NewPos = Creator:GetCursor(Input)
+					NewPos = Vector2.new(NewPos.X / Creator.UIScale, NewPos.Y / Creator.UIScale)
 
 					local NewFramePos = CurrentFramePos
 						+ (UDim2.fromOffset(NewPos.X, NewPos.Y) - UDim2.fromOffset(CurrentPos.X, CurrentPos.Y))
