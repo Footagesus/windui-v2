@@ -1,11 +1,8 @@
 # 2.0.1
 
-## Patch #1
+## Patch #2
 
-- fix: fixed an issue where `EditableImage` objects failed to load (background, etc) (i think its also bugged, idk)
-- fix: changed element background color in settings
-- fix: settings now bigger
-- fix: calibrate frame
-- fix: island button color in light theme
-- feat: added `ActionsSeparated` for `AdvancedDialog` element
-- feat: added `BackgroundColor` for `AdvancedDialog` element
+- feat: `StrokeColor` to `Activity` (island)
+- feat: `SubIcon` for `Title` template (island activity)
+- feat: `User` in settings
+- fix: `Group` element shape
