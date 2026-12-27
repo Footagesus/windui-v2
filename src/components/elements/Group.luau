@@ -17,7 +17,7 @@ function GroupElement:New(Properties)
 		AutomaticSize = "Y",
 		Name = "Group",
 		ThemeTag = {
-			ImageColor3 = "Element",
+			ImageColor3 = Properties.BackgroundColor or "Element",
 		},
 	}, {
 		Properties.Creator:New("UIListLayout", {
