@@ -844,7 +844,7 @@ Tabs.IslandTab:ButtonGroup({
 			TitleColor = "Black",
 			IconColor = "Black",
 			OnClick = function()
-				local AddTime = os.time() + (0.2 * 60)
+				local AddTime = os.time() + (10 * 60)
 
 				local IsPaused = false
 				local PausedRemaining = 0
@@ -912,6 +912,8 @@ Tabs.IslandTab:ButtonGroup({
 					SmallLeftIcon = "sfsymbols:alarmFill",
 					SmallLeftIconColor = "Orange",
 					SmallLeftIconSize = 22,
+
+					StrokeColor = "OrangeHalfTransparent",
 
 					--big
 
@@ -1023,6 +1025,8 @@ Tabs.IslandTab:ButtonGroup({
 
 					OpenBigOnHold = true,
 
+					StrokeColor = "BlueHalfTransparent",
+
 					--BigSize = Vector2.new(320, 66+),
 					BigLeft = {
 						WindUI.Island.Templates:Title({
@@ -1086,6 +1090,8 @@ Tabs.IslandTab:ButtonGroup({
 					SmallRightIcon = "solar:earth-bold",
 					SmallRightIconColor = "Green",
 					SmallRightIconSize = 22,
+
+					StrokeColor = "GreenHalfTransparent",
 
 					OpenBigOnHold = true,
 

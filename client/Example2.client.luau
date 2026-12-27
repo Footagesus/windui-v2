@@ -1,17 +1,18 @@
-local WindUI
+local ReplicatedStorage = game.ReplicatedStorage
+local Types = require(ReplicatedStorage.WindUI.types)
+
+local WindUI: Types.LibraryType
 local IsExploit = writefile and true or false
 
 if IsExploit then
-	local WindUILoader =
+	--[[local WindUILoader =
 		loadstring(game:HttpGet("https://github.com/Footagesus/windui-v2/releases/latest/download/main.luau"))
 	if WindUILoader then
 		WindUI = WindUILoader()
-	end
+	end]]
+	WindUI = _G.WindUI
 else
-	local ReplicatedStorage = game.ReplicatedStorage
-	local Types = require(ReplicatedStorage.WindUI.types)
-
-	WindUI = require(ReplicatedStorage.WindUI) :: Types.LibraryType
+	WindUI = require(ReplicatedStorage.WindUI)
 end
 
 local AccentColor = "Yellow"
@@ -195,6 +196,7 @@ local Tabs = {
 	Keybind = CreateTab("Keybind"),
 	Dialog = CreateTab("Dialog"),
 	Checkbox = CreateTab("Checkbox"),
+	Island = CreateTab("Island"),
 }
 
 --[[Window:Tag({
@@ -634,7 +636,7 @@ Tabs.Colorpicker:Colorpicker({
 	end,
 })]]
 
-local AdvancedDropdown = Tabs.Dropdown:Dropdown({
+local _AdvancedDropdown = Tabs.Dropdown:Dropdown({
 	Title = "Advanced dropdown example",
 
 	Advanced = true,
@@ -926,6 +928,28 @@ local function CreateSomeAdvDialog()
 end
 
 Tabs.Dialog:Button({
+	Title = "Create dialog",
+	OnClick = function()
+		Window
+			:Dialog({
+				Title = "Dialog example",
+				Content = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean tincidunt auctor risus eu volutpat. Nam bibendum lorem eget nisl viverra, quis ullamcorper sapien mollis.",
+				Actions = {
+					{
+						Title = "Button 1",
+					},
+					{
+						Title = "Button 2",
+						AccentColor = AccentColor,
+						TitleColor = AccentForegroundColor,
+					},
+				},
+			})
+			:Open()
+	end,
+})
+
+Tabs.Dialog:Button({
 	Title = "Create advanced dialog",
 	OnClick = CreateSomeAdvDialog,
 })
@@ -946,5 +970,83 @@ Tabs.Checkbox:Checkbox({
 	EnabledIconColor = AccentForegroundColor,
 	OnToggle = function(Value)
 		print("Enabled:", Value)
+	end,
+})
+
+--
+
+local AdminActivitiesRecent = {}
+
+Tabs.Island:Button({
+	Title = "Call a warning activity",
+	OnClick = function()
+		local Icon = WindUI.Creator.Services.Players:GetUserThumbnailAsync(
+			1,
+			Enum.ThumbnailType.HeadShot,
+			Enum.ThumbnailSize.Size180x180
+		)
+
+		local Name = "@roblox"
+
+		local IsExclamationMark = false
+		local RightFrameContent = "be careful"
+
+		local RightFrame = WindUI.Island.Templates:Title({
+			--Icon = "solar:shield-warning-bold",
+			--IconColor = "Red",
+			--IconAlign = "Right",
+			Title = "Admin '" .. Name .. "' is here",
+			TitleColor = "Red",
+			Content = RightFrameContent,
+			ContentColor = "RedHalf4Transparent",
+			HorizontalAlignment = "Right",
+			TitlePaddingX = 24,
+		})
+
+		local Activity = WindUI.Island:Activity({
+			SmallTitle = "Admin is here",
+			SmallTitleColor = "Red",
+			SmallIcon = Icon,
+			SmallLeftIcon = Icon,
+			SmallRightTitle = 'Admin "' .. Name .. '" is here',
+
+			OpenBigOnHold = true,
+
+			StrokeColor = "RedHalfTransparent",
+
+			BigSize = Vector2.new(280, 66),
+
+			BigLeft = {
+				WindUI.Island.Templates:Title({
+					Icon = Icon,
+					IconSize = 38,
+					SubIcon = "solar:shield-warning-bold",
+					SubIconColor = "Red",
+				}),
+			},
+			BigRight = { RightFrame },
+		})
+
+		Activity:ShowAsBig()
+
+		task.spawn(function()
+			while not Activity.Hidden do
+				task.wait(0.5)
+
+				RightFrame.Title.Content.Text = (IsExclamationMark and "! " or "") .. RightFrameContent
+
+				IsExclamationMark = not IsExclamationMark
+			end
+		end)
+
+		table.insert(AdminActivitiesRecent, Activity)
+	end,
+})
+Tabs.Island:Button({
+	Title = "Remove admin activities",
+	OnClick = function()
+		for _, Activity in next, AdminActivitiesRecent do
+			Activity:Hide(true)
+		end
 	end,
 })
