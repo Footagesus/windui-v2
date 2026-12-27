@@ -1,14 +1,13 @@
-<center>
+<div align="center">
     <picture>
         <source width="118" media="(prefers-color-scheme: dark)" srcset="/public/title-windui-v2-dark.svg">
         <source width="118" media="(prefers-color-scheme: light)" srcset="/public/title-windui-v2-light.svg">
         <img width="118" alt=".ftgs" src="/public/title-windui-v2-dark.svg">
     </picture>
-</center>
-
+</div>
 <br/>
 
-![Banner](/public/preview-3.png)
+<img src="/public/preview-3.png" alt="Preview" />
 
 <div align="center">
     <a href="https://obranchy.github.io/docs/windui-v2/introduction" title="Documentation"><picture>
