@@ -443,6 +443,9 @@ Tabs.Button:ButtonGroup({
 			Title = "Button 2",
 			AccentColor = AccentColor .. "HalfTransparent",
 			TitleColor = AccentColor,
+			OnClick = function()
+				print("jmafamafmejfewfijwe")
+			end,
 		},
 		{
 			Title = "Button",
@@ -939,11 +942,17 @@ Tabs.Dialog:Button({
 				Actions = {
 					{
 						Title = "Button 1",
+						OnClick = function(CurrentDialog)
+							CurrentDialog:Close()
+						end,
 					},
 					{
 						Title = "Button 2",
 						AccentColor = AccentColor,
 						TitleColor = AccentForegroundColor,
+						OnClick = function(CurrentDialog)
+							CurrentDialog:Close()
+						end,
 					},
 				},
 			})
