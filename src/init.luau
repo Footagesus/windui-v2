@@ -32,30 +32,35 @@ function Library:Init(Parent)
 		task.wait()
 	until self.Creator.IsLoaded
 
-	self.ScreenGui = self.Creator:New("ScreenGui", {
-		Name = "WindUI",
-		Parent = Parent,
-		ScreenInsets = "None",
-		IgnoreGuiInset = true,
-	}, {
-		self.Creator:New("Folder", {
-			Name = "Overlay",
-		}),
-		self.Creator:New("Folder", {
-			Name = "Windows",
-			Parent = Library.ScreenGui,
-		}),
-		self.Creator:New("Folder", {
-			Name = "KeySystem",
-			Parent = Library.ScreenGui,
-		}),
-		self.Creator:New("Frame", {
-			Name = "Calibrate",
-			Size = UDim2.new(0, 0, 0, 0),
-			AnchorPoint = Vector2.new(1, 0),
-			Position = UDim2.new(1, 0, 0, 0),
-		}),
-	})
+	-- global screengui & island (soon)
+	-- _G._W_ScreenGui
+	-- _G._W_Island
+
+	self.ScreenGui = -- _G._W_ScreenGui or
+		self.Creator:New("ScreenGui", {
+			Name = "WindUI",
+			Parent = Parent,
+			ScreenInsets = "None",
+			IgnoreGuiInset = true,
+		}, {
+			self.Creator:New("Folder", {
+				Name = "Overlay",
+			}),
+			self.Creator:New("Folder", {
+				Name = "Windows",
+				Parent = Library.ScreenGui,
+			}),
+			self.Creator:New("Folder", {
+				Name = "KeySystem",
+				Parent = Library.ScreenGui,
+			}),
+			self.Creator:New("Frame", {
+				Name = "Calibrate",
+				Size = UDim2.new(0, 0, 0, 0),
+				AnchorPoint = Vector2.new(1, 0),
+				Position = UDim2.new(1, 0, 0, 0),
+			}),
+		})
 
 	--[[DynamicShapeModule:Prewarm({ "Squircle" }, {
 		Parent = self.ScreenGui,
@@ -67,7 +72,17 @@ function Library:Init(Parent)
 
 	--
 
-	self.Island = require(script.components.core.island):New({ Parent = self.ScreenGui.Overlay, Draggable = true })
+	self.Island = -- _G._W_Islandor
+		require(script.components.core.island):New({ Parent = self.ScreenGui.Overlay, Draggable = true })
+
+	--[[
+	if not _G._W_ScreenGui then
+		_G._W_ScreenGui = self.ScreenGui
+	end
+	if not _G._W_Island then
+		_G._W_Island = self.Island
+	end
+	]]
 
 	return self
 end
