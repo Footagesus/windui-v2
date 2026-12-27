@@ -23,11 +23,11 @@ function ButtonElement:New(Properties)
 		end
 		Button.Frame.Left.UIListLayout.HorizontalAlignment = Button.TextXAlignment
 
-		if Properties.OnClick then
+		--[[if Properties.OnClick then
 			Properties.Creator:AddSignal(Button.Frame.MouseButton1Click, function()
 				Properties.OnClick()
 			end)
-		end
+		end]]
 	end
 
 	return Button

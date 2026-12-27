@@ -91,8 +91,28 @@ function CheckboxModule:New(Properties)
 		end
 	end
 
+	local HoldInput
+	local Allowed = false
+
+	Creator:AddSignal(Frame.InputBegan, function(Input: InputObject)
+		if Creator:IsInputClick(Input) and not Creator:IsInputExist(Input) and not HoldInput then
+			HoldInput = Creator:AddInput(Input)
+
+			Allowed = true
+		end
+	end)
+	Creator:AddSignal(Creator.Services.UserInputService.InputEnded, function(Input: InputObject)
+		if Creator:IsInputClick(Input) and Creator:IsInputExist(Input) and Creator:CompareInputs(HoldInput, Input) then
+			HoldInput = Creator:RemoveInput(Input)
+		end
+	end)
+
 	Creator:AddSignal(Frame.MouseButton1Click, function()
-		Checkbox:Set(not Checkbox.Value)
+		if Allowed then
+			Checkbox:Set(not Checkbox.Value)
+
+			Allowed = false
+		end
 	end)
 
 	return Checkbox

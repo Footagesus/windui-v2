@@ -465,7 +465,9 @@ function ButtonModule:New(Properties)
 				--print(HoldInput)
 				IsHolding = true
 				IsAllowed = true
+			end
 
+			if Creator:IsInputMove(Input) and not Creator:IsInputExist(Input) then
 				if not Button.IsTextBox then
 					Highlight.ImageColor3 = Button.ScaleAndHighlightOnHover and Color3.fromHex("#FFFFFF")
 						or Creator.ThemeModule:GetProperty(Button.AccentColor).Transparency < 0.5 and (Creator.ColorModule:GetPerceivedBrightness(
@@ -497,7 +499,10 @@ function ButtonModule:New(Properties)
 				HoldInput = Creator:RemoveInput(Input)
 
 				IsHolding = false
-
+			end
+		end)
+		Creator:AddSignal(Frame.InputEnded, function(Input: InputObject)
+			if Creator:IsInputMove(Input) then
 				if not Button.IsTextBox then
 					local IsHighlight, _Result = pcall(function()
 						return Highlight

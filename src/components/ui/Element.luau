@@ -239,10 +239,11 @@ function ElementModule:New(Properties)
 		Highlight,
 	})
 
+	local Allowed = false
+
 	if Element.IsHover then
-		Creator:AddSignal(Frame.InputBegan, function(Input: InputObject)
-			if Creator:IsInputMove(Input) then
-				--[[local ElementHoverBackgroundColor =
+		local function SetHover()
+			--[[local ElementHoverBackgroundColor =
 					Creator.ThemeModule:SetThemeTag(Frame, "ImageColor3", Element.HoverBackgroundColor)
 
 				Creator.TweenModule
@@ -252,19 +253,17 @@ function ElementModule:New(Properties)
 					})
 					:Play()]]
 
-				Highlight.ImageColor3 = Creator.ThemeModule:GetProperty(Element.BackgroundColor).Transparency < 0.5
-						and (Creator.ColorModule:GetPerceivedBrightness(
-							Creator.ThemeModule:GetProperty(Element.BackgroundColor).Color
-						) > 0.45 and Color3.fromHex("#000000") or Color3.fromHex("#ffffff"))
-					or Creator.ThemeModule:GetProperty("Hover").Color
+			Highlight.ImageColor3 = Creator.ThemeModule:GetProperty(Element.BackgroundColor).Transparency < 0.5
+					and (Creator.ColorModule:GetPerceivedBrightness(
+						Creator.ThemeModule:GetProperty(Element.BackgroundColor).Color
+					) > 0.45 and Color3.fromHex("#000000") or Color3.fromHex("#ffffff"))
+				or Creator.ThemeModule:GetProperty("Hover").Color
 
-				Creator.TweenModule:Tween(Highlight, 0.09, { ImageTransparency = 0.94 }):Play()
-			end
-		end)
+			Creator.TweenModule:Tween(Highlight, 0.09, { ImageTransparency = 0.94 }):Play()
+		end
 
-		Creator:AddSignal(Frame.InputEnded, function(Input: InputObject)
-			if Creator:IsInputMove(Input) then
-				--[[local ElementBackgroundColor =
+		local function ClearHover()
+			--[[local ElementBackgroundColor =
 				Creator.ThemeModule:SetThemeTag(Frame, "ImageColor3", Element.BackgroundColor)
 				
 				Creator.TweenModule
@@ -274,7 +273,45 @@ function ElementModule:New(Properties)
 					})
 					:Play()]]
 
-				Creator.TweenModule:Tween(Highlight, 0.09, { ImageTransparency = 1 }):Play()
+			Creator.TweenModule:Tween(Highlight, 0.09, { ImageTransparency = 1 }):Play()
+		end
+
+		--Creator:AddSignal(Frame.MouseEnter, SetHover)
+		--Creator:AddSignal(Frame.MouseLeave, ClearHover)
+
+		local HoldInput
+		Creator:AddSignal(Frame.InputBegan, function(Input: InputObject)
+			if Creator:IsInputClick(Input) and not Creator:IsInputExist(Input) and not HoldInput then
+				Allowed = true
+
+				HoldInput = Creator:AddInput(Input)
+				--SetHover()
+			end
+			if Creator:IsInputMove(Input) and not Creator:IsInputExist(Input) then
+				SetHover()
+			end
+		end)
+
+		Creator:AddSignal(Frame.InputEnded, function(Input: InputObject)
+			if
+				Creator:IsInputClick(Input)
+				and Creator:IsInputExist(Input)
+				and Creator:CompareInputs(HoldInput, Input)
+			then
+				--Allowed = false
+				HoldInput = Creator:RemoveInput(Input)
+				--ClearHover()
+			end
+			if Creator:IsInputMove(Input) then
+				ClearHover()
+			end
+		end)
+	end
+	if Element.IsClick and Properties.OnClick then
+		Creator:AddSignal(Frame.MouseButton1Click, function()
+			if Allowed then
+				Properties.OnClick()
+				Allowed = false
 			end
 		end)
 	end
