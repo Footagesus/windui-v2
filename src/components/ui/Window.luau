@@ -44,7 +44,7 @@ function WindowModule:New(Properties: Types.WindowPropertiesType, Library: Types
 
 			ElementRadius = 0,
 
-			User = Properties.User,
+			User = Properties.User or { Anonymous = false, Enabled = false },
 
 			--TopbarStyle = Properties.TopbarStyle or "Default",
 
@@ -114,6 +114,8 @@ function WindowModule:New(Properties: Types.WindowPropertiesType, Library: Types
 	local ResizeTweenTime = 0.1
 
 	Window.OnValueChange = Creator.SignalModule:New(Window.OnValueChangeFuncs)
+
+	Window.User.OnValueChangeFuncs = {}
 
 	--print(TopbarHeight)
 
@@ -1007,6 +1009,8 @@ function WindowModule:New(Properties: Types.WindowPropertiesType, Library: Types
 				or "@" .. Creator.Services.Players.LocalPlayer.Name
 		end
 
+		WindowUser.OnValueChange = Creator.SignalModule:New(WindowUser.OnValueChangeFuncs)
+
 		--[[if WindowUser.Anonymous then
 			WindowUser:SetAnonymous(true)
 		end]]
@@ -1023,6 +1027,14 @@ function WindowModule:New(Properties: Types.WindowPropertiesType, Library: Types
 				WindowUser:SetAnonymous(Value)
 			else
 				WindowUser[Key] = Value
+			end
+
+			for _, Func in next, WindowUser.OnValueChangeFuncs or {} do
+				task.spawn(function()
+					local _, _ = pcall(function(...)
+						return Func(Key, Value)
+					end)
+				end)
 			end
 		end,
 		__iter = function()
@@ -1928,7 +1940,7 @@ function WindowModule:New(Properties: Types.WindowPropertiesType, Library: Types
 		Creator:New("UIListLayout", {
 			Parent = Frame.ModalFrame,
 			FillDirection = "Vertical",
-			Padding = UDim.new(0, -Dialog.Padding / 2),
+			Padding = UDim.new(0, -Dialog.Padding / 1.5),
 		})
 
 		local Icon = Dialog.Icon
@@ -1959,7 +1971,7 @@ function WindowModule:New(Properties: Types.WindowPropertiesType, Library: Types
 					Size = UDim2.new(1, 0, 0, 0),
 					Text = Dialog.Content,
 					AutomaticSize = "Y",
-					TextSize = 15,
+					TextSize = 14,
 					FontFace = Creator:SetFont("Regular"),
 					ThemeTag = {
 						TextColor3 = "DialogContent",
@@ -1986,7 +1998,7 @@ function WindowModule:New(Properties: Types.WindowPropertiesType, Library: Types
 			}),
 			Creator:New("UIListLayout", {
 				FillDirection = "Vertical",
-				Padding = UDim.new(0, 5),
+				Padding = UDim.new(0, 7),
 			}),
 			Creator:New("Frame", {
 				Size = UDim2.new(1, 0, 0, 0),
