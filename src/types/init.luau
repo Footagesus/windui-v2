@@ -71,7 +71,13 @@ export type WindowType = {
 
 	ElementRadius: number,
 
-	User: { Anonymous: boolean?, Enabled: boolean, OnClick: (() -> any)? }?,
+	User: {
+		Anonymous: boolean?,
+		Enabled: boolean,
+		OnClick: (() -> any)?,
+		OnValueChange: SignalNewType,
+		OnValueChangeFuncs: {},
+	},
 
 	--TopbarStyle: "Default" | "Mac",
 
@@ -771,6 +777,7 @@ export type GetImageConfigType = {
 	IconTheme: string?,
 	IconSize: number?,
 	LayoutOrder: number?,
+	Radius: number?,
 	Name: string?,
 }
 
@@ -2045,14 +2052,17 @@ export type IslandTemplateTitleFunc<Self> = (
 		Title: TitleProp?,
 		Content: ContentProp?,
 		Icon: IconProp?,
+		SubIcon: IconProp?,
 
 		TitleColor: string?,
 		ContentColor: string?,
 		IconColor: string?,
+		SubIconColor: string?,
 
 		TitleSize: number?,
 		ContentSize: number?,
 		IconSize: number?,
+		SubIconSize: number?,
 
 		TitleWeight: string?,
 		ContentWeight: string?,
@@ -2062,7 +2072,11 @@ export type IslandTemplateTitleFunc<Self> = (
 		VerticalAlignment: "Top" | "Center" | "Bottom"?,
 		HorizontalAlignment: "Left" | "Center" | "Right"?,
 
+		TextAlign: ("Left" | "Right")?,
+		IconAlign: ("Left" | "Right")?,
+
 		TitlePaddingX: number?,
+		--PaddingX: number?,
 
 		OnFrame: ((Frame: Frame) -> any)?,
 	}
@@ -2149,6 +2163,8 @@ export type ActivityPropertiesType = {
 	BigFooter: { ChildrenType }?,
 	BigSize: Vector2?,
 
+	StrokeColor: string?,
+
 	Hidden: boolean?,
 
 	OpenBigOnHold: boolean?,
@@ -2190,6 +2206,8 @@ export type ActivityType = {
 	BigSize: Vector2?,
 
 	OpenBigOnHold: boolean,
+
+	StrokeColor: string,
 
 	OnClick: ((Activity: ActivityType) -> any)?,
 
