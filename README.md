@@ -1,8 +1,12 @@
-<picture>
-        <source width="118" media="(prefers-color-scheme: dark)" srcset="/public/title-windui-v2-light.svg">
-        <source width="118" media="(prefers-color-scheme: light)" srcset="/public/title-windui-v2-dark.svg">
-        <img width="118" alt=".ftgs" src="/public/title-windui-v2-light.svg">
+<center>
+    <picture>
+        <source width="118" media="(prefers-color-scheme: dark)" srcset="/public/title-windui-v2-dark.svg">
+        <source width="118" media="(prefers-color-scheme: light)" srcset="/public/title-windui-v2-light.svg">
+        <img width="118" alt=".ftgs" src="/public/title-windui-v2-dark.svg">
     </picture>
+</center>
+
+<br/>
 
 ![Banner](/public/preview-3.png)
 
