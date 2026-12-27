@@ -37,6 +37,10 @@ function GroupElement:New(Properties)
 				or Index == #Group.Elements and (Group.Direction == "Horizontal" and "Squircle-TR-BR" or "Squircle-BL-BR")
 				or "Square"
 
+			if #Group.Elements == 1 then
+				Shape = "Squircle"
+			end
+
 			if Element.SetShape then
 				Element:SetShape(Shape)
 			end
