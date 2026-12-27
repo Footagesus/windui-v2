@@ -68,6 +68,10 @@ function IconsModule:GetImage(Config)
 		ImageColor3 = Config.IconTheme and (typeof(Config.IconTheme) == "Color3" and Config.IconTheme or nil),
 		Visible = Icon and true or false,
 		LayoutOrder = Config.LayoutOrder,
+	}, {
+		Config.Radius ~= nil and Creator:New("UICorner", {
+			CornerRadius = UDim.new(0, Config.Radius),
+		}) or nil,
 	})
 
 	return ImageLabel
