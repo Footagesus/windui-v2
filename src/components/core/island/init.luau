@@ -82,8 +82,8 @@ function IslandModule:New(Properties)
 			Name = "Big",
 			BackgroundTransparency = 1,
 			Size = UDim2.new(1, 0, 1, 0),
-			AnchorPoint = Vector2.new(0.5, 0),
-			Position = UDim2.new(0.5, 0, 0, 0),
+			AnchorPoint = Vector2.new(0.5, 0.25),
+			Position = UDim2.new(0.5, 0, 0.25, 0),
 		}, {
 			Creator:New("Frame", {
 				Name = "Left",
@@ -424,6 +424,7 @@ function IslandModule:New(Properties)
 					Icon = Icon,
 					IconSize = Size or 20,
 					IconTheme = Theme,
+					Radius = 6,
 				})
 			or nil
 
@@ -470,12 +471,13 @@ function IslandModule:New(Properties)
 		})
 	end
 
-	local function SetColors(Frame, Stroke, Background, SmallFrame, Type)
-		local StrokeColor = Creator.ThemeModule:SetThemeTag(Stroke, "ImageColor3", "IslandStroke" .. Type)
+	local function SetColors(Frame, Stroke, Background, SmallFrame, Type, StrokeColor)
+		local StrokeTheme = StrokeColor or ("IslandStroke" .. Type)
+		local StrokeColorValue = Creator.ThemeModule:SetThemeTag(Stroke, "ImageColor3", StrokeTheme)
 		Creator.TweenModule
 			:Tween(Stroke, 0.2, {
-				ImageColor3 = StrokeColor.Color,
-				ImageTransparency = StrokeColor.Transparency,
+				ImageColor3 = StrokeColorValue.Color,
+				ImageTransparency = StrokeColorValue.Transparency,
 			})
 			:Play()
 
@@ -534,7 +536,12 @@ function IslandModule:New(Properties)
 			self.Closed = nil
 		end
 
-		SetColors(Frame, Stroke, Background, SmallFrame, "")
+		local StrokeActivity = self.CurrentActivity
+		if self.BigOpened and self.BigCurrentActivity then
+			StrokeActivity = self.BigCurrentActivity
+		end
+
+		SetColors(Frame, Stroke, Background, SmallFrame, "", StrokeActivity and StrokeActivity.StrokeColor)
 		--DragWrapper:Enable()
 
 		if not IsLastBigOpened then
@@ -562,6 +569,7 @@ function IslandModule:New(Properties)
 				:Tween(Activity.Frame, 0.3 + (0.1 * (Index - 1)), {
 					--Size = UDim2.new(0, Island.SafeSize.X, 0, Island.SafeSize.Y),
 					Position = UDim2.new(0.5, 0, 0.5, 0),
+					Size = UDim2.new(0, Island.SafeSize.X, 0, Island.SafeSize.Y),
 				}, Enum.EasingStyle.Quint, Enum.EasingDirection.Out)
 				:Play()
 
@@ -755,7 +763,7 @@ function IslandModule:New(Properties)
 								Scale = 1,
 							}, "Spring")
 
-							SetColors(SubFrame, Stroke, Background, SubSmallFrame, "")
+							SetColors(SubFrame, Stroke, Background, SubSmallFrame, "", Activity.StrokeColor)
 
 							SubSmallFrame.Parent = SubFrame.Small:FindFirstChild("Transparency")
 							Creator.TweenModule
@@ -882,7 +890,7 @@ function IslandModule:New(Properties)
 						:Play()
 
 					task.spawn(function()
-						print(self.Activities, self.CurrentActivity)
+						--print(self.Activities, self.CurrentActivity)
 						task.wait(0.4) -- tr ^
 
 						if self.Refreshing == CurrentRefreshing then
@@ -977,6 +985,8 @@ function IslandModule:New(Properties)
 			OpenBigOnHold = Properties.OpenBigOnHold or false,
 			OnClick = Properties.OnClick,
 
+			StrokeColor = Properties.StrokeColor or "IslandStroke",
+
 			Hidden = Properties.Hidden or false,
 
 			ShowAsBig = nil,
@@ -999,7 +1009,7 @@ function IslandModule:New(Properties)
 		end
 		function Activity:ShowAsBig()
 			Island.BigOpened = true
-			--IsLastBigOpened = true
+			IsLastBigOpened = true
 
 			Island.BigCurrentActivity = self
 
