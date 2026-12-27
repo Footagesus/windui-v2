@@ -7,8 +7,10 @@ return function(Dialog: DialogType, Window: Types.WindowType, Library: Types.Lib
 
 	local CachedValues = {}
 
+	-- performance
+
 	Dialog:Label({
-		Text = "Perfomance",
+		Text = "Performance",
 		IsPadding = true,
 		TextColor = "SecondaryForeground",
 		Weight = "Medium",
@@ -25,15 +27,11 @@ return function(Dialog: DialogType, Window: Types.WindowType, Library: Types.Lib
 		end,
 	})
 
-	Window.OnValueChange:Connect(function(K, V)
-		if K == "IsRefraction" and V ~= RefractionsSwitch.Value then
-			RefractionsSwitch:Set(V)
-		end
-	end)
-
 	--
 
 	Dialog:Space()
+
+	-- customization
 
 	Dialog:Label({
 		Text = "Customization",
@@ -98,6 +96,47 @@ return function(Dialog: DialogType, Window: Types.WindowType, Library: Types.Lib
 			print("theme setted:", ThemeName, ThemesDropdown and ThemesDropdown.Selected or nil)
 		end,
 	})
+
+	--
+
+	local UserGroup = Dialog:Group()
+	local UserEnabledSwitch = UserGroup:Switch({
+		Title = "Show user frame",
+		Value = Window.User.Enabled,
+		Flag = "IsUserEnabled",
+		OnSwitch = function(Value)
+			Window.User.Enabled = Value
+		end,
+	})
+	local UserAnonymousSwitch = UserGroup:Switch({
+		Title = "Set user anonymous",
+		Value = Window.User.Anonymous,
+		Flag = "IsUserAnonymous",
+		OnSwitch = function(Value)
+			Window.User.Anonymous = Value
+		end,
+	})
+
+	--
+
+	-- onchange
+
+	Window.OnValueChange:Connect(function(K, V)
+		if K == "IsRefraction" and V ~= RefractionsSwitch.Value then
+			RefractionsSwitch:Set(V)
+			--[[elseif K == "User" then
+			print("a")]]
+		end
+	end)
+	Window.User.OnValueChange:Connect(function(K, V)
+		if K == "Enabled" and V ~= UserEnabledSwitch.Value then
+			UserEnabledSwitch:Set(V)
+		elseif K == "Anonymous" and V ~= UserAnonymousSwitch.Value then
+			UserAnonymousSwitch:Set(V)
+		end
+	end)
+
+	--auto
 
 	Library.Creator.ThemeModule.OnThemeChange:Connect(function()
 		SelectCurrentTheme()
