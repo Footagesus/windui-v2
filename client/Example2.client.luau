@@ -1,17 +1,19 @@
-local ReplicatedStorage = game.ReplicatedStorage
-local Types = require(ReplicatedStorage.WindUI.types)
+--local ReplicatedStorage = game.ReplicatedStorage
+--local Types = require(ReplicatedStorage.WindUI.types)
 
-local WindUI: Types.LibraryType
+local WindUI --: Types.LibraryType
 local IsExploit = writefile and true or false
 
 if IsExploit then
-	--[[local WindUILoader =
-		loadstring(game:HttpGet("https://github.com/Footagesus/windui-v2/releases/latest/download/main.luau"))
+	local WindUILoader =
+		loadstring(game:HttpGet("https://raw.githubusercontent.com/Footagesus/windui-v2/main/dist/main.luau"))
 	if WindUILoader then
 		WindUI = WindUILoader()
-	end]]
+	end
 	WindUI = _G.WindUI
 else
+	local ReplicatedStorage = game.ReplicatedStorage
+
 	WindUI = require(ReplicatedStorage.WindUI)
 end
 
