@@ -104,7 +104,7 @@ function TooltipModule:New(Properties)
 		AutomaticSize = "XY",
 		BackgroundTransparency = 1,
 		AnchorPoint = Vector2.new(0.5, 1),
-		ZIndex = 9999999999,
+		ZIndex = 999999999,
 		Parent = Properties.Parent,
 	}, {
 		Creator:New("Frame", {
