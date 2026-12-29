@@ -1,6 +1,10 @@
---local ReplicatedStorage = game.ReplicatedStorage
---local Types = require(ReplicatedStorage.WindUI.types)
+--1
+--[[
+local ReplicatedStorage = game.ReplicatedStorage
+local Types = require(ReplicatedStorage.WindUI.types)
+--]]
 
+--2
 local WindUI --: Types.LibraryType
 local IsExploit = writefile and true or false
 
@@ -12,7 +16,9 @@ if IsExploit then
 	end
 	WindUI = _G.WindUI
 else
+	--3--[[
 	local ReplicatedStorage = game.ReplicatedStorage
+	--]]
 
 	WindUI = require(ReplicatedStorage.WindUI)
 end
@@ -199,6 +205,7 @@ local Tabs = {
 	Dialog = CreateTab("Dialog"),
 	Checkbox = CreateTab("Checkbox"),
 	Island = CreateTab("Island"),
+	Notification = CreateTab("Notification"),
 }
 
 --[[Window:Tag({
@@ -1059,5 +1066,81 @@ Tabs.Island:Button({
 		for _, Activity in next, AdminActivitiesRecent do
 			Activity:Hide(true)
 		end
+	end,
+})
+
+--
+
+Tabs.Notification:Button({
+	Title = "Call a notif",
+	OnClick = function()
+		WindUI:Notification({
+			Title = "Notification",
+			CanClose = true,
+			Duration = 30,
+			DurationColor = AccentColor,
+		})
+	end,
+})
+Tabs.Notification:Button({
+	Title = "Call a notif 2",
+	OnClick = function()
+		WindUI:Notification({
+			Title = "Notification",
+			CanClose = true,
+			Content = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam consequat bibendum metus, blandit commodo velit commodo eget. Suspendisse sed mi eget dolor luctus rhoncus.",
+		})
+	end,
+})
+Tabs.Notification:Button({
+	Title = "Call a notif 3",
+	OnClick = function()
+		WindUI:Notification({
+			Title = "Notification",
+			CanClose = true,
+			Actions = {
+				{
+					Title = "Button 1",
+					OnClick = function(CurrentNotification)
+						CurrentNotification:Hide()
+					end,
+				},
+				{
+					Title = "Button 2",
+					AccentColor = AccentColor,
+					TitleColor = AccentForegroundColor,
+					OnClick = function(CurrentNotification)
+						CurrentNotification:Hide()
+					end,
+				},
+			},
+		})
+	end,
+})
+Tabs.Notification:Button({
+	Title = "Call a notif 4",
+	OnClick = function()
+		WindUI:Notification({
+			Title = "Notification",
+			Icon = "solar:bell-bold",
+			Content = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam consequat bibendum metus, blandit commodo velit commodo eget. Suspendisse sed mi eget dolor luctus rhoncus.",
+			IconColor = "Yellow",
+			Actions = {
+				{
+					Title = "Button 1",
+					OnClick = function(CurrentNotification)
+						CurrentNotification:Hide() -- closes the notif
+					end,
+				},
+				{
+					Title = "Button 2",
+					AccentColor = "Yellow",
+					TitleColor = "Black",
+					OnClick = function(CurrentNotification)
+						CurrentNotification:Hide() -- closes the notif
+					end,
+				},
+			},
+		})
 	end,
 })

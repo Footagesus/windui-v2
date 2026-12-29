@@ -1,16 +1,5 @@
 --[[
-    src/modules/creator/Refraction.luau
-
-    Refraction
-    Renders the scene below a GuiObject as it is seen through a refracting squircle glass
-
-    Refraction.Render(Glass, Layers, Options, Target) -> EditableImage
-    Refraction.Bind(Glass, Layers, Options)           -> Controller (auto update)
-    Refraction.CollectLayers(Root, Glass)             -> { GuiObject } (back to front)
-
-    Layers are drawn in the given order, first one is the lowest.
-    Supported: Frame (color, transparency, UICorner), ImageLabel / ImageButton with EditableImage
-    (Stretch, Fit, Crop, Slice, ImageColor3, ImageTransparency). Rotation is ignored.
+    --
 ]]
 
 local AssetService = game:GetService("AssetService")
