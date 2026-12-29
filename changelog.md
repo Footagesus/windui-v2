@@ -6,3 +6,5 @@
 - feat: `SubIcon` for `Title` template (island activity)
 - feat: `User` in settings
 - fix: `Group` element shape
+- fix: Slider bar ZIndex (orialdev:patch-1)
+- feat: `:Destroy()` to all elements
