@@ -228,7 +228,7 @@ function ElementModule:New(Properties)
 		Size = UDim2.new(1, 0, 1, 0),
 		Name = "Highlight",
 		ImageTransparency = 1,
-		ZIndex = 99999999999,
+		ZIndex = 5,
 	})
 
 	local Holder = Creator:New("Frame", {
