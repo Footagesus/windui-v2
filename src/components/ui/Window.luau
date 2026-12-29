@@ -562,7 +562,7 @@ function WindowModule:New(Properties: Types.WindowPropertiesType, Library: Types
 		BackgroundTransparency = 1,
 		AnchorPoint = Vector2.new(0, 1),
 		Position = UDim2.new(0, 0, 1, 0),
-		ZIndex = 999999999999,
+		ZIndex = 99999999,
 		Active = true,
 		Visible = Window.User and Window.User.Enabled or false,
 	}, {
