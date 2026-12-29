@@ -89,7 +89,7 @@ function NotificationModule:New(Properties)
 		Duration = Properties.Duration,
 
 		Radius = Properties.Radius or math.round(16 * Creator.GlobalScale),
-		IsFlat = Properties.IsFlat ~= false,
+		IsFlat = Properties.IsFlat or false,
 
 		CanClose = Properties.CanClose ~= false,
 
@@ -300,6 +300,7 @@ function NotificationModule:New(Properties)
 			Size = 22,
 			IconSize = 13,
 			AccentColor = "StretchButton",
+			IsBlur = true,
 			Parent = Frame,
 			Window = Notification,
 			OnClick = function()
@@ -333,7 +334,7 @@ function NotificationModule:New(Properties)
 			Action.Parent = Frame.Content.VStack.Buttons
 			Action.FullWidth = true
 			Action.Window = Notification
-			Action.AccentColor = Action.AccentColor or "StretchButton"
+			Action.AccentColor = Action.AccentColor or "Button"
 
 			local OnClickClone = Action.OnClick
 			Action.OnClick = function()
