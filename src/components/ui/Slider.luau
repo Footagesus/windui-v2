@@ -226,11 +226,12 @@ function SliderModule:New(Properties)
 			ImageColor3 = Slider.SecondaryColor,
 		},
 		Name = "Line",
-		ZIndex = 9999999999,
+		ZIndex = 10,
 	}, {
 		Creator:New("CanvasGroup", {
 			Size = UDim2.new(1, 0, 1, 0),
 			BackgroundTransparency = 1,
+			ZIndex = 1,
 		}, {
 			Creator:New("UICorner", {
 				CornerRadius = UDim.new(0, Properties.Window.Radius),
@@ -250,6 +251,7 @@ function SliderModule:New(Properties)
 			AnchorPoint = Vector2.new(0.5, 0.5),
 			BackgroundTransparency = 1,
 			Name = "Content",
+			ZIndex = 2,
 		}, {}),
 		Creator:New("Frame", {
 			Size = UDim2.new(
@@ -265,7 +267,7 @@ function SliderModule:New(Properties)
 			AnchorPoint = Vector2.new(0.5, 0.5),
 			BackgroundTransparency = 1,
 			Name = "BarHolder",
-			ZIndex = 9999999999,
+			ZIndex = 10,
 		}, {
 			Slider.IsBar and Bar or nil,
 		}),
