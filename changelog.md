@@ -2,9 +2,10 @@
 
 ## Patch #2
 
-- feat: `StrokeColor` to `Activity` (island)
 - feat: `SubIcon` for `Title` template (island activity)
-- feat: `User` in settings
-- fix: `Group` element shape
-- fix: Slider bar ZIndex (orialdev:patch-1)
+- feat: `StrokeColor` to `Activity` (island)
 - feat: `:Destroy()` to all elements
+- feat: `User` in settings
+- fix: `ZIndex` overflow in ui components (#2 | orialdev)
+- fix: Slider bar `ZIndex` (#1 | orialdev)
+- fix: `Group` element shape
