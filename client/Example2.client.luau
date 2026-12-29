@@ -394,8 +394,14 @@ HStack:ButtonGroup({
 			Title = "Button",
 			AccentColor = AccentColor,
 			TitleColor = AccentForegroundColor,
+			OnClick = function()
+				AccordionElements:Destroy()
+			end,
 		},
 	},
+})
+Tabs.Accordion:Accordion({
+	Title = "efwfniewiwhf ?",
 })
 
 local RefractionsSwitch = AccordionElements:Switch({
@@ -429,10 +435,16 @@ Tabs.Button:Button({
 	--IconColor = AccentForegroundColor,
 	TitleColor = AccentForegroundColor,
 	ContentColor = AccentForegroundColor,
+	OnClick = function(SelfButton)
+		SelfButton:Destroy()
+	end,
 })
 Tabs.Button:Button({
 	Title = "Button element",
 	TitleColor = AccentColor,
+	OnClick = function(SelfButton)
+		SelfButton:Destroy()
+	end,
 })
 
 Tabs.Button:Space()
