@@ -85,7 +85,7 @@ function GroupElement:New(Properties)
 					},
 					--LayoutOrder = #Group.Elements,
 					Parent = Holder,
-					ZIndex = 9999999999999,
+					ZIndex = 10,
 				})
 
 				if Group.Direction == "Horizontal" then
