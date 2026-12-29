@@ -56,7 +56,7 @@ function StretchButtonModule:New(Properties)
 			ImageColor3 = StretchButton.AccentColor,
 		},]]
 		Active = true,
-		ZIndex = 99999999999,
+		ZIndex = 10,
 	}, {
 		StretchButton.IsRefraction and Creator:DynamicShape(999, "Squircle", {
 			Size = UDim2.new(1, 0, 1, 0),
