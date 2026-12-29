@@ -28,7 +28,13 @@ jobs:
               with:
                   script: |
                       const fs = require("fs");
-                      const read = (name) => fs.readFileSync(`pr-result/${name}`, "utf8").trim();
+                      const read = (name, fallback = "") => {
+                        try {
+                          return fs.readFileSync(`pr-result/${name}`, "utf8").trim();
+                        } catch {
+                          return fallback;
+                        }
+                      };
 
                       const prNumberText = read("pr_number");
                       if (!/^\d+$/.test(prNumberText)) {
@@ -41,6 +47,9 @@ jobs:
                         throw new Error("Invalid commit SHA in build artifact");
                       }
 
+                      const succeeded = read("outcome") === "success";
+                      const rawUrl = read("raw_url");
+                      const buildLog = read("build.log", "Build log is unavailable.");
                       const { owner, repo } = context.repo;
                       const { data: pullRequest } = await github.rest.pulls.get({
                         owner,
@@ -54,31 +63,17 @@ jobs:
                       }
 
                       const marker = "<!-- windui-v2-pr-build -->";
-                      const succeeded = context.payload.workflow_run.conclusion === "success";
-                      let downloadUrl;
-                      if (succeeded) {
-                        const runId = context.payload.workflow_run.id;
-                        const { data } = await github.rest.actions.listWorkflowRunArtifacts({
-                          owner,
-                          repo,
-                          run_id: runId,
-                        });
-                        const artifactName = `windui-v2-pr-${prNumber}`;
-                        const artifact = data.artifacts.find(
-                          (item) => item.name === artifactName && !item.expired,
-                        );
-                        if (!artifact) {
-                          throw new Error(`Build artifact "${artifactName}" was not found`);
-                        }
-                        downloadUrl = `${context.serverUrl}/${owner}/${repo}/actions/runs/${runId}/artifacts/${artifact.id}`;
-                      }
-
                       const body = succeeded
                         ? [
                             marker,
                             "## Build successful",
                             "",
-                            `[Download build artifact (.zip)](${downloadUrl}) — contains \`main.luau\`.`,
+                            "<details><summary><strong>Loadstring</strong></summary>",
+                            "",
+                            "```lua",
+                            `loadstring(game:HttpGet("${rawUrl}"))()`,
+                            "```",
+                            "</details>",
                             "",
                             `Built from commit \`${sha.slice(0, 7)}\`.`,
                           ].join("\n")
@@ -86,8 +81,14 @@ jobs:
                             marker,
                             "## Build failed",
                             "",
-                            "Check the **Build WindUI v2 (Pull Request)** workflow logs for details.",
                             `Failed commit: \`${sha.slice(0, 7)}\`.`,
+                            "",
+                            "<details open><summary><strong>Build Error Log</strong></summary>",
+                            "",
+                            "```",
+                            buildLog.replace(/```/g, "'''"),
+                            "```",
+                            "</details>",
                           ].join("\n");
 
                       const comments = await github.paginate(github.rest.issues.listComments, {

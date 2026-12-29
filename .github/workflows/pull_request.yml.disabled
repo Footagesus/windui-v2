@@ -37,7 +37,9 @@ jobs:
               id: build
               continue-on-error: true
               shell: bash
-              run: npm run bundle
+              run: |
+                  set -o pipefail
+                  npm run bundle 2>&1 | tee build.log
 
             - name: Upload bundle
               if: steps.build.outcome == 'success'
@@ -52,10 +54,15 @@ jobs:
               env:
                   PR_NUMBER: ${{ github.event.pull_request.number }}
                   HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+                  HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+                  OUTCOME: ${{ steps.build.outcome }}
               run: |
                   mkdir -p pr-result
                   printf '%s\n' "$PR_NUMBER" > pr-result/pr_number
                   printf '%s\n' "$HEAD_SHA" > pr-result/sha
+                  printf '%s\n' "$OUTCOME" > pr-result/outcome
+                  printf 'https://raw.githubusercontent.com/%s/%s/dist/main.luau\n' "$HEAD_REPO" "$HEAD_SHA" > pr-result/raw_url
+                  tail -c 5000 build.log > pr-result/build.log 2>/dev/null || true
 
             - name: Upload PR result
               if: always()
