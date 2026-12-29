@@ -24,6 +24,15 @@ function VStackElement:New(Properties)
 
 	VStack.Holder = Holder
 
+	function VStack:Destroy(IsForce)
+		Holder:Destroy()
+
+		--[[if IsForce then
+		else
+			
+		end]]
+	end
+
 	-- #ELEMENTS#0#VSTACK
 	for _, Element in next, script.Parent:GetChildren() do
 		VStack[Element.Name] = function(self, ElementProperties)

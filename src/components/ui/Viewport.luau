@@ -23,6 +23,7 @@ function ViewportModule:New(Properties)
 		ViewportFrame = nil,
 
 		Focus = nil,
+		Destroy = nil,
 	}
 
 	local Frame = ElementModule:New({
@@ -228,6 +229,11 @@ function ViewportModule:New(Properties)
 				}, Enum.EasingStyle.Exponential, Enum.EasingDirection.Out)
 				:Play()
 		end
+	end
+
+	function Viewport:Destroy(...)
+		Frame:Destroy(...)
+		return self
 	end
 
 	if Viewport.Focused then

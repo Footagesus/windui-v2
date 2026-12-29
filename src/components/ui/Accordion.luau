@@ -47,9 +47,12 @@ function AccordionModule:New(Properties)
 		SetTitle = nil,
 		SetContent = nil,
 		SetShape = nil,
+		Destroy = nil,
 
 		IsHover = false,
 		IsClick = false,
+
+		Destroyed = false,
 
 		Radius = nil,
 
@@ -92,7 +95,7 @@ function AccordionModule:New(Properties)
 		Size = UDim2.new(1, 0, 0, 0),
 		AutomaticSize = "Y",
 		BackgroundTransparency = 1,
-		Parent = Frame.Holder,
+		Parent = Frame.Holder:FindFirstChild("Static"),
 		AnchorPoint = Vector2.new(0.5, 0),
 		Position = UDim2.new(
 			0.5,
@@ -145,10 +148,12 @@ function AccordionModule:New(Properties)
 	Frame.Frame.ImageTransparency = TransparentColor.Transparency
 
 	Creator:AddSignal(Frame.Frame.Left.MouseButton1Click, function()
-		if Accordion.Opened then
-			Accordion:Close()
-		else
-			Accordion:Open()
+		if not Frame.Destroyed then
+			if Accordion.Opened then
+				Accordion:Close()
+			else
+				Accordion:Open()
+			end
 		end
 	end)
 
@@ -162,10 +167,12 @@ function AccordionModule:New(Properties)
 	end)
 
 	Creator:AddSignal(Holder.UIListLayout:GetPropertyChangedSignal("AbsoluteContentSize"), function()
-		if Accordion.Opened then
-			Accordion:Open()
-		else
-			Accordion:Close()
+		if not Frame.Destroyed then
+			if Accordion.Opened then
+				Accordion:Open()
+			else
+				Accordion:Close()
+			end
 		end
 	end)
 
@@ -235,6 +242,23 @@ function AccordionModule:New(Properties)
 		Accordion:Open()
 	else
 		Accordion:Close()
+	end
+
+	function Accordion:SetIcon(...)
+		Frame:SetIcon(...)
+		return self
+	end
+	function Accordion:SetTitle(...)
+		Frame:SetTitle(...)
+		return self
+	end
+	function Accordion:SetContent(...)
+		Frame:SetContent(...)
+		return self
+	end
+	function Accordion:Destroy(...)
+		Frame:Destroy(...)
+		return self
 	end
 
 	--Accordion:Open()

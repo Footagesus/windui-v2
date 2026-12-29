@@ -14,6 +14,7 @@ function LabelElement:New(Properties)
 		LabelFrame = nil,
 
 		Set = nil,
+		Destroy = nil,
 	}
 
 	local Frame = Properties.Creator:New("TextLabel", {
@@ -41,6 +42,11 @@ function LabelElement:New(Properties)
 	function Label:Set(Text)
 		self.Text = Text
 		Frame.Text = Text
+
+		return self
+	end
+	function Label:Destroy(IsForce)
+		Label:Destroy()
 
 		return self
 	end

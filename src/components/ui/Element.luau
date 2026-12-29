@@ -73,10 +73,13 @@ function ElementModule:New(Properties)
 
 		Radius = Properties.Window.ElementRadius,
 
+		Destroyed = false,
+
 		SetShape = nil,
 		SetIcon = nil,
 		SetTitle = nil,
 		SetContent = nil,
+		Destroy = nil,
 
 		Holder = nil,
 		Frame = nil,
@@ -235,8 +238,21 @@ function ElementModule:New(Properties)
 		AutomaticSize = "Y",
 		BackgroundTransparency = 1,
 	}, {
-		Frame,
-		Highlight,
+		Creator:New("CanvasGroup", {
+			Size = UDim2.new(1, 0, 0, 0),
+			BackgroundTransparency = 1,
+			AutomaticSize = "Y",
+			Name = "Transparency",
+		}, {}),
+		Creator:New("Frame", {
+			Size = UDim2.new(1, 0, 0, 0),
+			BackgroundTransparency = 1,
+			AutomaticSize = "Y",
+			Name = "Static",
+		}, {
+			Frame,
+			Highlight,
+		}),
 	})
 
 	local Allowed = false
@@ -310,7 +326,7 @@ function ElementModule:New(Properties)
 	if Element.IsClick and Properties.OnClick then
 		Creator:AddSignal(Frame.MouseButton1Click, function()
 			if Allowed then
-				Properties.OnClick()
+				Properties.OnClick(Element)
 				Allowed = false
 			end
 		end)
@@ -471,6 +487,47 @@ function ElementModule:New(Properties)
 		self.Content = NewContent
 		if Content then
 			Content.Text = NewContent
+		end
+
+		return self
+	end
+
+	function Element:Destroy(IsForce)
+		self.Destroyed = true
+
+		if IsForce then
+			Holder:Destroy()
+		else
+			for _, Child in next, Holder:FindFirstChild("Static"):GetChildren() do
+				Child.Parent = Holder:FindFirstChild("Transparency")
+			end
+
+			Creator.TweenModule
+				:Tween(Holder:FindFirstChild("Transparency"), 0.3, {
+					GroupTransparency = 1,
+				}, Enum.EasingStyle.Quint, Enum.EasingDirection.Out)
+				:Play()
+
+			task.spawn(function()
+				task.wait(0.05)
+
+				local Height = Holder.AbsoluteSize.Y / Creator.UIScale
+				Frame.Size = UDim2.new(Frame.Size.X.Scale, Frame.Size.X.Offset, 1, 0)
+				Frame.AutomaticSize = "None"
+				Holder.Size = UDim2.new(Holder.Size.X.Scale, Holder.Size.X.Offset, 0, Height)
+				--Holder.Size = UDim2.new(1, 0, 0, Height)
+				Holder.AutomaticSize = "None"
+
+				Creator.TweenModule
+					:Tween(Holder, 0.35, {
+						Size = UDim2.new(Holder.Size.X.Scale, Holder.Size.X.Offset, 0, -Properties.ListPadding or 0),
+					}, Enum.EasingStyle.Exponential, Enum.EasingDirection.Out)
+					:Play()
+
+				task.wait(0.35)
+
+				Holder:Destroy()
+			end)
 		end
 
 		return self

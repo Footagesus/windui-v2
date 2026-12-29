@@ -31,6 +31,15 @@ function GroupElement:New(Properties)
 
 	Group.Holder = Holder
 
+	function Group:Destroy(IsForce)
+		Holder:Destroy()
+
+		--[[if IsForce then
+		else
+			
+		end]]
+	end
+
 	local function ResetShapes()
 		for Index, Element in next, Group.Elements do
 			local Shape = Index == 1 and (Group.Direction == "Horizontal" and "Squircle-TL-BL" or "Squircle-TL-TR")

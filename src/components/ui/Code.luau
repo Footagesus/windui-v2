@@ -28,6 +28,7 @@ function CodeModule:New(Properties)
 
 		SetCode = nil,
 		SetTitle = nil,
+		Destroy = nil,
 
 		Holder = nil,
 	}
@@ -193,6 +194,10 @@ function CodeModule:New(Properties)
 			Frame.Topbar.Title.Text = Title
 		end
 
+		return self
+	end
+	function Code:Destroy(IsForce)
+		Frame:Destroy()
 		return self
 	end
 

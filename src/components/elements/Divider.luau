@@ -34,15 +34,26 @@ function DividerElement:New(Properties)
 	if Properties.IsHStack then
 		local UIListLayout = Properties.Parent.UIListLayout
 		local function UpdateHeight()
-			local Height = UIListLayout.AbsoluteContentSize.Y / Properties.Creator.UIScale
-			--[[if Divider.IsPadding then
+			if Frame and Frame.Parent then
+				local Height = UIListLayout.AbsoluteContentSize.Y / Properties.Creator.UIScale
+				--[[if Divider.IsPadding then
 				Height -= math.round(9 * Properties.Creator.GlobalScale) * 2
 			end]]
-			Frame.Size = UDim2.new(0, Divider.Height, 0, math.max(0, Height))
+				Frame.Size = UDim2.new(0, Divider.Height, 0, math.max(0, Height))
+			end
 		end
 
 		Properties.Creator:AddSignal(UIListLayout:GetPropertyChangedSignal("AbsoluteContentSize"), UpdateHeight)
 		UpdateHeight()
+	end
+
+	function Divider:Destroy(IsForce)
+		Divider:Destroy()
+
+		--[[if IsForce then
+		else
+			
+		end]]
 	end
 
 	return Divider

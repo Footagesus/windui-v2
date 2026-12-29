@@ -24,6 +24,15 @@ function HStackElement:New(Properties)
 
 	HStack.Holder = Holder
 
+	function HStack:Destroy(IsForce)
+		Holder:Destroy()
+
+		--[[if IsForce then
+		else
+			
+		end]]
+	end
+
 	local function ResetSizes()
 		local ElementHolders = {}
 		for _, Element in next, HStack.Elements do

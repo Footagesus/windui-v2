@@ -983,9 +983,12 @@ export type ElementDefaultType = {
 	ContentFrame: TextLabel,
 	HighlightFrame: ImageLabel,
 
+	Destroyed: boolean,
+
 	SetShape: (self: ElementDefaultType, Shape: string) -> ElementDefaultType,
 	SetIcon: (self: ElementDefaultType, Icon: string?, IconSize: number?) -> ElementDefaultType,
 	SetTitle: (self: ElementDefaultType, Title: string?) -> ElementDefaultType,
+	Destroy: (self: ElementDefaultType, IsForce: boolean?) -> ElementDefaultType,
 	SetContent: (self: ElementDefaultType, Content: string?) -> ElementDefaultType,
 }
 
@@ -1632,6 +1635,7 @@ export type CodeComponentType = {
 
 	SetCode: (self: CodeComponentType, Code: string) -> CodeComponentType,
 	SetTitle: (self: CodeComponentType, Title: string) -> CodeComponentType,
+	Destroy: (self: CodeComponentType, IsForce: boolean?) -> CodeComponentType,
 
 	Holder: ImageLabel,
 }
@@ -1663,6 +1667,7 @@ export type GroupType = AllElementsTypes<GroupType> & AllElementsType5Accordion<
 	Direction: ("Horizontal" | "Vertical")?,
 	Elements: {},
 	Radius: number,
+	Destroy: (self: GroupType, IsForce: boolean?) -> GroupType,
 }
 
 -- hstack
@@ -1672,7 +1677,7 @@ export type HStackType =
 	AllElementsTypes<HStackType>
 	& AllElementsType2Group<HStackType>
 	& AllElementsType5Accordion<HStackType>
-	& {}
+	& { Destroy: (self: HStackType, IsForce: boolean?) -> HStackType }
 
 -- vstack
 
@@ -1681,7 +1686,7 @@ export type VStackType =
 	AllElementsTypes<VStackType>
 	& AllElementsType2Group<VStackType>
 	& AllElementsType5Accordion<VStackType>
-	& {}
+	& { Destroy: (self: VStackType, IsForce: boolean?) -> VStackType }
 
 -- image
 export type ScaleType = "Crop" | "Stretch"
@@ -1704,6 +1709,7 @@ export type ImageType = {
 	Set: (self: ImageType, Image: string) -> ImageType,
 	SetAspectRatio: (self: ImageType, AspectRatio: number) -> ImageType,
 	SetHeight: (self: ImageType, Height: number) -> ImageType,
+	Destroy: (self: ImageType, IsForce: boolean?) -> ImageType,
 
 	ImageFrame: ImageLabel,
 	Holder: ImageLabel, -- same
@@ -1886,6 +1892,7 @@ export type ViewportType = {
 	ViewportFrame: ViewportFrame,
 
 	Focus: (self: ViewportType, Force: boolean?) -> ViewportType,
+	Destroy: (self: ViewportType, IsForce: boolean?) -> ViewportType,
 }
 
 -- label
@@ -1908,6 +1915,7 @@ export type LabelType = {
 	LabelFrame: TextLabel?,
 
 	Set: (self: LabelType, Text: string) -> LabelType,
+	Destroy: (self: LabelType, IsForce: boolean?) -> LabelType,
 }
 
 --

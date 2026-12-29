@@ -11,6 +11,18 @@ function SpaceElement:New(Properties)
 		Parent = Properties.Parent,
 	})
 
+	function Space:Destroy(IsForce)
+		if IsForce then
+			Frame:Destroy()
+		else
+			Properties.Creator.TweenModule
+				:Tween(Frame, 0.35, {
+					Size = Properties.IsHStack and UDim2.new(0, 0, 0, 0) or UDim2.new(1, 0, 0, 0),
+				}, Enum.EasingStyle.Exponential, Enum.EasingDirection.Out)
+				:Play()
+		end
+	end
+
 	return Space
 end
 

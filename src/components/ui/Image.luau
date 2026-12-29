@@ -22,6 +22,7 @@ function ImageModule:New(Properties)
 		Set = nil,
 		SetAspectRatio = nil,
 		SetHeight = nil,
+		Destroy = nil,
 
 		ImageFrame = nil,
 
@@ -60,6 +61,7 @@ function ImageModule:New(Properties)
 				ImageColor3 = "Hover",
 			},
 			Visible = Creator.EditableSupported,
+			Name = "Stroke",
 		}) or nil,
 		Creator:DynamicShape(Image.Radius, "SquircleSubtract", {
 			Name = "Mask",
@@ -108,6 +110,35 @@ function ImageModule:New(Properties)
 		Frame.Size = UDim2.new(1, 0, 0, NewHeight)
 
 		return self
+	end
+
+	function Image:Destroy(IsForce)
+		Creator.TweenModule
+			:Tween(Frame, 0.3, {
+				ImageTransparency = 1,
+			}, Enum.EasingStyle.Quint, Enum.EasingDirection.Out)
+			:Play()
+
+		task.spawn(function()
+			task.wait(0.05)
+
+			if Frame:FindFirstChild("Stroke") then
+				Frame.Stroke:Destroy()
+			end
+			if Frame:FindFirstChild("Mask") then
+				Frame.Mask:Destroy()
+			end
+
+			Creator.TweenModule
+				:Tween(Frame, 0.35, {
+					Size = UDim2.new(Frame.Size.X.Scale, Frame.Size.X.Offset, 0, -Properties.ListPadding or 0),
+				}, Enum.EasingStyle.Exponential, Enum.EasingDirection.Out)
+				:Play()
+
+			task.wait(0.35)
+
+			Frame:Destroy()
+		end)
 	end
 
 	return Image
