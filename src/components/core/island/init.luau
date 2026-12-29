@@ -226,7 +226,7 @@ function IslandModule:New(Properties)
 	end
 
 	local Frame, Stroke, Background, SmallFrame, BigFrame = CreateIsland()
-	Frame.ZIndex = 9999999999
+	Frame.ZIndex = 999999999
 
 	local Holder = Creator:New("Frame", {
 		Name = "Island",
@@ -235,7 +235,7 @@ function IslandModule:New(Properties)
 		Position = Island.Position,
 		BackgroundTransparency = 1,
 		Parent = Properties.Parent,
-		ZIndex = 9999999999,
+		ZIndex = 999999999,
 	}, {
 		Frame,
 	})

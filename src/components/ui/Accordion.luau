@@ -103,7 +103,7 @@ function AccordionModule:New(Properties)
 			0,
 			(Frame.Frame.Left.AbsoluteSize.Y / Creator.UIScale) + math.round(2.5 * Creator.GlobalScale)
 		),
-		ZIndex = 9999999999,
+		ZIndex = 10,
 		--ClipsDescendants = true,
 	}, {
 		Creator:New("UIListLayout", {
