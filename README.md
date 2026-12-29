@@ -13,12 +13,12 @@
     <a href="https://obranchy.github.io/docs/windui-v2/introduction" title="Documentation"><picture>
         <source height="38" media="(prefers-color-scheme: dark)" srcset="/public/button-documentation-dark.svg">
         <source height="38" media="(prefers-color-scheme: light)" srcset="/public/button-documentation-light.svg">
-        <img height="32" alt="Documentation" src="/public/button-documentation-dark.svg">
+        <img height="38" alt="Documentation" src="/public/button-documentation-dark.svg">
     </picture></a>
     <a href="https://discord.com/invite/ftgs-development-hub-1300692552005189632" title="Discord"><picture>
         <source height="38" media="(prefers-color-scheme: dark)" srcset="/public/button-discord-dark.svg">
         <source height="38" media="(prefers-color-scheme: light)" srcset="/public/button-discord-light.svg">
-        <img height="32" alt="Discord" src="/public/button-discord-dark.svg">
+        <img height="38" alt="Discord" src="/public/button-discord-dark.svg">
     </picture></a>
 
 </div>
