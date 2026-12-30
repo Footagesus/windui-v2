@@ -628,7 +628,7 @@ function WindowModule:New(Properties: Types.WindowPropertiesType, Library: Types
 				}),
 			}),
 			Creator:New("Frame", {
-				Size = UDim2.new(1, -UserFrameHeight - (Window.Padding * 4) - (Window.Padding * 2), 1, 0),
+				Size = UDim2.new(1, (-(UserFrameHeight - (Window.Padding * 4)) - (Window.Padding * 2)), 1, 0),
 				BackgroundTransparency = 1,
 				Name = "VStack",
 				Visible = not Window.SidebarOnlyIcon,
