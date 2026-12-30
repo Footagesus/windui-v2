@@ -777,9 +777,27 @@ VStackLeft:Button({
 local RightGroup = VStackRight:Group()
 RightGroup:Button({
 	Title = "Right",
+	OnClick = function(SelfButton)
+		SelfButton:Destroy()
+	end,
 })
 RightGroup:Button({
 	Title = "Right",
+	OnClick = function(SelfButton)
+		SelfButton:Destroy()
+	end,
+})
+RightGroup:Button({
+	Title = "Right",
+	OnClick = function(SelfButton)
+		SelfButton:Destroy()
+	end,
+})
+RightGroup:Button({
+	Title = "Right",
+	OnClick = function(SelfButton)
+		SelfButton:Destroy()
+	end,
 })
 
 --
