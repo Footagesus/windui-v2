@@ -40,43 +40,26 @@ function GroupElement:New(Properties)
 		end]]
 	end
 
-	local function ResetShapes()
-		for Index, Element in next, Group.Elements do
-			local Shape = Index == 1 and (Group.Direction == "Horizontal" and "Squircle-TL-BL" or "Squircle-TL-TR")
-				or Index == #Group.Elements and (Group.Direction == "Horizontal" and "Squircle-TR-BR" or "Squircle-BL-BR")
-				or "Square"
+	local function RecreateDividers()
+		local Elements = {}
 
-			if #Group.Elements == 1 then
-				Shape = "Squircle"
+		for _, Child in next, Holder:GetChildren() do
+			if Child.Name == "Separator" then
+				Child:Destroy()
+
+				continue
 			end
-
-			if Element.SetShape then
-				Element:SetShape(Shape)
+			if Child.ClassName ~= "UIListLayout" then
+				Elements[#Elements + 1] = Child
 			end
 		end
-	end
 
-	local function ResetSizes()
-		for _, Element in next, Group.Elements do
-			Element.Holder.Size = UDim2.new(1 / #Group.Elements, 0, 0, 0)
-			Element.Frame.Size = UDim2.new(1, 0, 0, 0)
-		end
-	end
+		if #Elements >= 1 then
+			for Index, Element in next, Elements do
+				if Index == #Elements then
+					return
+				end
 
-	-- #ELEMENTS#0#GROUP
-	for _, Element in next, script.Parent:GetChildren() do
-		Group[Element.Name] = function(self, ElementProperties)
-			ElementProperties = ElementProperties or {}
-			ElementProperties.Parent = Holder
-			ElementProperties.Window = Properties.Window
-			ElementProperties.Library = Properties.Library
-			ElementProperties.Creator = Properties.Creator
-			ElementProperties.ScrollFrame = Properties.ScrollFrame or Properties.Parent
-			ElementProperties.ListPadding = Properties.ListPadding
-			ElementProperties.BackgroundColor = Properties.BackgroundColor or "Transparent"
-			--ElementProperties.RefractionLayers = { Holder }
-
-			if #Group.Elements >= 1 then -- separator
 				local Separator = Properties.Creator:DynamicShape(Properties.Window.Radius, "Squircle", {
 					Size = Group.Direction == "Horizontal" and UDim2.new(0, 1, 0, 0)
 						or UDim2.new(1, -math.round(9 * Properties.Creator.GlobalScale) * 2, 0, 1),
@@ -86,6 +69,8 @@ function GroupElement:New(Properties)
 					--LayoutOrder = #Group.Elements,
 					Parent = Holder,
 					ZIndex = 10,
+					Name = "Separator",
+					LayoutOrder = Element.LayoutOrder + 1,
 				})
 
 				if Group.Direction == "Horizontal" then
@@ -103,6 +88,62 @@ function GroupElement:New(Properties)
 					)
 				end
 			end
+		end
+	end
+
+	local function ResetShapes()
+		local Elements = {}
+		for Index, Element in next, Group.Elements do
+			if not Element.Destroyed then
+				Elements[#Elements + 1] = Element
+			end
+		end
+
+		for Index, Element in next, Elements do
+			local Shape = Index == 1 and (Group.Direction == "Horizontal" and "Squircle-TL-BL" or "Squircle-TL-TR")
+				or Index == #Elements and (Group.Direction == "Horizontal" and "Squircle-TR-BR" or "Squircle-BL-BR")
+				or "Square"
+
+			if #Elements == 1 then
+				Shape = "Squircle"
+			end
+
+			if Element.SetShape then
+				Element:SetShape(Shape)
+			end
+		end
+	end
+
+	local function ResetSizes()
+		for _, Element in next, Group.Elements do
+			Element.Holder.Size = UDim2.new(1 / #Group.Elements, 0, 0, 0)
+			Element.Frame.Size = UDim2.new(1, 0, 0, 0)
+		end
+	end
+
+	Properties.Creator:AddSignal(Holder.ChildRemoved, function(Child)
+		if Child.Name ~= "Separator" then
+			RecreateDividers()
+			ResetShapes()
+			if Group.Direction == "Horizontal" then
+				ResetSizes()
+			end
+		end
+	end)
+
+	-- #ELEMENTS#0#GROUP
+	for _, Element in next, script.Parent:GetChildren() do
+		Group[Element.Name] = function(self, ElementProperties)
+			ElementProperties = ElementProperties or {}
+			ElementProperties.Parent = Holder
+			ElementProperties.Window = Properties.Window
+			ElementProperties.Library = Properties.Library
+			ElementProperties.Creator = Properties.Creator
+			ElementProperties.ScrollFrame = Properties.ScrollFrame or Properties.Parent
+			ElementProperties.ListPadding = Holder.UIListLayout.Padding.Offset
+			ElementProperties.BackgroundColor = "Transparent"
+
+			--ElementProperties.RefractionLayers = { Holder }
 
 			local ElementInfo = require(Element)
 			local Element = ElementInfo:New(ElementProperties)
@@ -116,6 +157,11 @@ function GroupElement:New(Properties)
 
 			Group.Elements[#Group.Elements + 1] = Element
 
+			if Element.Holder then
+				Element.Holder.LayoutOrder = #Group.Elements * 2
+			end
+
+			RecreateDividers()
 			ResetShapes()
 			if Group.Direction == "Horizontal" then
 				ResetSizes()

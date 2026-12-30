@@ -3,7 +3,7 @@ local ButtonElement = {}
 function ButtonElement:New(Properties)
 	Properties.IsClick = true
 	Properties.IsHover = true
-	Properties.BackgroundColor = Properties.AccentColor
+	Properties.BackgroundColor = Properties.BackgroundColor == "Transparent" and "Transparent" or Properties.AccentColor
 	Properties.TextXAlignment = Properties.TextXAlignment or "Center"
 
 	if Properties.Icon then
