@@ -307,7 +307,7 @@ function ButtonModule:New(Properties)
 			Title and (Highlight.UIListLayout.AbsoluteContentSize.X / Creator.UIScale) + (Button.PaddingX * 2)
 				or Frame.AbsoluteSize.Y / Creator.UIScale,
 			Button.FullHeight and 1 or 0,
-			not Button.FullHeight and Frame.AbsoluteSize.Y / Creator.UIScale or 0
+			not Button.FullHeight and Holder.AbsoluteSize.Y / Creator.UIScale or 0
 		)
 
 		Holder.Size = AllSize

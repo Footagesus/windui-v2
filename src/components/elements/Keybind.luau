@@ -55,6 +55,13 @@ function KeybindElement:New(Properties)
 		ButtonFrame.HolderFrame.ZIndex = -99
 		ButtonFrame.HolderFrame.LayoutOrder = 99
 
+		ButtonFrame.HolderFrame.Size = UDim2.new(
+			ButtonFrame.HolderFrame.Size.X.Scale,
+			ButtonFrame.HolderFrame.Size.X.Offset,
+			0,
+			math.round(16 * Properties.Creator.GlobalScale)
+		)
+
 		local Checkbox
 		if Keybind.CanToggled then
 			local PropertiesCopy = table.clone(Keybind)

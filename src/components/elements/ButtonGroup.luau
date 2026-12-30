@@ -16,7 +16,37 @@ function ButtonGroupElement:New(Properties)
 			Action.Radius = Properties.Window.ElementRadius - 6
 			--Action.ScaleAndHighlightOnHover = true
 
-			require(script.Parent.Parent.ui.Button):New(Action)
+			local Button = require(script.Parent.Parent.ui.Button):New(Action)
+			Button.HolderFrame.Size = UDim2.new(
+				Button.HolderFrame.Size.X.Scale,
+				Button.HolderFrame.Size.X.Offset,
+				0,
+				math.round(16 * Properties.Creator.GlobalScale)
+			)
+
+			local ButtonsListPadding = ButtonGroup.Frame.Right.UIListLayout.Padding.Offset
+
+			--[[Properties.Creator:AddSignal(ButtonGroup.Frame.Right:GetPropertyChangedSignal("AbsoluteSize"), function()
+				if ButtonGroup.Frame.Right.Size.X.Scale == 1 then
+					Button.HolderFrame.Size = UDim2.new(
+						1 / #Properties.Actions,
+						ButtonsListPadding / #Properties.Actions,
+						Button.HolderFrame.Size.Y.Scale,
+						Button.HolderFrame.Size.Y.Offset
+					)
+					Button.HolderFrame.AutomaticSize = "None"
+					Button.ButtonFrame.Size =
+						UDim2.new(1, 0, Button.ButtonFrame.Size.Y.Scale, Button.ButtonFrame.Size.Y.Offset)
+					Button.ButtonFrame.AutomaticSize = "None"
+				else
+					Button.HolderFrame.Size =
+						UDim2.new(0, 0, Button.HolderFrame.Size.Y.Scale, Button.HolderFrame.Size.Y.Offset)
+					Button.HolderFrame.AutomaticSize = "X"
+					Button.ButtonFrame.Size =
+						UDim2.new(0, 0, Button.ButtonFrame.Size.Y.Scale, Button.ButtonFrame.Size.Y.Offset)
+					Button.ButtonFrame.AutomaticSize = "X"
+				end
+			end)]]
 		end
 	end
 

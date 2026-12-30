@@ -25,6 +25,21 @@ function SliderElement:New(Properties)
 
 		local Component = require(script.Parent.Parent.ui.Slider):New(Properties)
 
+		Component.HolderFrame.Size = UDim2.new(
+			Component.HolderFrame.Size.X.Scale,
+			Component.HolderFrame.Size.X.Offset,
+			0,
+			math.round(16 * Properties.Creator.GlobalScale)
+		)
+
+		--[[Properties.Creator:AddSignal(Slider.Frame.Right:GetPropertyChangedSignal("AbsoluteSize"), function()
+			if Slider.Frame.Right.Size.X.Scale == 1 then
+				Component.HolderFrame.Size = UDim2.new(1, 0, 0, math.round(16 * Properties.Creator.GlobalScale))
+			else
+				Component.HolderFrame.Size = UDim2.new(0, 0, 0, math.round(16 * Properties.Creator.GlobalScale))
+			end
+		end)]]
+
 		Slider.AccentColor = Component.AccentColor
 		Slider.SecondaryColor = Component.SecondaryColor
 		Slider.BarColor = Component.BarColor

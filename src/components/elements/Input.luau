@@ -22,6 +22,13 @@ function InputElement:New(Properties)
 
 		local Component = require(script.Parent.Parent.ui.Input):New(Properties)
 
+		Component.HolderFrame.Size = UDim2.new(
+			Component.HolderFrame.Size.X.Scale,
+			Component.HolderFrame.Size.X.Offset,
+			0,
+			math.round(16 * Properties.Creator.GlobalScale)
+		)
+
 		Input.AccentColor = Component.AccentColor
 		Input.SecondaryColor = Component.SecondaryColor
 		Input.BarColor = Component.BarColor

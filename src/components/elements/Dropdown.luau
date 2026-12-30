@@ -20,8 +20,14 @@ function DropdownElement:New(Properties)
 
 		Dropdown.Selected = Properties.Selected or (Dropdown.IsMulti and {} or "")
 
-		local ButtonFrame = require(script.Parent.Parent.ui.Button):New({
+		local DropdownButtonHolder = Properties.Creator:New("Frame", {
+			Size = UDim2.new(0, 0, 0, 0),
 			Parent = Dropdown.Frame.Right,
+			BackgroundTransparency = 1,
+		})
+
+		local ButtonFrame = require(script.Parent.Parent.ui.Button):New({
+			Parent = DropdownButtonHolder,
 			Window = Properties.Window,
 			Library = Properties.Library,
 			IsTitleBold = true,
@@ -43,6 +49,22 @@ function DropdownElement:New(Properties)
 				end)]]
 			end,
 		})
+
+		ButtonFrame.HolderFrame.Size = UDim2.new(
+			ButtonFrame.HolderFrame.Size.X.Scale,
+			ButtonFrame.HolderFrame.Size.X.Offset,
+			0,
+			math.round(16 * Properties.Creator.GlobalScale)
+		)
+
+		Properties.Creator:AddSignal(ButtonFrame.HolderFrame:GetPropertyChangedSignal("AbsoluteSize"), function()
+			DropdownButtonHolder.Size = UDim2.new(
+				0,
+				ButtonFrame.HolderFrame.AbsoluteSize.X / Properties.Creator.UIScale,
+				0,
+				ButtonFrame.HolderFrame.AbsoluteSize.Y / Properties.Creator.UIScale
+			)
+		end)
 
 		ButtonFrame.IconFrame.LayoutOrder = 999
 

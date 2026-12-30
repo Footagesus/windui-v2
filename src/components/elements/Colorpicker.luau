@@ -135,8 +135,8 @@ function ColorpickerElement:New(Properties)
 			0,
 			not Properties.Window.IsFlat and math.round(36.5 * Properties.Creator.GlobalScale)
 				or math.round((36.5 - (20.8 - 13) - 1) * Properties.Creator.GlobalScale),
-			1,
-			0
+			0,
+			math.round(16 * Properties.Creator.GlobalScale)
 		)
 		Button.ButtonFrame.Size = UDim2.new(
 			0,

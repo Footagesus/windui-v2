@@ -152,10 +152,10 @@ function ElementModule:New(Properties)
 			VerticalAlignment = "Center",
 		}),]]
 		Creator:New("UIPadding", {
-			PaddingTop = UDim.new(0, 2.5 * Creator.GlobalScale),
+			--PaddingTop = UDim.new(0, 2.5 * Creator.GlobalScale),
 			PaddingLeft = UDim.new(0, 2.5 * Creator.GlobalScale),
 			PaddingRight = UDim.new(0, 2.5 * Creator.GlobalScale),
-			PaddingBottom = UDim.new(0, 2.5 * Creator.GlobalScale),
+			--PaddingBottom = UDim.new(0, 2.5 * Creator.GlobalScale),
 		}),
 		Creator:New(Properties.IsClickOnLeftFrame and "TextButton" or "Frame", {
 			Size = UDim2.new(1, 0, 0, 0),
@@ -171,10 +171,10 @@ function ElementModule:New(Properties)
 				VerticalAlignment = "Center",
 			}),
 			Creator:New("UIPadding", {
-				PaddingTop = UDim.new(0, math.round(5 * Creator.GlobalScale)),
+				PaddingTop = UDim.new(0, math.round(7.5 * Creator.GlobalScale)),
 				PaddingLeft = UDim.new(0, math.round(6 * Creator.GlobalScale)),
 				PaddingRight = UDim.new(0, math.round(6 * Creator.GlobalScale)),
-				PaddingBottom = UDim.new(0, math.round(5 * Creator.GlobalScale)),
+				PaddingBottom = UDim.new(0, math.round(7.5 * Creator.GlobalScale)),
 			}),
 
 			Creator:New("Frame", {
@@ -216,10 +216,10 @@ function ElementModule:New(Properties)
 				HorizontalAlignment = "Right",
 			}),
 			Creator:New("UIPadding", {
-				--PaddingTop = UDim.new(0, 2 * Creator.GlobalScale),
+				PaddingTop = UDim.new(0, 3 * Creator.GlobalScale),
 				PaddingLeft = UDim.new(0, 3 * Creator.GlobalScale),
 				PaddingRight = UDim.new(0, 3 * Creator.GlobalScale),
-				--PaddingBottom = UDim.new(0, 2 * Creator.GlobalScale),
+				PaddingBottom = UDim.new(0, 3 * Creator.GlobalScale),
 			}),
 		}),
 	}, Element.IsClick)
@@ -332,6 +332,8 @@ function ElementModule:New(Properties)
 		end)
 	end
 
+	--
+
 	--local IsElementHolding = false
 	local ElementHoldInput
 
@@ -360,23 +362,55 @@ function ElementModule:New(Properties)
 	end)
 
 	if not Properties.FullWidth then
-		local function ResetSize()
-			Frame.Left.Size = UDim2.new(1, -(Frame.Right.AbsoluteSize.X / Creator.UIScale), 0, 0)
-			Title.Size = UDim2.new(
-				1,
-				-(
-						Element.Icon
-							and (Frame.Left.HStack.Icon.AbsoluteSize.X / Creator.UIScale) + math.round(
-								5 * Creator.GlobalScale
-							)
-						or 0
-					),
-				0,
-				0
-			)
+		local RightWidthBeforeUpdate = Frame.Right.UIListLayout.AbsoluteContentSize.X / Creator.UIScale
+
+		local function GetIsWrap()
+			local RightWidth = RightWidthBeforeUpdate
+			local ElementWidth = (Frame.AbsoluteSize.X / Creator.UIScale)
+
+			if (Frame.Right.UIListLayout.AbsoluteContentSize.X / Creator.UIScale) < RightWidth then
+				RightWidth = Frame.Right.UIListLayout.AbsoluteContentSize.X / Creator.UIScale
+			end
+
+			print(RightWidth, Frame.Right.UIListLayout.AbsoluteContentSize.X / Creator.UIScale)
+
+			local LeftSize = Title.TextBounds.X / Creator.UIScale
+
+			if Icon then
+				LeftSize += Element.IconSize + math.round(5 * Creator.GlobalScale)
+			end
+
+			if Frame.Right.Visible and RightWidth > (math.max(ElementWidth - (LeftSize + 42), ElementWidth / 2)) then
+				return true
+			else
+				RightWidthBeforeUpdate = Frame.Right.UIListLayout.AbsoluteContentSize.X / Creator.UIScale
+				return false
+			end
 		end
 
-		Creator:AddSignal(Frame.Right:GetPropertyChangedSignal("AbsoluteSize"), ResetSize)
+		local function ResetSize()
+			local IsWrap = GetIsWrap()
+
+			if not IsWrap then
+				Frame.Left.Size = UDim2.new(1, -(Frame.Right.AbsoluteSize.X / Creator.UIScale), 0, 0)
+				Frame.Right.Size = UDim2.new(0, 0, 0, Frame.Right.Size.Y.Offset)
+				Frame.Right.AnchorPoint = Vector2.new(1, 0.5)
+				Frame.Right.Position = UDim2.new(1, 0, 0.5, 0)
+				Frame.Right.AutomaticSize = "X"
+
+				Title.Size =
+					UDim2.new(1, -(Element.Icon and Element.IconSize + math.round(5 * Creator.GlobalScale) or 0), 0, 0)
+			else
+				Frame.Left.Size = UDim2.new(1, 0, 0, 0)
+				Frame.Right.Size = UDim2.new(1, 0, 0, Frame.Right.Size.Y.Offset)
+				Frame.Right.AnchorPoint = Vector2.new(1, 0)
+				Frame.Right.Position = UDim2.new(1, 0, 0, Frame.Left.AbsoluteSize.Y / Creator.UIScale)
+				Frame.Right.AutomaticSize = "None"
+			end
+		end
+
+		Creator:AddSignal(Frame.Right.UIListLayout:GetPropertyChangedSignal("AbsoluteContentSize"), ResetSize)
+		Creator:AddSignal(Frame:GetPropertyChangedSignal("AbsoluteSize"), ResetSize)
 		if Frame.Left.HStack.Icon then
 			Creator:AddSignal(Frame.Left.HStack.Icon:GetPropertyChangedSignal("AbsoluteSize"), ResetSize)
 		end
