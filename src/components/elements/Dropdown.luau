@@ -105,7 +105,7 @@ function DropdownElement:New(Properties)
 			UpdateDisplay(Value)
 		end
 
-		Properties.HoldFrame = ButtonFrame.HolderFrame
+		Properties.HoldFrame = DropdownButtonHolder
 		Properties.OnOpen = function()
 			ButtonFrame.HolderFrame.Visible = false
 		end
