@@ -316,11 +316,11 @@ Size=UDim2.new(0,m.HolderFrame.AbsoluteSize.X/i.Creator.UIScale,0,m.HolderFrame.
 IconFrame.LayoutOrder=999 local function n(o)j.Selected=o if not j.ButtonTitle then m:SetTitle(j.IsMulti and g(o)or(o~=
 nil and o~=''and o or'--'))end local p={}if j.IsMulti then for q,r in next,o do table.insert(p,r)end end end n(j.
 Selected or(j.IsMulti and{}or''))i.OnChange2=function(o)if k then j.Value=k.Value end n(o)end i.OnRefresh=function(o)n(o
-)end i.HoldFrame=m.HolderFrame i.OnOpen=function()m.HolderFrame.Visible=false end i.OnFullClose=function()m.HolderFrame.
-Visible=true end k=d(c.Parent.Parent.ui.Dropdown):New(i)function j.Set(o,...)return k:Set(...)end function j.Select(o,
-...)return k:Select(...)end function j.Refresh(o,...)return k:Refresh(...)end end return j end return f end)()end,[21]=
-function()local b,c,d=a(21)local e return(function(...)local f={}function f.New(g,h)local i={Elements={},Radius=h.Window
-.ElementRadius,Direction=h.Direction or'Vertical',Holder=nil}local j=h.Creator:DynamicShape(i.Radius,'Squircle',{Size=
+)end i.HoldFrame=l i.OnOpen=function()m.HolderFrame.Visible=false end i.OnFullClose=function()m.HolderFrame.Visible=true
+end k=d(c.Parent.Parent.ui.Dropdown):New(i)function j.Set(o,...)return k:Set(...)end function j.Select(o,...)return k:
+Select(...)end function j.Refresh(o,...)return k:Refresh(...)end end return j end return f end)()end,[21]=function()
+local b,c,d=a(21)local e return(function(...)local f={}function f.New(g,h)local i={Elements={},Radius=h.Window.
+ElementRadius,Direction=h.Direction or'Vertical',Holder=nil}local j=h.Creator:DynamicShape(i.Radius,'Squircle',{Size=
 UDim2.new(1,0,0,0),Parent=h.Parent,BackgroundTransparency=1,AutomaticSize='Y',Name='Group',ThemeTag={ImageColor3=h.
 BackgroundColor or'Element'}},{h.Creator:New('UIListLayout',{FillDirection=i.Direction or'Vertical',Padding=UDim.new(0,0
 ),HorizontalAlignment='Center',VerticalAlignment='Center'})})i.Holder=j function i.Destroy(k,l)j:Destroy()end local 
@@ -1030,101 +1030,100 @@ AnchorPoint=Vector2.new(1,0.5),Position=UDim2.new(1,0,0.5,0),Name='Right',Visibl
 FillDirection='Horizontal',Padding=UDim.new(0,4*af.GlobalScale),VerticalAlignment='Center',HorizontalAlignment='Right'})
 ,af:New('UIPadding',{PaddingTop=UDim.new(0,3*af.GlobalScale),PaddingLeft=UDim.new(0,3*af.GlobalScale),PaddingRight=UDim.
 new(0,3*af.GlobalScale),PaddingBottom=UDim.new(0,3*af.GlobalScale)})})},aj.IsClick)local c,d=af:DynamicShape(aj.Radius,
-'Squircle',{Size=UDim2.new(1,0,1,0),Name='Highlight',ImageTransparency=1,ZIndex=5})local e,f=af:New('Frame',{Size=UDim2.
-new(1,0,0,aj.Radius*2),Name='Element',Parent=ai.Parent,AutomaticSize='Y',BackgroundTransparency=1},{af:New('CanvasGroup'
-,{Size=UDim2.new(1,0,0,0),BackgroundTransparency=1,AutomaticSize='Y',Name='Transparency'},{}),af:New('Frame',{Size=UDim2
-.new(1,0,0,0),BackgroundTransparency=1,AutomaticSize='Y',Name='Static'},{an,c})}),false if aj.IsHover then local 
-function g()c.ImageColor3=af.ThemeModule:GetProperty(aj.BackgroundColor).Transparency<0.5 and(af.ColorModule:
-GetPerceivedBrightness(af.ThemeModule:GetProperty(aj.BackgroundColor).Color)>0.45 and Color3.fromHex'#000000'or Color3.
-fromHex'#ffffff')or af.ThemeModule:GetProperty'Hover'.Color af.TweenModule:Tween(c,0.09,{ImageTransparency=0.94}):Play()
-end local function h()af.TweenModule:Tween(c,0.09,{ImageTransparency=1}):Play()end local i af:AddSignal(an.InputBegan,
-function(j:InputObject)if af:IsInputClick(j)and not af:IsInputExist(j)and not i then f=true i=af:AddInput(j)end if af:
-IsInputMove(j)and not af:IsInputExist(j)then g()end end)af:AddSignal(an.InputEnded,function(j:InputObject)if af:
-IsInputClick(j)and af:IsInputExist(j)and af:CompareInputs(i,j)then i=af:RemoveInput(j)end if af:IsInputMove(j)then h()
-end end)end if aj.IsClick and ai.OnClick then af:AddSignal(an.MouseButton1Click,function()if f then ai.OnClick(aj)f=
-false end end)end local g af:AddSignal(an.InputBegan,function(h)if af:IsInputClick(h)and not g then if not ah.
-HoldingElement then g=h ah.HoldingElement=aj e.ZIndex=9999999 else e.ZIndex=0 end end end)af:AddSignal(af.Services.
-UserInputService.InputEnded,function(h)if af:IsInputClick(h)and g==h then if ah.HoldingElement==aj then g=nil ah.
-HoldingElement=nil e.ZIndex=0 end end end)if not ai.FullWidth then local h=an.Right.UIListLayout.AbsoluteContentSize.X/
-af.UIScale local function i()local j,k=h,(an.AbsoluteSize.X/af.UIScale)if(an.Right.UIListLayout.AbsoluteContentSize.X/af
-.UIScale)<j then j=an.Right.UIListLayout.AbsoluteContentSize.X/af.UIScale end print(j,an.Right.UIListLayout.
-AbsoluteContentSize.X/af.UIScale)local l=al.TextBounds.X/af.UIScale if ak then l+=aj.IconSize+math.round(5*af.
-GlobalScale)end if an.Right.Visible and j>(math.max(k-(l+42),k/2))then return true else h=an.Right.UIListLayout.
-AbsoluteContentSize.X/af.UIScale return false end end local function j()local k=i()if not k then an.Left.Size=UDim2.new(
-1,-(an.Right.AbsoluteSize.X/af.UIScale),0,0)an.Right.Size=UDim2.new(0,0,0,an.Right.Size.Y.Offset)an.Right.AnchorPoint=
-Vector2.new(1,0.5)an.Right.Position=UDim2.new(1,0,0.5,0)an.Right.AutomaticSize='X'al.Size=UDim2.new(1,-(aj.Icon and aj.
-IconSize+math.round(5*af.GlobalScale)or 0),0,0)else an.Left.Size=UDim2.new(1,0,0,0)an.Right.Size=UDim2.new(1,0,0,an.
-Right.Size.Y.Offset)an.Right.AnchorPoint=Vector2.new(1,0)an.Right.Position=UDim2.new(1,0,0,an.Left.AbsoluteSize.Y/af.
-UIScale)an.Right.AutomaticSize='None'end end af:AddSignal(an.Right.UIListLayout:GetPropertyChangedSignal
-'AbsoluteContentSize',j)af:AddSignal(an:GetPropertyChangedSignal'AbsoluteSize',j)if an.Left.HStack.Icon then af:
-AddSignal(an.Left.HStack.Icon:GetPropertyChangedSignal'AbsoluteSize',j)end end aj.Holder=e aj.Frame=an aj.TitleFrame=al
-aj.ContentFrame=am aj.HighlightFrame=c function aj.SetShape(h,i)b:SetType(i)d:SetType(i)return aj end function aj.
-SetIcon(h,i,j)task.spawn(function()h.Icon=i h.IconSize=j or h.IconSize local k=ak if not i then task.spawn(function()af.
-TweenModule:Tween(an.Left.HStack.Icon,0.35,{Size=UDim2.new(0,-math.round(5*af.GlobalScale),0,0)},Enum.EasingStyle.Quint,
-Enum.EasingDirection.Out):Play()end)task.spawn(function()task.wait(0.3)if not h.Icon then an.Left.HStack.Icon.Visible=
-false end end)else an.Left.HStack.Icon.Visible=true af.TweenModule:Tween(an.Left.HStack.Icon,0.35,{Size=UDim2.new(0,math
-.round(11*af.GlobalScale),0,0)},Enum.EasingStyle.Quint,Enum.EasingDirection.Out):Play()end if k then af.TweenModule:
-Tween(k,0.3,{Size=UDim2.new(0,0,0,0)},Enum.EasingStyle.Quint,Enum.EasingDirection.Out):Play()task.spawn(function()task.
-wait(0.3)k:Destroy()end)end if i then task.spawn(function()ak=af.IconsModule:GetImage{Icon=i,IconSize=0,IconTheme=aj.
-IconColor}::ImageLabel ak.AnchorPoint=Vector2.new(0.5,0.5)ak.Position=UDim2.fromScale(0.5,0.5)ak.Parent=an.Left.HStack.
-Icon ak.Name='Icon'task.wait(0.08)af.TweenModule:Tween(ak,0.2,{Size=UDim2.new(0,h.IconSize,0,h.IconSize)},Enum.
-EasingStyle.Quint,Enum.EasingDirection.Out):Play()end)end end)return h end function aj.SetTitle(h,i)h.Title=i if al then
-al.Text=i end return h end function aj.SetContent(h,i)h.Content=i if am then am.Text=i end return h end function aj.
-Destroy(h,i)h.Destroyed=true if i then e:Destroy()else for j,k in next,e:FindFirstChild'Static':GetChildren()do k.Parent
-=e:FindFirstChild'Transparency'end af.TweenModule:Tween(e:FindFirstChild'Transparency',0.3,{GroupTransparency=1},Enum.
-EasingStyle.Quint,Enum.EasingDirection.Out):Play()task.spawn(function()task.wait(0.05)local j=e.AbsoluteSize.Y/af.
-UIScale an.Size=UDim2.new(an.Size.X.Scale,an.Size.X.Offset,1,0)an.AutomaticSize='None'e.Size=UDim2.new(e.Size.X.Scale,e.
-Size.X.Offset,0,j)e.AutomaticSize='None'af.TweenModule:Tween(e,0.35,{Size=UDim2.new(e.Size.X.Scale,e.Size.X.Offset,0,-ai
-.ListPadding or 0)},Enum.EasingStyle.Exponential,Enum.EasingDirection.Out):Play()task.wait(0.35)e:Destroy()end)end
-return h end return aj end return ag end)()end,[45]=function()local aa,ab,ac=a(45)local ad return(function(...)local ae,
-af=ac(ab.Parent.Parent.Parent.modules.creator),ac(ab.Parent.Parent.Parent.types)type ImageModuleType={New:(self:
-ImageModuleType,Properties:af.ImagePropertiesType)->af.ImageType}local ag:ImageModuleType={New=nil}function ag.New(ah,ai
-)local aj:af.ImageType={Image=ai.Image,AspectRatio=ai.AspectRatio,Height=ai.Height,ScaleType=ai.ScaleType or'Crop',
-IsStroke=ai.IsStroke~=false,Radius=ai.Radius or ai.Window.ElementRadius,Set=nil,SetAspectRatio=nil,SetHeight=nil,Destroy
-=nil,ImageFrame=nil,Holder=nil}local ak=ae:New('ImageLabel',{Size=UDim2.new(1,0,0,aj.Height or 0),Image=aj.Image,
-ScaleType=aj.ScaleType,Parent=ai.Parent},{aj.IsStroke and ae:DynamicShape(aj.Radius,'SquircleStroke_Inner_1',{Size=UDim2
-.new(1,0,1,0),ThemeTag={ImageColor3='Hover'},Visible=ae.EditableSupported,Name='Stroke'})or nil,ae:DynamicShape(aj.
-Radius,'SquircleSubtract',{Name='Mask',Size=UDim2.new(1,0,1,0),ThemeTag={ImageColor3='Panel'},Visible=ae.
-EditableSupported}),ae:New('UICorner',{CornerRadius=UDim.new(0,aj.Radius)})})aj.ImageFrame=ak aj.Holder=ak local 
-function al()if aj.AspectRatio then ak.Size=UDim2.new(1,0,0,math.round((ai.Parent.AbsoluteSize.X/ae.UIScale)/aj.
-AspectRatio))end end ae:AddSignal(ai.Parent:GetPropertyChangedSignal'AbsoluteSize',al)al()function aj.Set(am,an)ak.Image
-=an return am end function aj.SetAspectRatio(am,an)am.AspectRatio=an ak.Size=UDim2.new(1,0,0,math.round((ai.Parent.
-AbsoluteSize.X/ae.UIScale)/aj.AspectRatio))return am end function aj.SetHeight(am,an)am.Height=an ak.Size=UDim2.new(1,0,
-0,an)return am end function aj.Destroy(am,an)ae.TweenModule:Tween(ak,0.3,{ImageTransparency=1},Enum.EasingStyle.Quint,
-Enum.EasingDirection.Out):Play()task.spawn(function()task.wait(0.05)if ak:FindFirstChild'Stroke'then ak.Stroke:Destroy()
-end if ak:FindFirstChild'Mask'then ak.Mask:Destroy()end ae.TweenModule:Tween(ak,0.35,{Size=UDim2.new(ak.Size.X.Scale,ak.
-Size.X.Offset,0,-ai.ListPadding or 0)},Enum.EasingStyle.Exponential,Enum.EasingDirection.Out):Play()task.wait(0.35)ak:
-Destroy()end)end return aj end return ag end)()end,[46]=function()local aa,ab,ac=a(46)local ad return(function(...)local
-ae,af=ac(ab.Parent.Parent.Parent.modules.creator),ac(ab.Parent.Parent.Parent.types)type InputModuleType={New:(self:
-InputModuleType,Properties:af.InputComponentPropertiesType)->af.InputComponentType}local ag:InputModuleType,ah={New=nil}
-,ac(ab.Parent.Button)function ag.New(ai,aj)local ak:af.InputComponentType={Placeholder=aj.Placeholder or'Enter...',Value
-=aj.Value or'',InputIcon=aj.InputIcon,AccentColor=aj.AccentColor or'StretchButton2',StrokeColor=aj.StrokeColor,
-PlaceholderColor=aj.PlaceholderColor or'Placeholder2',TitleColor=aj.TitleColor or'Foreground',IconColor=aj.IconColor or
-'StretchButtonForeground',OnChange=aj.OnChange,IsBlur=aj.IsBlur or false,FullWidth=aj.FullWidth or false,InputFrame=nil,
-HolderFrame=nil,ShowStroke=nil,HideStroke=nil,Set=nil}local al=ah:New{IsTextBox=true,Title=ak.Value,Icon=ak.InputIcon,
-AccentColor=ak.AccentColor,StrokeColor=ak.StrokeColor,IconColor=ak.IconColor,TitleColor=ak.TitleColor,Placeholder=ak.
-Placeholder,PlaceholderColor=ak.PlaceholderColor,MaxWidth=300,AutoTitleSize=aj.AutoTitleSize,PaddingX=math.round(6*ae.
-GlobalScale),Radius=aj.Radius,IsBlur=ak.IsBlur,FullWidth=ak.FullWidth,Parent=aj.Parent,Window=aj.Window,Library=aj.
-Library}ak.InputFrame=al.ButtonFrame ak.HolderFrame=al.HolderFrame function ak.Set(am,an,b,c)if not b then al.
-ButtonFrame.Highlight.TextBox.Text=an end am.Value=an if am.OnChange then am.OnChange(an,c or false)end if aj.Config
-then aj.Config:SaveChanges(aj)end return am end ae:AddSignal(al.HighlightFrame.TextBox.FocusLost,function(am)ak:Set(al.
-HighlightFrame.TextBox.Text,true,am)end)if ak.StrokeColor then ae:AddSignal(al.HighlightFrame.TextBox.Focused,function()
-al:ShowStroke(ak.StrokeColor)end)ae:AddSignal(al.HighlightFrame.TextBox.FocusLost,function(am)al:HideStroke()end)end
-function ak.ShowStroke(am,an)al:ShowStroke(an)return am end function ak.HideStroke(am)al:HideStroke()return am end
-return ak end return ag end)()end,[47]=function()local aa,ab,ac=a(47)local ad return(function(...)local ae,af,ag,ah,ai,
-aj,ak=ac(ab.Parent.Parent.Parent.modules.creator),ac(ab.Parent.Parent.Parent.types),ac(ab.Parent.StretchButton),ac(ab.
-Parent.Button),ac(ab.Parent.Input),ac(ab.Parent.Modal),ac(ab.Parent.Image)type KeySystemModuleType={New:(self:
-KeySystemModuleType,Properties:af.KeySystemPropertiesType,Library:af.LibraryType)->af.KeySystemType}local al:
-KeySystemModuleType={New=nil}function al.New(am,an,b)local c:af.KeySystemType,d,e={Icon=an.Icon,Title=an.Title or
-'Key System',Author=an.Author,Body=an.Body,GetKey=an.GetKey,OnKey=an.OnKey,IsFlat=an.IsFlat or false,Thumbnail=an.
-Thumbnail or nil,Size=an.Size or Vector2.new(math.round(360*ae.GlobalScale),math.round(230*ae.GlobalScale)),
-ButtonAccentColor=an.ButtonAccentColor or'Red',ButtonTitleColor=an.ButtonTitleColor or'White',IconColor=an.IconColor or
-'Red',IconSize=an.IconSize or 22,Radius=an.Radius or math.round(19*ae.GlobalScale),Padding=4*ae.GlobalScale,Closed=false
-},math.round(19*ae.GlobalScale)*2,math.round(7.8*ae.GlobalScale)+1 local f=c.Thumbnail and c.Thumbnail.Enabled or false
-local g,h,i,j,k,l,m,n=f and c.Thumbnail and c.Thumbnail.Width or c.Size.X/2-c.Padding-16,c.Thumbnail and c.Thumbnail.
-Side and c.Thumbnail.Side=='Right',b.ScreenGui.KeySystem,c.Icon and ae.IconsModule:GetImage{Icon=c.Icon,IconSize=c.
-IconSize,IconTheme=c.IconColor}or nil,ae:New('TextLabel',{Size=UDim2.new(1,0,0,0),AutomaticSize='Y',
-BackgroundTransparency=1,Text=an.Title,TextSize=17,FontFace=ae:SetFont'Medium',TextXAlignment='Left',ThemeTag={
+'Squircle',{Size=UDim2.new(1,0,1,0),Name='Highlight',ImageTransparency=1,ZIndex=5,Visible=false})local e=af:New('Frame',
+{Size=UDim2.new(1,0,0,aj.Radius*2),Name='Element',Parent=ai.Parent,BackgroundTransparency=1},{af:New('Frame',{Size=UDim2
+.new(1,0,1,0),BackgroundTransparency=1,Name='Static'},{an,c})})if not ai.IsClickOnLeftFrame then af:AddSignal(an:
+GetPropertyChangedSignal'AbsoluteSize',function()if e.Size.Y.Offset~=an.AbsoluteSize.Y/af.UIScale then e.Size=UDim2.new(
+e.Size.X.Scale,e.Size.X.Offset,0,math.max(aj.Radius*2,an.AbsoluteSize.Y/af.UIScale))end end)end local f=false if aj.
+IsHover then local function g()c.ImageColor3=af.ThemeModule:GetProperty(aj.BackgroundColor).Transparency<0.5 and(af.
+ColorModule:GetPerceivedBrightness(af.ThemeModule:GetProperty(aj.BackgroundColor).Color)>0.45 and Color3.fromHex
+'#000000'or Color3.fromHex'#ffffff')or af.ThemeModule:GetProperty'Hover'.Color af.TweenModule:Tween(c,0.09,{
+ImageTransparency=0.94}):Play()end local function h()af.TweenModule:Tween(c,0.09,{ImageTransparency=1}):Play()end local
+i af:AddSignal(an.InputBegan,function(j:InputObject)if af:IsInputClick(j)and not af:IsInputExist(j)and not i then f=true
+i=af:AddInput(j)end if af:IsInputMove(j)and not af:IsInputExist(j)then g()end end)af:AddSignal(an.InputEnded,function(j:
+InputObject)if af:IsInputClick(j)and af:IsInputExist(j)and af:CompareInputs(i,j)then i=af:RemoveInput(j)end if af:
+IsInputMove(j)then h()end end)end if aj.IsClick and ai.OnClick then af:AddSignal(an.MouseButton1Click,function()if f
+then ai.OnClick(aj)f=false end end)end local g af:AddSignal(an.InputBegan,function(h)if af:IsInputClick(h)and not g then
+if not ah.HoldingElement then g=h ah.HoldingElement=aj e.ZIndex=9999999 else e.ZIndex=0 end end end)af:AddSignal(af.
+Services.UserInputService.InputEnded,function(h)if af:IsInputClick(h)and g==h then if ah.HoldingElement==aj then g=nil
+ah.HoldingElement=nil e.ZIndex=0 end end end)if not ai.FullWidth then local h,i=an.Left,an.Right local j,k,l,m=i.
+UIListLayout,h.HStack.Icon,false local function n()local o=af.UIScale local p,q,r,s,t=j.AbsoluteContentSize.X/o,aj.Icon
+and aj.IconSize or 0,an.AbsoluteSize.X/o,0,al.TextBounds.X/o if aj.Icon then s=math.round(5*af.GlobalScale)t+=(aj.
+IconSize or 0)+s end local u=r-t-42 local v=i.Visible and p>math.max(u,r/2)if m==v then return end m=v if not v then h.
+Size=UDim2.new(1,-(j.AbsoluteContentSize.X/o),0,0)i.Size=UDim2.new(0,0,0,i.Size.Y.Offset)i.AnchorPoint=Vector2.new(1,0.5
+)i.Position=UDim2.new(1,0,0.5,0)i.AutomaticSize='X'al.Size=UDim2.new(1,-(q+(q>0 and math.round(5*af.GlobalScale)or 0)),0
+,0)else h.Size=UDim2.new(1,0,0,0)i.Size=UDim2.new(1,0,0,i.Size.Y.Offset)i.AnchorPoint=Vector2.new(1,0)i.Position=UDim2.
+new(1,0,0,h.AbsoluteSize.Y/o)i.AutomaticSize='None'end end local function o()if l then return end l=true task.defer(
+function()l=false n()end)end af:AddSignal(j:GetPropertyChangedSignal'AbsoluteContentSize',o)af:AddSignal(an:
+GetPropertyChangedSignal'AbsoluteSize',o)if k then af:AddSignal(k:GetPropertyChangedSignal'AbsoluteSize',o)end end aj.
+Holder=e aj.Frame=an aj.TitleFrame=al aj.ContentFrame=am aj.HighlightFrame=c function aj.SetShape(h,i)b:SetType(i)d:
+SetType(i)return aj end function aj.SetIcon(h,i,j)task.spawn(function()h.Icon=i h.IconSize=j or h.IconSize local k=ak if
+not i then task.spawn(function()af.TweenModule:Tween(an.Left.HStack.Icon,0.35,{Size=UDim2.new(0,-math.round(5*af.
+GlobalScale),0,0)},Enum.EasingStyle.Quint,Enum.EasingDirection.Out):Play()end)task.spawn(function()task.wait(0.3)if not
+h.Icon then an.Left.HStack.Icon.Visible=false end end)else an.Left.HStack.Icon.Visible=true af.TweenModule:Tween(an.Left
+.HStack.Icon,0.35,{Size=UDim2.new(0,math.round(11*af.GlobalScale),0,0)},Enum.EasingStyle.Quint,Enum.EasingDirection.Out)
+:Play()end if k then af.TweenModule:Tween(k,0.3,{Size=UDim2.new(0,0,0,0)},Enum.EasingStyle.Quint,Enum.EasingDirection.
+Out):Play()task.spawn(function()task.wait(0.3)k:Destroy()end)end if i then task.spawn(function()ak=af.IconsModule:
+GetImage{Icon=i,IconSize=0,IconTheme=aj.IconColor}::ImageLabel ak.AnchorPoint=Vector2.new(0.5,0.5)ak.Position=UDim2.
+fromScale(0.5,0.5)ak.Parent=an.Left.HStack.Icon ak.Name='Icon'task.wait(0.08)af.TweenModule:Tween(ak,0.2,{Size=UDim2.
+new(0,h.IconSize,0,h.IconSize)},Enum.EasingStyle.Quint,Enum.EasingDirection.Out):Play()end)end end)return h end function
+aj.SetTitle(h,i)h.Title=i if al then al.Text=i end return h end function aj.SetContent(h,i)h.Content=i if am then am.
+Text=i end return h end function aj.Destroy(h,i)if h.Destroyed then return end h.Destroyed=true if i then e:Destroy()
+else local j=af:New('CanvasGroup',{Size=UDim2.new(1,0,0,0),BackgroundTransparency=1,AutomaticSize='Y',Name=
+'Transparency',Parent=e},{})for k,l in next,e:FindFirstChild'Static':GetChildren()do l.Parent=j._Instance end af.
+TweenModule:Tween(j,0.3,{GroupTransparency=1},Enum.EasingStyle.Quint,Enum.EasingDirection.Out):Play()task.spawn(function
+()task.wait(0.05)local k=e.AbsoluteSize.Y/af.UIScale an.Size=UDim2.new(an.Size.X.Scale,an.Size.X.Offset,1,0)an.
+AutomaticSize='None'e.Size=UDim2.new(e.Size.X.Scale,e.Size.X.Offset,0,k)e.AutomaticSize='None'af.TweenModule:Tween(e,
+0.35,{Size=UDim2.new(e.Size.X.Scale,e.Size.X.Offset,0,-ai.ListPadding or 0)},Enum.EasingStyle.Exponential,Enum.
+EasingDirection.Out):Play()task.wait(0.35)e:Destroy()end)end return h end return aj end return ag end)()end,[45]=
+function()local aa,ab,ac=a(45)local ad return(function(...)local ae,af=ac(ab.Parent.Parent.Parent.modules.creator),ac(ab
+.Parent.Parent.Parent.types)type ImageModuleType={New:(self:ImageModuleType,Properties:af.ImagePropertiesType)->af.
+ImageType}local ag:ImageModuleType={New=nil}function ag.New(ah,ai)local aj:af.ImageType={Image=ai.Image,AspectRatio=ai.
+AspectRatio,Height=ai.Height,ScaleType=ai.ScaleType or'Crop',IsStroke=ai.IsStroke~=false,Radius=ai.Radius or ai.Window.
+ElementRadius,Set=nil,SetAspectRatio=nil,SetHeight=nil,Destroy=nil,ImageFrame=nil,Holder=nil}local ak=ae:New(
+'ImageLabel',{Size=UDim2.new(1,0,0,aj.Height or 0),Image=aj.Image,ScaleType=aj.ScaleType,Parent=ai.Parent},{aj.IsStroke
+and ae:DynamicShape(aj.Radius,'SquircleStroke_Inner_1',{Size=UDim2.new(1,0,1,0),ThemeTag={ImageColor3='Hover'},Visible=
+ae.EditableSupported,Name='Stroke'})or nil,ae:DynamicShape(aj.Radius,'SquircleSubtract',{Name='Mask',Size=UDim2.new(1,0,
+1,0),ThemeTag={ImageColor3='Panel'},Visible=ae.EditableSupported}),ae:New('UICorner',{CornerRadius=UDim.new(0,aj.Radius)
+})})aj.ImageFrame=ak aj.Holder=ak local function al()if aj.AspectRatio then ak.Size=UDim2.new(1,0,0,math.round((ai.
+Parent.AbsoluteSize.X/ae.UIScale)/aj.AspectRatio))end end ae:AddSignal(ai.Parent:GetPropertyChangedSignal'AbsoluteSize',
+al)al()function aj.Set(am,an)ak.Image=an return am end function aj.SetAspectRatio(am,an)am.AspectRatio=an ak.Size=UDim2.
+new(1,0,0,math.round((ai.Parent.AbsoluteSize.X/ae.UIScale)/aj.AspectRatio))return am end function aj.SetHeight(am,an)am.
+Height=an ak.Size=UDim2.new(1,0,0,an)return am end function aj.Destroy(am,an)ae.TweenModule:Tween(ak,0.3,{
+ImageTransparency=1},Enum.EasingStyle.Quint,Enum.EasingDirection.Out):Play()task.spawn(function()task.wait(0.05)if ak:
+FindFirstChild'Stroke'then ak.Stroke:Destroy()end if ak:FindFirstChild'Mask'then ak.Mask:Destroy()end ae.TweenModule:
+Tween(ak,0.35,{Size=UDim2.new(ak.Size.X.Scale,ak.Size.X.Offset,0,-ai.ListPadding or 0)},Enum.EasingStyle.Exponential,
+Enum.EasingDirection.Out):Play()task.wait(0.35)ak:Destroy()end)end return aj end return ag end)()end,[46]=function()
+local aa,ab,ac=a(46)local ad return(function(...)local ae,af=ac(ab.Parent.Parent.Parent.modules.creator),ac(ab.Parent.
+Parent.Parent.types)type InputModuleType={New:(self:InputModuleType,Properties:af.InputComponentPropertiesType)->af.
+InputComponentType}local ag:InputModuleType,ah={New=nil},ac(ab.Parent.Button)function ag.New(ai,aj)local ak:af.
+InputComponentType={Placeholder=aj.Placeholder or'Enter...',Value=aj.Value or'',InputIcon=aj.InputIcon,AccentColor=aj.
+AccentColor or'StretchButton2',StrokeColor=aj.StrokeColor,PlaceholderColor=aj.PlaceholderColor or'Placeholder2',
+TitleColor=aj.TitleColor or'Foreground',IconColor=aj.IconColor or'StretchButtonForeground',OnChange=aj.OnChange,IsBlur=
+aj.IsBlur or false,FullWidth=aj.FullWidth or false,InputFrame=nil,HolderFrame=nil,ShowStroke=nil,HideStroke=nil,Set=nil}
+local al=ah:New{IsTextBox=true,Title=ak.Value,Icon=ak.InputIcon,AccentColor=ak.AccentColor,StrokeColor=ak.StrokeColor,
+IconColor=ak.IconColor,TitleColor=ak.TitleColor,Placeholder=ak.Placeholder,PlaceholderColor=ak.PlaceholderColor,MaxWidth
+=300,AutoTitleSize=aj.AutoTitleSize,PaddingX=math.round(6*ae.GlobalScale),Radius=aj.Radius,IsBlur=ak.IsBlur,FullWidth=ak
+.FullWidth,Parent=aj.Parent,Window=aj.Window,Library=aj.Library}ak.InputFrame=al.ButtonFrame ak.HolderFrame=al.
+HolderFrame function ak.Set(am,an,b,c)if not b then al.ButtonFrame.Highlight.TextBox.Text=an end am.Value=an if am.
+OnChange then am.OnChange(an,c or false)end if aj.Config then aj.Config:SaveChanges(aj)end return am end ae:AddSignal(al
+.HighlightFrame.TextBox.FocusLost,function(am)ak:Set(al.HighlightFrame.TextBox.Text,true,am)end)if ak.StrokeColor then
+ae:AddSignal(al.HighlightFrame.TextBox.Focused,function()al:ShowStroke(ak.StrokeColor)end)ae:AddSignal(al.HighlightFrame
+.TextBox.FocusLost,function(am)al:HideStroke()end)end function ak.ShowStroke(am,an)al:ShowStroke(an)return am end
+function ak.HideStroke(am)al:HideStroke()return am end return ak end return ag end)()end,[47]=function()local aa,ab,ac=
+a(47)local ad return(function(...)local ae,af,ag,ah,ai,aj,ak=ac(ab.Parent.Parent.Parent.modules.creator),ac(ab.Parent.
+Parent.Parent.types),ac(ab.Parent.StretchButton),ac(ab.Parent.Button),ac(ab.Parent.Input),ac(ab.Parent.Modal),ac(ab.
+Parent.Image)type KeySystemModuleType={New:(self:KeySystemModuleType,Properties:af.KeySystemPropertiesType,Library:af.
+LibraryType)->af.KeySystemType}local al:KeySystemModuleType={New=nil}function al.New(am,an,b)local c:af.KeySystemType,d,
+e={Icon=an.Icon,Title=an.Title or'Key System',Author=an.Author,Body=an.Body,GetKey=an.GetKey,OnKey=an.OnKey,IsFlat=an.
+IsFlat or false,Thumbnail=an.Thumbnail or nil,Size=an.Size or Vector2.new(math.round(360*ae.GlobalScale),math.round(230*
+ae.GlobalScale)),ButtonAccentColor=an.ButtonAccentColor or'Red',ButtonTitleColor=an.ButtonTitleColor or'White',IconColor
+=an.IconColor or'Red',IconSize=an.IconSize or 22,Radius=an.Radius or math.round(19*ae.GlobalScale),Padding=4*ae.
+GlobalScale,Closed=false},math.round(19*ae.GlobalScale)*2,math.round(7.8*ae.GlobalScale)+1 local f=c.Thumbnail and c.
+Thumbnail.Enabled or false local g,h,i,j,k,l,m,n=f and c.Thumbnail and c.Thumbnail.Width or c.Size.X/2-c.Padding-16,c.
+Thumbnail and c.Thumbnail.Side and c.Thumbnail.Side=='Right',b.ScreenGui.KeySystem,c.Icon and ae.IconsModule:GetImage{
+Icon=c.Icon,IconSize=c.IconSize,IconTheme=c.IconColor}or nil,ae:New('TextLabel',{Size=UDim2.new(1,0,0,0),AutomaticSize=
+'Y',BackgroundTransparency=1,Text=an.Title,TextSize=17,FontFace=ae:SetFont'Medium',TextXAlignment='Left',ThemeTag={
 TextColor3='KeySystemTitle'}}),c.Author and ae:New('TextLabel',{Size=UDim2.new(1,0,0,0),AutomaticSize='Y',
 BackgroundTransparency=1,Text=an.Author,TextSize=13,FontFace=ae:SetFont'Regular',TextXAlignment='Left',ThemeTag={
 TextColor3='KeySystemAuthor'}})or nil,c.Body and ae:New('TextLabel',{Size=UDim2.new(1,0,0,0),AutomaticSize='Y',
@@ -22497,24 +22496,24 @@ self:ActivityType,IsDestroy:boolean?)->ActivityType}export type SearchBarPropert
 SearchBarType,Query:string)->SearchBarType,Close:(self:SearchBarType)->SearchBarType}export type
 BottomButtonPropertiesType={Title:string,Icon:string,IconSize:number?,OnClick:(()->any)?}export type BottomButtonType={
 Index:string,Title:string,Icon:string,IconSize:number?,Frame:Frame,IconFrame:ImageLabel,TitleFrame:TextLabel,OnClick:((
-)->any)?}return{}end)()end},{{1,2,{'windui-v2'},{{108,2,{'types'}},{103,2,{'themes'},{{104,2,{'Dark'}},{106,2,{
-'Fallbacks'}},{107,2,{'Light'}},{105,2,{'Emerald'}}}},{60,1,{'modules'},{{85,2,{'creator'},{{91,2,{'FileSystem'}},{93,2,
-{'Icons'}},{90,2,{'DynamicShape'}},{95,2,{'New'}},{100,2,{'Tween'}},{86,2,{'CloneRef'}},{99,2,{'Theme'}},{92,2,{
-'Highlighter'}},{87,2,{'Color'}},{88,2,{'DefaultProperties'}},{97,2,{'Signal'}},{96,2,{'Services'}},{89,2,{'Drag'}},{98,
-2,{'Text'}},{94,2,{'Language'}}}},{61,1,{'Icons'},{{67,1,{'geist'},{{70,2,{'pascal2kebab'}},{68,1,{'dist'},{{69,2,{
-'Icons'}}}}}},{62,2,{'Main-v2'}},{63,2,{'Main'}},{83,2,{'test'}},{80,1,{'solar'},{{81,1,{'dist'},{{82,2,{'Icons'}}}}}},{
-77,1,{'sfsymbols'},{{78,1,{'dist'},{{79,2,{'Icons'}}}}}},{64,1,{'craft'},{{65,1,{'dist'},{{66,2,{'Icons'}}}}}},{71,1,{
-'gravity'},{{72,1,{'dist'},{{73,2,{'Icons'}}}}}},{74,1,{'lucide'},{{75,1,{'dist'},{{76,2,{'Icons'}}}}}}}},{102,2,{
-'threed'}},{84,2,{'config'}},{101,2,{'refraction'}}}},{2,1,{'components'},{{12,2,{'elements'},{{23,2,{'Image'}},{13,2,{
-'Accordion'}},{25,2,{'Keybind'}},{19,2,{'Divider'}},{31,2,{'Switch'}},{20,2,{'Dropdown'}},{33,2,{'Viewport'}},{32,2,{
-'VStack'}},{18,2,{'Colorpicker'}},{27,2,{'Paragraph'}},{15,2,{'ButtonGroup'}},{29,2,{'Slider'}},{16,2,{'Checkbox'}},{14,
-2,{'Button'}},{26,2,{'Label'}},{28,2,{'Progress'}},{24,2,{'Input'}},{30,2,{'Space'}},{22,2,{'HStack'}},{17,2,{'Code'}},{
-21,2,{'Group'}}}},{34,1,{'ui'},{{45,2,{'Image'}},{42,2,{'Colorpicker'}},{38,2,{'BottomButton'}},{39,2,{'Button'}},{35,2,
-{'Accordion'}},{37,2,{'Border'}},{50,2,{'Radial'}},{43,2,{'Dropdown'}},{46,2,{'Input'}},{47,2,{'KeySystem'}},{52,2,{
-'Slider'}},{58,2,{'Viewport'}},{41,2,{'Code'}},{36,2,{'AdvancedDialog'}},{48,2,{'Modal'}},{56,2,{'Tag'}},{55,2,{'Tab'}},
-{57,2,{'Tooltip'}},{53,2,{'StretchButton'}},{51,2,{'Select'}},{40,2,{'Checkbox'}},{49,2,{'Notification'}},{54,2,{
-'Switch'}},{59,2,{'Window'}},{44,2,{'Element'}}}},{3,1,{'core'},{{10,2,{'settings'},{{11,2,{'Usage'}}}},{4,2,{'island'},
-{{5,2,{'templates'},{{7,2,{'Title'}},{6,2,{'Buttons'}}}}}},{8,2,{'search'},{{9,2,{'Filter'}}}}}}}}}}},'0.4.2',
+)->any)?}return{}end)()end},{{1,2,{'windui-v2'},{{108,2,{'types'}},{103,2,{'themes'},{{106,2,{'Fallbacks'}},{104,2,{
+'Dark'}},{105,2,{'Emerald'}},{107,2,{'Light'}}}},{60,1,{'modules'},{{85,2,{'creator'},{{90,2,{'DynamicShape'}},{100,2,{
+'Tween'}},{99,2,{'Theme'}},{88,2,{'DefaultProperties'}},{86,2,{'CloneRef'}},{87,2,{'Color'}},{98,2,{'Text'}},{91,2,{
+'FileSystem'}},{95,2,{'New'}},{96,2,{'Services'}},{94,2,{'Language'}},{92,2,{'Highlighter'}},{93,2,{'Icons'}},{89,2,{
+'Drag'}},{97,2,{'Signal'}}}},{101,2,{'refraction'}},{84,2,{'config'}},{61,1,{'Icons'},{{63,2,{'Main'}},{74,1,{'lucide'},
+{{75,1,{'dist'},{{76,2,{'Icons'}}}}}},{83,2,{'test'}},{62,2,{'Main-v2'}},{64,1,{'craft'},{{65,1,{'dist'},{{66,2,{'Icons'
+}}}}}},{77,1,{'sfsymbols'},{{78,1,{'dist'},{{79,2,{'Icons'}}}}}},{67,1,{'geist'},{{68,1,{'dist'},{{69,2,{'Icons'}}}},{70
+,2,{'pascal2kebab'}}}},{80,1,{'solar'},{{81,1,{'dist'},{{82,2,{'Icons'}}}}}},{71,1,{'gravity'},{{72,1,{'dist'},{{73,2,{
+'Icons'}}}}}}}},{102,2,{'threed'}}}},{2,1,{'components'},{{3,1,{'core'},{{4,2,{'island'},{{5,2,{'templates'},{{7,2,{
+'Title'}},{6,2,{'Buttons'}}}}}},{8,2,{'search'},{{9,2,{'Filter'}}}},{10,2,{'settings'},{{11,2,{'Usage'}}}}}},{12,2,{
+'elements'},{{26,2,{'Label'}},{22,2,{'HStack'}},{16,2,{'Checkbox'}},{20,2,{'Dropdown'}},{29,2,{'Slider'}},{27,2,{
+'Paragraph'}},{17,2,{'Code'}},{30,2,{'Space'}},{23,2,{'Image'}},{32,2,{'VStack'}},{21,2,{'Group'}},{31,2,{'Switch'}},{18
+,2,{'Colorpicker'}},{33,2,{'Viewport'}},{19,2,{'Divider'}},{28,2,{'Progress'}},{13,2,{'Accordion'}},{25,2,{'Keybind'}},{
+24,2,{'Input'}},{14,2,{'Button'}},{15,2,{'ButtonGroup'}}}},{34,1,{'ui'},{{46,2,{'Input'}},{52,2,{'Slider'}},{43,2,{
+'Dropdown'}},{44,2,{'Element'}},{55,2,{'Tab'}},{49,2,{'Notification'}},{35,2,{'Accordion'}},{54,2,{'Switch'}},{40,2,{
+'Checkbox'}},{50,2,{'Radial'}},{41,2,{'Code'}},{42,2,{'Colorpicker'}},{37,2,{'Border'}},{59,2,{'Window'}},{38,2,{
+'BottomButton'}},{45,2,{'Image'}},{36,2,{'AdvancedDialog'}},{58,2,{'Viewport'}},{57,2,{'Tooltip'}},{56,2,{'Tag'}},{53,2,
+{'StretchButton'}},{51,2,{'Select'}},{48,2,{'Modal'}},{39,2,{'Button'}},{47,2,{'KeySystem'}}}}}}}}},'0.4.2',
 'windui_runtime',string,task,setmetatable,error,next,table,unpack,coroutine,script,type,require,pcall,tostring,tonumber,
 _VERSION local av,aw,ax,ay,az,aA,aB=aj.insert,aj.remove,aj.freeze or function(av)return av end,am.wrap,ae.sub,ae.match,
 ae.gmatch if at and az(at,1,4)=='Lune'then local aC,aD=aq(ap,'@lune/task')if aC and aD then af=aD end end local aC=af
