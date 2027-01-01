@@ -229,31 +229,41 @@ function ElementModule:New(Properties)
 		Name = "Highlight",
 		ImageTransparency = 1,
 		ZIndex = 5,
+		Visible = false,
 	})
 
 	local Holder = Creator:New("Frame", {
 		Size = UDim2.new(1, 0, 0, Element.Radius * 2),
 		Name = "Element",
 		Parent = Properties.Parent,
-		AutomaticSize = "Y",
+		--AutomaticSize = "Y",
 		BackgroundTransparency = 1,
 	}, {
-		Creator:New("CanvasGroup", {
-			Size = UDim2.new(1, 0, 0, 0),
-			BackgroundTransparency = 1,
-			AutomaticSize = "Y",
-			Name = "Transparency",
-		}, {}),
+		-- canvas group here,
+
 		Creator:New("Frame", {
-			Size = UDim2.new(1, 0, 0, 0),
+			Size = UDim2.new(1, 0, 1, 0),
 			BackgroundTransparency = 1,
-			AutomaticSize = "Y",
+			--AutomaticSize = "Y",
 			Name = "Static",
 		}, {
 			Frame,
 			Highlight,
 		}),
 	})
+
+	if not Properties.IsClickOnLeftFrame then
+		Creator:AddSignal(Frame:GetPropertyChangedSignal("AbsoluteSize"), function()
+			if Holder.Size.Y.Offset ~= Frame.AbsoluteSize.Y / Creator.UIScale then
+				Holder.Size = UDim2.new(
+					Holder.Size.X.Scale,
+					Holder.Size.X.Offset,
+					0,
+					math.max(Element.Radius * 2, Frame.AbsoluteSize.Y / Creator.UIScale)
+				)
+			end
+		end)
+	end
 
 	local Allowed = false
 
@@ -362,57 +372,70 @@ function ElementModule:New(Properties)
 	end)
 
 	if not Properties.FullWidth then
-		local RightWidthBeforeUpdate = Frame.Right.UIListLayout.AbsoluteContentSize.X / Creator.UIScale
+		local Left = Frame.Left
+		local Right = Frame.Right
+		local RightLayout = Right.UIListLayout
+		local IconFrame = Left.HStack.Icon
+		local IsWrapped = nil
+		local UpdatePending = false
 
-		local function GetIsWrap()
-			local RightWidth = RightWidthBeforeUpdate
-			local ElementWidth = (Frame.AbsoluteSize.X / Creator.UIScale)
+		local function UpdateSize()
+			local UIScale = Creator.UIScale
+			--local ElementWidth = Frame.AbsoluteSize.X / UIScale
+			local RightWidth = RightLayout.AbsoluteContentSize.X / UIScale
+			--local LeftSize = Title.TextBounds.X / UIScale
+			local IconSize = Element.Icon and Element.IconSize or 0
 
-			if (Frame.Right.UIListLayout.AbsoluteContentSize.X / Creator.UIScale) < RightWidth then
-				RightWidth = Frame.Right.UIListLayout.AbsoluteContentSize.X / Creator.UIScale
+			local FrameWidth = Frame.AbsoluteSize.X / UIScale
+			local IconGap = 0
+			local LeftWidth = Title.TextBounds.X / UIScale
+
+			if Element.Icon then
+				IconGap = math.round(5 * Creator.GlobalScale)
+				LeftWidth += (Element.IconSize or 0) + IconGap
 			end
 
-			print(RightWidth, Frame.Right.UIListLayout.AbsoluteContentSize.X / Creator.UIScale)
+			local AvailableWidth = FrameWidth - LeftWidth - 42
+			local ShouldWrap = Right.Visible and RightWidth > math.max(AvailableWidth, FrameWidth / 2)
 
-			local LeftSize = Title.TextBounds.X / Creator.UIScale
-
-			if Icon then
-				LeftSize += Element.IconSize + math.round(5 * Creator.GlobalScale)
+			if IsWrapped == ShouldWrap then
+				return
 			end
+			IsWrapped = ShouldWrap
 
-			if Frame.Right.Visible and RightWidth > (math.max(ElementWidth - (LeftSize + 42), ElementWidth / 2)) then
-				return true
+			if not ShouldWrap then
+				Left.Size = UDim2.new(1, -(RightLayout.AbsoluteContentSize.X / UIScale), 0, 0)
+				Right.Size = UDim2.new(0, 0, 0, Right.Size.Y.Offset)
+				Right.AnchorPoint = Vector2.new(1, 0.5)
+				Right.Position = UDim2.new(1, 0, 0.5, 0)
+				Right.AutomaticSize = "X"
+				Title.Size =
+					UDim2.new(1, -(IconSize + (IconSize > 0 and math.round(5 * Creator.GlobalScale) or 0)), 0, 0)
 			else
-				RightWidthBeforeUpdate = Frame.Right.UIListLayout.AbsoluteContentSize.X / Creator.UIScale
-				return false
+				Left.Size = UDim2.new(1, 0, 0, 0)
+				Right.Size = UDim2.new(1, 0, 0, Right.Size.Y.Offset)
+				Right.AnchorPoint = Vector2.new(1, 0)
+				Right.Position = UDim2.new(1, 0, 0, Left.AbsoluteSize.Y / UIScale)
+				Right.AutomaticSize = "None"
 			end
 		end
 
 		local function ResetSize()
-			local IsWrap = GetIsWrap()
-
-			if not IsWrap then
-				Frame.Left.Size = UDim2.new(1, -(Frame.Right.AbsoluteSize.X / Creator.UIScale), 0, 0)
-				Frame.Right.Size = UDim2.new(0, 0, 0, Frame.Right.Size.Y.Offset)
-				Frame.Right.AnchorPoint = Vector2.new(1, 0.5)
-				Frame.Right.Position = UDim2.new(1, 0, 0.5, 0)
-				Frame.Right.AutomaticSize = "X"
-
-				Title.Size =
-					UDim2.new(1, -(Element.Icon and Element.IconSize + math.round(5 * Creator.GlobalScale) or 0), 0, 0)
-			else
-				Frame.Left.Size = UDim2.new(1, 0, 0, 0)
-				Frame.Right.Size = UDim2.new(1, 0, 0, Frame.Right.Size.Y.Offset)
-				Frame.Right.AnchorPoint = Vector2.new(1, 0)
-				Frame.Right.Position = UDim2.new(1, 0, 0, Frame.Left.AbsoluteSize.Y / Creator.UIScale)
-				Frame.Right.AutomaticSize = "None"
+			if UpdatePending then
+				return
 			end
+
+			UpdatePending = true
+			task.defer(function()
+				UpdatePending = false
+				UpdateSize()
+			end)
 		end
 
-		Creator:AddSignal(Frame.Right.UIListLayout:GetPropertyChangedSignal("AbsoluteContentSize"), ResetSize)
+		Creator:AddSignal(RightLayout:GetPropertyChangedSignal("AbsoluteContentSize"), ResetSize)
 		Creator:AddSignal(Frame:GetPropertyChangedSignal("AbsoluteSize"), ResetSize)
-		if Frame.Left.HStack.Icon then
-			Creator:AddSignal(Frame.Left.HStack.Icon:GetPropertyChangedSignal("AbsoluteSize"), ResetSize)
+		if IconFrame then
+			Creator:AddSignal(IconFrame:GetPropertyChangedSignal("AbsoluteSize"), ResetSize)
 		end
 	end
 
@@ -527,17 +550,31 @@ function ElementModule:New(Properties)
 	end
 
 	function Element:Destroy(IsForce)
+		if self.Destroyed then
+			return
+		end
 		self.Destroyed = true
 
 		if IsForce then
 			Holder:Destroy()
 		else
+			local TransparencyCanvasGroup = Creator:New("CanvasGroup", {
+				Size = UDim2.new(1, 0, 0, 0),
+				BackgroundTransparency = 1,
+				AutomaticSize = "Y",
+				Name = "Transparency",
+				--Visible = false,
+				Parent = Holder,
+			}, {})
+
 			for _, Child in next, Holder:FindFirstChild("Static"):GetChildren() do
-				Child.Parent = Holder:FindFirstChild("Transparency")
+				Child.Parent = TransparencyCanvasGroup._Instance
 			end
 
+			--TransparencyCanvasGroup.Visible = true
+
 			Creator.TweenModule
-				:Tween(Holder:FindFirstChild("Transparency"), 0.3, {
+				:Tween(TransparencyCanvasGroup, 0.3, {
 					GroupTransparency = 1,
 				}, Enum.EasingStyle.Quint, Enum.EasingDirection.Out)
 				:Play()
