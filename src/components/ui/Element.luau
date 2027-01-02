@@ -404,13 +404,15 @@ function ElementModule:New(Properties)
 			IsWrapped = ShouldWrap
 
 			if not ShouldWrap then
-				Left.Size = UDim2.new(1, -(RightLayout.AbsoluteContentSize.X / UIScale), 0, 0)
+				if Element.IsTextFullWidth then
+					Left.Size = UDim2.new(1, -(RightLayout.AbsoluteContentSize.X / UIScale), 0, 0)
+					Title.Size =
+						UDim2.new(1, -(IconSize + (IconSize > 0 and math.round(5 * Creator.GlobalScale) or 0)), 0, 0)
+				end
 				Right.Size = UDim2.new(0, 0, 0, Right.Size.Y.Offset)
 				Right.AnchorPoint = Vector2.new(1, 0.5)
 				Right.Position = UDim2.new(1, 0, 0.5, 0)
 				Right.AutomaticSize = "X"
-				Title.Size =
-					UDim2.new(1, -(IconSize + (IconSize > 0 and math.round(5 * Creator.GlobalScale) or 0)), 0, 0)
 			else
 				Left.Size = UDim2.new(1, 0, 0, 0)
 				Right.Size = UDim2.new(1, 0, 0, Right.Size.Y.Offset)
