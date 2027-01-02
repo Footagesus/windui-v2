@@ -777,6 +777,7 @@ VStackLeft:Button({
 local RightGroup = VStackRight:Group()
 RightGroup:Button({
 	Title = "Right",
+	Icon = "lucide:bird",
 	OnClick = function(SelfButton)
 		SelfButton:Destroy()
 	end,
