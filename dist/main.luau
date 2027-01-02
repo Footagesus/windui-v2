@@ -1049,30 +1049,30 @@ Services.UserInputService.InputEnded,function(h)if af:IsInputClick(h)and g==h th
 ah.HoldingElement=nil e.ZIndex=0 end end end)if not ai.FullWidth then local h,i=an.Left,an.Right local j,k,l,m=i.
 UIListLayout,h.HStack.Icon,false local function n()local o=af.UIScale local p,q,r,s,t=j.AbsoluteContentSize.X/o,aj.Icon
 and aj.IconSize or 0,an.AbsoluteSize.X/o,0,al.TextBounds.X/o if aj.Icon then s=math.round(5*af.GlobalScale)t+=(aj.
-IconSize or 0)+s end local u=r-t-42 local v=i.Visible and p>math.max(u,r/2)if m==v then return end m=v if not v then h.
-Size=UDim2.new(1,-(j.AbsoluteContentSize.X/o),0,0)i.Size=UDim2.new(0,0,0,i.Size.Y.Offset)i.AnchorPoint=Vector2.new(1,0.5
-)i.Position=UDim2.new(1,0,0.5,0)i.AutomaticSize='X'al.Size=UDim2.new(1,-(q+(q>0 and math.round(5*af.GlobalScale)or 0)),0
-,0)else h.Size=UDim2.new(1,0,0,0)i.Size=UDim2.new(1,0,0,i.Size.Y.Offset)i.AnchorPoint=Vector2.new(1,0)i.Position=UDim2.
-new(1,0,0,h.AbsoluteSize.Y/o)i.AutomaticSize='None'end end local function o()if l then return end l=true task.defer(
-function()l=false n()end)end af:AddSignal(j:GetPropertyChangedSignal'AbsoluteContentSize',o)af:AddSignal(an:
-GetPropertyChangedSignal'AbsoluteSize',o)if k then af:AddSignal(k:GetPropertyChangedSignal'AbsoluteSize',o)end end aj.
-Holder=e aj.Frame=an aj.TitleFrame=al aj.ContentFrame=am aj.HighlightFrame=c function aj.SetShape(h,i)b:SetType(i)d:
-SetType(i)return aj end function aj.SetIcon(h,i,j)task.spawn(function()h.Icon=i h.IconSize=j or h.IconSize local k=ak if
-not i then task.spawn(function()af.TweenModule:Tween(an.Left.HStack.Icon,0.35,{Size=UDim2.new(0,-math.round(5*af.
-GlobalScale),0,0)},Enum.EasingStyle.Quint,Enum.EasingDirection.Out):Play()end)task.spawn(function()task.wait(0.3)if not
-h.Icon then an.Left.HStack.Icon.Visible=false end end)else an.Left.HStack.Icon.Visible=true af.TweenModule:Tween(an.Left
-.HStack.Icon,0.35,{Size=UDim2.new(0,math.round(11*af.GlobalScale),0,0)},Enum.EasingStyle.Quint,Enum.EasingDirection.Out)
-:Play()end if k then af.TweenModule:Tween(k,0.3,{Size=UDim2.new(0,0,0,0)},Enum.EasingStyle.Quint,Enum.EasingDirection.
-Out):Play()task.spawn(function()task.wait(0.3)k:Destroy()end)end if i then task.spawn(function()ak=af.IconsModule:
-GetImage{Icon=i,IconSize=0,IconTheme=aj.IconColor}::ImageLabel ak.AnchorPoint=Vector2.new(0.5,0.5)ak.Position=UDim2.
-fromScale(0.5,0.5)ak.Parent=an.Left.HStack.Icon ak.Name='Icon'task.wait(0.08)af.TweenModule:Tween(ak,0.2,{Size=UDim2.
-new(0,h.IconSize,0,h.IconSize)},Enum.EasingStyle.Quint,Enum.EasingDirection.Out):Play()end)end end)return h end function
-aj.SetTitle(h,i)h.Title=i if al then al.Text=i end return h end function aj.SetContent(h,i)h.Content=i if am then am.
-Text=i end return h end function aj.Destroy(h,i)if h.Destroyed then return end h.Destroyed=true if i then e:Destroy()
-else local j=af:New('CanvasGroup',{Size=UDim2.new(1,0,0,0),BackgroundTransparency=1,AutomaticSize='Y',Name=
-'Transparency',Parent=e},{})for k,l in next,e:FindFirstChild'Static':GetChildren()do l.Parent=j._Instance end af.
-TweenModule:Tween(j,0.3,{GroupTransparency=1},Enum.EasingStyle.Quint,Enum.EasingDirection.Out):Play()task.spawn(function
-()task.wait(0.05)local k=e.AbsoluteSize.Y/af.UIScale an.Size=UDim2.new(an.Size.X.Scale,an.Size.X.Offset,1,0)an.
+IconSize or 0)+s end local u=r-t-42 local v=i.Visible and p>math.max(u,r/2)if m==v then return end m=v if not v then if
+aj.IsTextFullWidth then h.Size=UDim2.new(1,-(j.AbsoluteContentSize.X/o),0,0)al.Size=UDim2.new(1,-(q+(q>0 and math.round(
+5*af.GlobalScale)or 0)),0,0)end i.Size=UDim2.new(0,0,0,i.Size.Y.Offset)i.AnchorPoint=Vector2.new(1,0.5)i.Position=UDim2.
+new(1,0,0.5,0)i.AutomaticSize='X'else h.Size=UDim2.new(1,0,0,0)i.Size=UDim2.new(1,0,0,i.Size.Y.Offset)i.AnchorPoint=
+Vector2.new(1,0)i.Position=UDim2.new(1,0,0,h.AbsoluteSize.Y/o)i.AutomaticSize='None'end end local function o()if l then
+return end l=true task.defer(function()l=false n()end)end af:AddSignal(j:GetPropertyChangedSignal'AbsoluteContentSize',o
+)af:AddSignal(an:GetPropertyChangedSignal'AbsoluteSize',o)if k then af:AddSignal(k:GetPropertyChangedSignal
+'AbsoluteSize',o)end end aj.Holder=e aj.Frame=an aj.TitleFrame=al aj.ContentFrame=am aj.HighlightFrame=c function aj.
+SetShape(h,i)b:SetType(i)d:SetType(i)return aj end function aj.SetIcon(h,i,j)task.spawn(function()h.Icon=i h.IconSize=j
+or h.IconSize local k=ak if not i then task.spawn(function()af.TweenModule:Tween(an.Left.HStack.Icon,0.35,{Size=UDim2.
+new(0,-math.round(5*af.GlobalScale),0,0)},Enum.EasingStyle.Quint,Enum.EasingDirection.Out):Play()end)task.spawn(function
+()task.wait(0.3)if not h.Icon then an.Left.HStack.Icon.Visible=false end end)else an.Left.HStack.Icon.Visible=true af.
+TweenModule:Tween(an.Left.HStack.Icon,0.35,{Size=UDim2.new(0,math.round(11*af.GlobalScale),0,0)},Enum.EasingStyle.Quint,
+Enum.EasingDirection.Out):Play()end if k then af.TweenModule:Tween(k,0.3,{Size=UDim2.new(0,0,0,0)},Enum.EasingStyle.
+Quint,Enum.EasingDirection.Out):Play()task.spawn(function()task.wait(0.3)k:Destroy()end)end if i then task.spawn(
+function()ak=af.IconsModule:GetImage{Icon=i,IconSize=0,IconTheme=aj.IconColor}::ImageLabel ak.AnchorPoint=Vector2.new(
+0.5,0.5)ak.Position=UDim2.fromScale(0.5,0.5)ak.Parent=an.Left.HStack.Icon ak.Name='Icon'task.wait(0.08)af.TweenModule:
+Tween(ak,0.2,{Size=UDim2.new(0,h.IconSize,0,h.IconSize)},Enum.EasingStyle.Quint,Enum.EasingDirection.Out):Play()end)end
+end)return h end function aj.SetTitle(h,i)h.Title=i if al then al.Text=i end return h end function aj.SetContent(h,i)h.
+Content=i if am then am.Text=i end return h end function aj.Destroy(h,i)if h.Destroyed then return end h.Destroyed=true
+if i then e:Destroy()else local j=af:New('CanvasGroup',{Size=UDim2.new(1,0,0,0),BackgroundTransparency=1,AutomaticSize=
+'Y',Name='Transparency',Parent=e},{})for k,l in next,e:FindFirstChild'Static':GetChildren()do l.Parent=j._Instance end
+af.TweenModule:Tween(j,0.3,{GroupTransparency=1},Enum.EasingStyle.Quint,Enum.EasingDirection.Out):Play()task.spawn(
+function()task.wait(0.05)local k=e.AbsoluteSize.Y/af.UIScale an.Size=UDim2.new(an.Size.X.Scale,an.Size.X.Offset,1,0)an.
 AutomaticSize='None'e.Size=UDim2.new(e.Size.X.Scale,e.Size.X.Offset,0,k)e.AutomaticSize='None'af.TweenModule:Tween(e,
 0.35,{Size=UDim2.new(e.Size.X.Scale,e.Size.X.Offset,0,-ai.ListPadding or 0)},Enum.EasingStyle.Exponential,Enum.
 EasingDirection.Out):Play()task.wait(0.35)e:Destroy()end)end return h end return aj end return ag end)()end,[45]=
@@ -22496,24 +22496,24 @@ self:ActivityType,IsDestroy:boolean?)->ActivityType}export type SearchBarPropert
 SearchBarType,Query:string)->SearchBarType,Close:(self:SearchBarType)->SearchBarType}export type
 BottomButtonPropertiesType={Title:string,Icon:string,IconSize:number?,OnClick:(()->any)?}export type BottomButtonType={
 Index:string,Title:string,Icon:string,IconSize:number?,Frame:Frame,IconFrame:ImageLabel,TitleFrame:TextLabel,OnClick:((
-)->any)?}return{}end)()end},{{1,2,{'windui-v2'},{{108,2,{'types'}},{103,2,{'themes'},{{106,2,{'Fallbacks'}},{104,2,{
-'Dark'}},{105,2,{'Emerald'}},{107,2,{'Light'}}}},{60,1,{'modules'},{{85,2,{'creator'},{{90,2,{'DynamicShape'}},{100,2,{
-'Tween'}},{99,2,{'Theme'}},{88,2,{'DefaultProperties'}},{86,2,{'CloneRef'}},{87,2,{'Color'}},{98,2,{'Text'}},{91,2,{
-'FileSystem'}},{95,2,{'New'}},{96,2,{'Services'}},{94,2,{'Language'}},{92,2,{'Highlighter'}},{93,2,{'Icons'}},{89,2,{
-'Drag'}},{97,2,{'Signal'}}}},{101,2,{'refraction'}},{84,2,{'config'}},{61,1,{'Icons'},{{63,2,{'Main'}},{74,1,{'lucide'},
-{{75,1,{'dist'},{{76,2,{'Icons'}}}}}},{83,2,{'test'}},{62,2,{'Main-v2'}},{64,1,{'craft'},{{65,1,{'dist'},{{66,2,{'Icons'
-}}}}}},{77,1,{'sfsymbols'},{{78,1,{'dist'},{{79,2,{'Icons'}}}}}},{67,1,{'geist'},{{68,1,{'dist'},{{69,2,{'Icons'}}}},{70
-,2,{'pascal2kebab'}}}},{80,1,{'solar'},{{81,1,{'dist'},{{82,2,{'Icons'}}}}}},{71,1,{'gravity'},{{72,1,{'dist'},{{73,2,{
-'Icons'}}}}}}}},{102,2,{'threed'}}}},{2,1,{'components'},{{3,1,{'core'},{{4,2,{'island'},{{5,2,{'templates'},{{7,2,{
-'Title'}},{6,2,{'Buttons'}}}}}},{8,2,{'search'},{{9,2,{'Filter'}}}},{10,2,{'settings'},{{11,2,{'Usage'}}}}}},{12,2,{
-'elements'},{{26,2,{'Label'}},{22,2,{'HStack'}},{16,2,{'Checkbox'}},{20,2,{'Dropdown'}},{29,2,{'Slider'}},{27,2,{
-'Paragraph'}},{17,2,{'Code'}},{30,2,{'Space'}},{23,2,{'Image'}},{32,2,{'VStack'}},{21,2,{'Group'}},{31,2,{'Switch'}},{18
-,2,{'Colorpicker'}},{33,2,{'Viewport'}},{19,2,{'Divider'}},{28,2,{'Progress'}},{13,2,{'Accordion'}},{25,2,{'Keybind'}},{
-24,2,{'Input'}},{14,2,{'Button'}},{15,2,{'ButtonGroup'}}}},{34,1,{'ui'},{{46,2,{'Input'}},{52,2,{'Slider'}},{43,2,{
-'Dropdown'}},{44,2,{'Element'}},{55,2,{'Tab'}},{49,2,{'Notification'}},{35,2,{'Accordion'}},{54,2,{'Switch'}},{40,2,{
-'Checkbox'}},{50,2,{'Radial'}},{41,2,{'Code'}},{42,2,{'Colorpicker'}},{37,2,{'Border'}},{59,2,{'Window'}},{38,2,{
-'BottomButton'}},{45,2,{'Image'}},{36,2,{'AdvancedDialog'}},{58,2,{'Viewport'}},{57,2,{'Tooltip'}},{56,2,{'Tag'}},{53,2,
-{'StretchButton'}},{51,2,{'Select'}},{48,2,{'Modal'}},{39,2,{'Button'}},{47,2,{'KeySystem'}}}}}}}}},'0.4.2',
+)->any)?}return{}end)()end},{{1,2,{'windui-v2'},{{108,2,{'types'}},{2,1,{'components'},{{3,1,{'core'},{{4,2,{'island'},{
+{5,2,{'templates'},{{7,2,{'Title'}},{6,2,{'Buttons'}}}}}},{8,2,{'search'},{{9,2,{'Filter'}}}},{10,2,{'settings'},{{11,2,
+{'Usage'}}}}}},{12,2,{'elements'},{{16,2,{'Checkbox'}},{13,2,{'Accordion'}},{30,2,{'Space'}},{25,2,{'Keybind'}},{23,2,{
+'Image'}},{18,2,{'Colorpicker'}},{20,2,{'Dropdown'}},{19,2,{'Divider'}},{24,2,{'Input'}},{22,2,{'HStack'}},{31,2,{
+'Switch'}},{29,2,{'Slider'}},{33,2,{'Viewport'}},{14,2,{'Button'}},{21,2,{'Group'}},{28,2,{'Progress'}},{27,2,{
+'Paragraph'}},{17,2,{'Code'}},{26,2,{'Label'}},{15,2,{'ButtonGroup'}},{32,2,{'VStack'}}}},{34,1,{'ui'},{{36,2,{
+'AdvancedDialog'}},{50,2,{'Radial'}},{57,2,{'Tooltip'}},{59,2,{'Window'}},{58,2,{'Viewport'}},{56,2,{'Tag'}},{52,2,{
+'Slider'}},{55,2,{'Tab'}},{54,2,{'Switch'}},{40,2,{'Checkbox'}},{48,2,{'Modal'}},{46,2,{'Input'}},{51,2,{'Select'}},{53,
+2,{'StretchButton'}},{45,2,{'Image'}},{43,2,{'Dropdown'}},{44,2,{'Element'}},{38,2,{'BottomButton'}},{47,2,{'KeySystem'}
+},{49,2,{'Notification'}},{37,2,{'Border'}},{41,2,{'Code'}},{42,2,{'Colorpicker'}},{35,2,{'Accordion'}},{39,2,{'Button'}
+}}}}},{103,2,{'themes'},{{106,2,{'Fallbacks'}},{107,2,{'Light'}},{105,2,{'Emerald'}},{104,2,{'Dark'}}}},{60,1,{'modules'
+},{{85,2,{'creator'},{{88,2,{'DefaultProperties'}},{91,2,{'FileSystem'}},{89,2,{'Drag'}},{100,2,{'Tween'}},{99,2,{
+'Theme'}},{97,2,{'Signal'}},{87,2,{'Color'}},{94,2,{'Language'}},{92,2,{'Highlighter'}},{98,2,{'Text'}},{95,2,{'New'}},{
+96,2,{'Services'}},{90,2,{'DynamicShape'}},{86,2,{'CloneRef'}},{93,2,{'Icons'}}}},{84,2,{'config'}},{61,1,{'Icons'},{{83
+,2,{'test'}},{63,2,{'Main'}},{64,1,{'craft'},{{65,1,{'dist'},{{66,2,{'Icons'}}}}}},{74,1,{'lucide'},{{75,1,{'dist'},{{76
+,2,{'Icons'}}}}}},{80,1,{'solar'},{{81,1,{'dist'},{{82,2,{'Icons'}}}}}},{71,1,{'gravity'},{{72,1,{'dist'},{{73,2,{
+'Icons'}}}}}},{77,1,{'sfsymbols'},{{78,1,{'dist'},{{79,2,{'Icons'}}}}}},{67,1,{'geist'},{{70,2,{'pascal2kebab'}},{68,1,{
+'dist'},{{69,2,{'Icons'}}}}}},{62,2,{'Main-v2'}}}},{101,2,{'refraction'}},{102,2,{'threed'}}}}}}},'0.4.2',
 'windui_runtime',string,task,setmetatable,error,next,table,unpack,coroutine,script,type,require,pcall,tostring,tonumber,
 _VERSION local av,aw,ax,ay,az,aA,aB=aj.insert,aj.remove,aj.freeze or function(av)return av end,am.wrap,ae.sub,ae.match,
 ae.gmatch if at and az(at,1,4)=='Lune'then local aC,aD=aq(ap,'@lune/task')if aC and aD then af=aD end end local aC=af
